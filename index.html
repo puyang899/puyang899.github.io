@@ -62,10 +62,11 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 
 		<!-- Option B style hero banner -->
 		<style>
-			.hero-b{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:140px 64px 100px;box-sizing:border-box;
+			.hero-b{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;padding:140px 64px 40px;box-sizing:border-box;
 			    background:#0a0b0d;background-image:radial-gradient(circle at 15% 0%, rgba(126,242,195,.08), transparent 40%),
 			                       radial-gradient(circle at 85% 20%, rgba(139,123,255,.10), transparent 45%);}
 			.hero-b video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(20%) brightness(.85);}
+			.hero-b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 55%,#000 100%);}
 			.hero-b-inner{position:relative;z-index:2;max-width:1100px;font-family:"Helvetica Neue",Arial,sans-serif;}
 			.hero-b-tag{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#7ef2c3;
 			    border:1px solid #7ef2c3;padding:8px 16px;border-radius:100px;margin-bottom:30px;}
@@ -76,35 +77,28 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			    border-radius:8px;font-size:14px;font-weight:700;font-family:"Helvetica Neue",Arial,sans-serif;transition:.25s;text-decoration:none;}
 			.hero-b-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(126,242,195,.5);}
 		</style>
+
+		<!-- Source Sans 3 (homepage font) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;800&display=swap">
+		<style>
+			body,.light,.light_italic,.regular,.regular_italic,.semibold,.semibold_italic,.bold,.bold_italic,strong,b,
+			nav.standard ul li a,div.logo,div.logo a,div.logo h1,#thumbnails h3,#thumbnails h3 span,.hero-b-sub,.hero-b-btn,.footer,.footer *,.fade-content p,.fade-content span,
+			.hero-b-headline,.hero-b-headline *,.hero-b-tag{font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif !important}
+			.hero-b-inner{max-width:1320px}
+			.hero-b-headline{font-size:clamp(44px,5.6vw,84px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+			.hero-b-tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+			.hero-b-sub{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:620px}
+			.hero-b-btn{font-size:16px;font-weight:700}
+		</style>
+		<link rel="stylesheet" href="assets/site-header.css?v=4">
 	</head>
 	<body class="home page-template-default page page-id-62 no-transitions mejs-semplice-ui">
-						<header >
-			<div id="navbar-bg" class="transparent" data-transparent-bar="true" data-navbar-opacity="1" data-dropdown-transparent="disabled"><!-- header bar background --></div>
-			<div id="navbar">
-			<div class="container"><div class="row"><div class="span12 navbar-inner"><div class="logo twenty"><h1 class="semibold"><nobr><a id="logo" href="index.html">Pu Yang</a></nobr></h1></div><div class="nav-wrapper"><nav class="standard regular"><div class="menu"><ul>
-<li class="page_item page-item-62 current_page_item"><a href="index.html" aria-current="page">Work</a></li>
-<li class="page_item page-item-284"><a href="about/">About</a></li>
-</ul></div>
-</nav><div class="controls">
-					<a class="open-nav menu-responsive">
-						<span class="nav-icon"></span>
-					</a>
-				</div></div></div></div></div>			</div>
-		</header>
-		<div id="fullscreen-menu" class="standard-height">
-			<div class="menu-inner">
-				<nav class="fs-26px light">
-					<div class="menu"><ul>
-<li class="page_item page-item-62 current_page_item"><a href="index.html" aria-current="page">Work</a></li>
-<li class="page_item page-item-284"><a href="about/">About</a></li>
-</ul></div>
-				</nav>
-				<div class="follow-links">
-					<ul>
-											</ul>
-				</div>
-			</div>
-		</div>
+						<header class="site-header site-header--c"><div class="sh-inner">
+			<a class="sh-brand" href="index.html" aria-label="Pu Yang, home">pu yang<span class="sh-dot">.</span></a>
+			<div class="sh-right"><nav class="sh-nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Work</a></li><li><a href="about/">About</a></li></ul></nav><a class="sh-cta" href="mailto:depp899@gmail.com">Get in touch</a></div>
+		</div></header>
 		<div id="wrapper">
 			<div id="content">
 
@@ -113,50 +107,17 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 				<source src="wp-content/uploads/2021/08/Homepage_new_loop.mp4" type="video/mp4">
 			</video>
 			<div class="hero-b-inner">
-				<span class="hero-b-tag">// designing for AI-driven products</span>
-				<h1 class="hero-b-headline">Designing software people trust —<br>especially the <span class="grad">AI-powered</span> kind.</h1>
-				<p class="hero-b-sub">I'm Pu Yang, a Sr. UX Designer at Adobe with 7+ years designing enterprise and AI-powered software — from clinical decision support to cloud admin tools.</p>
+				<span class="hero-b-tag">// enterprise &amp; AI product design</span>
+				<h1 class="hero-b-headline">Making <span class="grad">enterprise AI</span> simple.</h1>
+				<p class="hero-b-sub">I'm Pu Yang, Product Design Manager at Adobe. For 13+ years I've designed complex enterprise software, from cloud admin tools to clinical AI, making powerful systems clear and usable.</p>
 				<a class="hero-b-btn" href="about/">More about me →</a>
 			</div>
 				</div>
 			<!-- content fade -->
 			<div class="fade-content">
-				<div id="content-holder" class=""><div id="content_2e7n1bdjj" class="multi-column" data-sort="1">
+				<div id="content-holder" class=""><div id="content_ene4fbmjj" class="content-thumbnails" data-sort="1">
 
-				<div class="mc-content-container" style="padding-top: 100px;background-color: #000000;" data-content-id="content_2e7n1bdjj" data-content-type="multi-column"><div id="masonry-content_2e7n1bdjj" class="container" style="background-color: transparent; position: relative; height: 60px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span3 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span6 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 300px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_2e7n1bdjj" data-content-type="multi-column" data-modules-array="button">
-				<div class="single-edit" style="display: none;">
-					<ul>
-						<li><a class="edit-single" data-single-edit-content-id="column_content_mad2proki" data-single-edit-column-id="#column_g009p4cso" data-single-edit-content-type="custom-module">Single Edit</a></li>
-						<li><a class="edit-column">Column Edit</a></li>
-					</ul>
-				</div>
-			<div class="is-shortcode"><div class="executed"><script type="text/javascript">(function($){$(document).ready(function(){$("head").append('<style type="text/css">#content_2e7n1bdjj #button_column_content_mad2proki:hover {background-color:#d84c36 !important;color:#ffffff !important;border-color:#d84c36 !important;letter-spacing:4px !important;}</style>');});})(jQuery);</script><div class="button-wrapper" style="width: 100%; text-align: center;"><a id="button_column_content_mad2proki" href="about/" target="_self" data-font-size="15px" class="ce-button  bold" style="width: auto !important;color:#ffffff;letter-spacing:4px;background-color:transparent;padding:15px 50px 15px 50px !important;border-width:2px !important;border-color:#ffffff;border-radius:100px !important;-moz-border-radius:100px !important;-webkit-border-radius:100px !important;">MORE ABOUT ME</a></div></div><div class="unexecuted">[unex_ce_button id="content_2e7n1bdjj,column_content_mad2proki" button_text_color="#ffffff" button_font="bold" button_font_size="15px" button_width="auto" button_alignment="center" button_text_spacing="4px" button_bg_color="transparent" button_padding="15px 50px 15px 50px" button_border_width="2px" button_border_color="#ffffff" button_border_radius="100px" button_text_hover_color="#ffffff" button_text_spacing_hover="4px" button_bg_hover_color="#d84c36" button_border_hover_color="#d84c36" button_link="./about/" button_link_type="url" button_link_target="_self" has_container="" in_column="1"]MORE ABOUT ME[/ce_button]</div></div></div></div></div></div>
-		<script type="text/javascript">
-			(function ($) {
-				$(document).ready(function () {
-					/* init masonry */
-					var $grid = $("#masonry-content_2e7n1bdjj");
-
-					$grid.masonry({
-						itemSelector: ".masonry-item",
-						columnWidth: ".grid-sizer",
-						gutter: ".gutter-sizer",
-						transitionDuration: 0,
-						isResizable: true,
-
-					});
-
-                	/* layout Masonry after each image loads */
-                	$grid.imagesLoaded().progress(function() {
-	                  	$grid.masonry("layout");
-                	});
-
-				});
-			})(jQuery);
-		</script>
-		</div></div><div id="content_ene4fbmjj" class="content-thumbnails" data-sort="1">
-
-				<div class="content-container" style="padding-top: 100px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span8" data-thumb-src="./wp-content/uploads/2020/12/big1-1.png"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2.png"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+				<div class="content-container" style="padding-top: 40px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span8" data-thumb-src="./wp-content/uploads/2020/12/big1-1.png"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2.png"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
@@ -423,5 +384,6 @@ var semplice = {"gallery_prev":"<svg version=\"1.1\" id=\"Ebene_1\" xmlns=\"http
 				});
 			})(jQuery);
 		</script>
-			</body>
+				<script src="assets/site-header.js"></script>
+</body>
 </html>
