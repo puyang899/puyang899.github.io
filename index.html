@@ -91,6 +91,13 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			.hero-b-tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 			.hero-b-sub{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:620px}
 			.hero-b-btn{font-size:16px;font-weight:700}
+			.br-m{display:none}
+			@media (max-width:767px){
+				.hero-b{padding-left:24px;padding-right:24px}
+				.hero-b-headline{font-size:clamp(24px,7.6vw,40px)}
+				.br-d{display:none}
+				.br-m{display:inline}
+			}
 		</style>
 		<link rel="stylesheet" href="assets/site-header.css?v=4">
 	</head>
@@ -108,7 +115,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			</video>
 			<div class="hero-b-inner">
 				<span class="hero-b-tag">// enterprise &amp; AI product design</span>
-				<h1 class="hero-b-headline">Making <span class="grad">enterprise AI</span> simple.</h1>
+				<h1 class="hero-b-headline">Designing <span class="grad">AI-powered</span><br class="br-m"> software<br class="br-d"> people trust.</h1>
 				<p class="hero-b-sub">I'm Pu Yang, Product Design Manager at Adobe. For 13+ years I've designed complex enterprise software, from cloud admin tools to clinical AI, making powerful systems clear and usable.</p>
 				<a class="hero-b-btn" href="about/">More about me →</a>
 			</div>
