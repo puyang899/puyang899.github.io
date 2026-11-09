@@ -61,14 +61,16 @@
   // Left → right journey; labels sit off the curve.
   // l = label placement [dx, dy, anchor]
   const HERO = [
-    { p: [70, 430], l: [0, 46, "middle"] },
-    { p: [175, 310], l: [40, 5, "start"] },
-    { p: [105, 180], l: [14, -34, "end"] },
-    { p: [250, 105], l: [0, -34, "middle"] },
-    { p: [345, 225], l: [40, 5, "start"] },
-    { p: [335, 355], l: [-40, 5, "end"] },
-    { p: [450, 435], l: [0, 46, "middle"] },
-    { p: [515, 235], l: [0, -34, "middle"] }
+    { p: [70, 455], l: [0, 46, "middle"] },
+    { p: [165, 345], l: [-34, 5, "end"] },
+    { p: [90, 235], l: [-30, 5, "end"] },
+    { p: [190, 140], l: [0, -34, "middle"] },
+    { p: [300, 215], l: [32, 5, "start"] },
+    { p: [265, 335], l: [0, 46, "middle"] },
+    { p: [350, 440], l: [0, 46, "middle"] },
+    { p: [430, 320], l: [32, 5, "start"] },
+    { p: [505, 205], l: [0, -34, "middle"] },
+    { p: [545, 380], l: [0, 46, "middle"] }
   ];
   function heroPath(pts, t = .5) {
     // Catmull-Rom → cubic Bézier for a smooth curve through every node
@@ -95,9 +97,9 @@
       </g>
       <text class="hn-lab" x="${l[0]}" y="${l[1]}" text-anchor="${l[2]}">${LAB[s.n] || s.short}</text></g>`;
     }).join("");
-    return `<svg viewBox="0 0 600 540" aria-label="Eight-step journey path">
+    return `<svg viewBox="0 0 600 540" aria-label="Ten-step journey path">
       <defs>
-        <linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="70" y1="0" x2="515" y2="0"><stop offset="0" stop-color="#6d7bff"/><stop offset=".55" stop-color="#2ec4b6"/><stop offset="1" stop-color="#ee4f9a"/></linearGradient>
+        <linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="70" y1="0" x2="545" y2="0"><stop offset="0" stop-color="#6d7bff"/><stop offset=".55" stop-color="#2ec4b6"/><stop offset="1" stop-color="#ee4f9a"/></linearGradient>
         <filter id="hglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <radialGradient id="hcg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       </defs>
@@ -225,11 +227,11 @@
   <section class="wrap hero" id="overview">
     <div>
       <div class="eyebrow" style="margin-bottom:18px">${D.eyebrow}</div>
-      <h1>${D.headline[0]}<br><em>${D.headline[1]}</em></h1>
+      <h1>${D.headline[0].replace("expert-dependent", "<span style=\"white-space:nowrap\">expert-dependent</span>")}<br><em>${D.headline[1]}</em></h1>
       <p class="lead">${D.lead}</p>
-      <div class="cta"><a class="btn solid" href="#acme">Follow the journey</a><a class="btn ghost" href="#story" data-step="7">Jump to the AI part</a></div>
+      <div class="cta"><a class="btn solid" href="#acme">Follow the journey</a><a class="btn ghost" href="#story" data-step="8">Jump to the AI part</a></div>
     </div>
-    <div class="hero-viz">${heroSvg()}</div>
+    <div class="hero-viz${D.heroNetwork ? " hero-net" : ""}">${D.heroNetwork ? "" : heroSvg()}</div>
   </section>`;
 
   const pillars = () => `
@@ -243,6 +245,7 @@
         <div class="val">${p.value}</div>
         <ul>${p.outcomes.map(o => `<li>${o}</li>`).join("")}</ul>
       </article>`).join("")}</div>
+    ${D.whyOrder ? `<div class="why rv"><div><div class="eyebrow">Why this order</div><h3>${D.whyOrder.title}</h3><p>${D.whyOrder.text}</p></div><ol>${D.whyOrder.points.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div>` : ""}
   </section>`;
 
   const acme = () => `
@@ -291,7 +294,8 @@
     if (opts.story) opts.story($("#story"));
     $$(".int-only").forEach(e => e.remove());
 
-    GJ.heroInit();
+    if (D.heroNetwork && GJ.heroNet) GJ.heroNet($(".hero-viz"));
+    else GJ.heroInit();
 
     // reveals
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });

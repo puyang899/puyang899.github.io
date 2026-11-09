@@ -46,9 +46,9 @@
 .site-header--c .sh-nav a:hover{background:rgba(255,255,255,.08)}
 .site-header--c .sh-nav a[aria-current="page"]::before{content:""; display:inline-block; width:6px; height:6px; border-radius:50%;
   background:var(--sh-mint); margin-right:8px; vertical-align:3px; box-shadow:0 0 10px var(--sh-mint)}
-.site-header--c .sh-cta{margin-left:8px; font-family:var(--sh-sans) !important; font-size:15px; font-weight:700; color:#07090b !important;
-  background:linear-gradient(90deg,var(--sh-mint),var(--sh-violet)); padding:10px 18px; border-radius:8px; transition:transform .2s ease, box-shadow .2s ease}
-.site-header--c .sh-cta:hover{transform:translateY(-1px); box-shadow:0 8px 24px -8px rgba(126,242,195,.55)}
+.site-header--c .sh-cta{margin-left:8px; font-family:var(--sh-sans) !important; font-size:15px; font-weight:600; color:#fff !important;
+  background:transparent; border:1px solid rgba(255,255,255,.28); padding:9px 16px; border-radius:8px; transition:background .2s ease, border-color .2s ease}
+.site-header--c .sh-cta:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.55)}
 
 /* ---- D: designer × builder signature ---- */
 .site-header--d .sh-brand{display:flex; align-items:center; gap:14px; color:var(--sh-ink) !important}
@@ -74,3 +74,6 @@
   .site-header .sh-nav a{padding:8px 10px !important; font-size:15px}
   .site-header--d .sh-nav a .sh-n{display:none}
 }
+
+/* Get in touch hidden for now; delete this line to bring it back */
+.site-header--c .sh-cta{display:none !important}

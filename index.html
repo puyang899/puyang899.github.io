@@ -92,6 +92,19 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			.hero-b-sub{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:620px}
 			.hero-b-btn{font-size:16px;font-weight:700}
 			.br-m{display:none}
+			.feature-tiles{background:#000;padding:40px 0 0}
+			.feature-tiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:1170px;max-width:100%;margin:0 auto}
+			.feature-tile{text-decoration:none;border-radius:20px;display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;box-sizing:border-box;color:#fff;
+			    font-size:clamp(22px,2.2vw,30px);font-weight:700;text-align:center;transition:transform .3s ease}
+			.feature-tile:hover{transform:translateY(-4px)}
+			.feature-tile-1{aspect-ratio:570/460;background:linear-gradient(135deg,#0f9d8a 0%,#3f51c9 55%,#6d3fd1 100%)}
+			.feature-tile-2{background:linear-gradient(135deg,#8b7bff 0%,#c13f9f 100%)}
+			@media (max-width:1199px){.feature-tiles-grid{width:940px}}
+			@media (max-width:979px){.feature-tiles-grid{width:724px}}
+			@media (max-width:767px){
+				.feature-tiles-grid{grid-template-columns:1fr;gap:20px;width:calc(100% - 40px)}
+				.feature-tile-1,.feature-tile-2{aspect-ratio:351/210;padding:32px 20px}
+			}
 			@media (max-width:767px){
 				.hero-b{padding-left:24px;padding-right:24px}
 				.hero-b-headline{font-size:clamp(24px,7.6vw,40px)}
@@ -99,7 +112,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 				.br-m{display:inline}
 			}
 		</style>
-		<link rel="stylesheet" href="assets/site-header.css?v=4">
+		<link rel="stylesheet" href="assets/site-header.css?v=6">
 	</head>
 	<body class="home page-template-default page page-id-62 no-transitions mejs-semplice-ui">
 						<header class="site-header site-header--c"><div class="sh-inner">
@@ -122,9 +135,13 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 				</div>
 			<!-- content fade -->
 			<div class="fade-content">
+				<div class="feature-tiles"><div class="feature-tiles-grid">
+					<a class="feature-tile feature-tile-1" href="work/connected-enterprise/">Connected Enterprise</a>
+					<a class="feature-tile feature-tile-2" href="work/genai-journey/">Project 2</a>
+				</div></div>
 				<div id="content-holder" class=""><div id="content_ene4fbmjj" class="content-thumbnails" data-sort="1">
 
-				<div class="content-container" style="padding-top: 40px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span8" data-thumb-src="./wp-content/uploads/2020/12/big1-1.png"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2.png"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+				<div class="content-container" style="padding-top: 30px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span8" data-thumb-src="./wp-content/uploads/2020/12/big1-1.png"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2.png"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);

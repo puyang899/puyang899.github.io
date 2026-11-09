@@ -1,6 +1,6 @@
-/* Connected Enterprise content in the genai-journey template schema.
-   Anonymized for public use. Image strings: path = screen, d:kind = diagram, ph:note = labeled placeholder. */
+/* Connected Enterprise content (story-bank edition), template schema. Anonymized for public use. Image strings: path = screen, d:kind = diagram, ph:note = placeholder. */
 window.DATA = {
+  "heroNetwork": true,
   "pillars": [
     {
       "id": "pro",
@@ -15,57 +15,57 @@ window.DATA = {
     {
       "id": "gov",
       "name": "Adobe-Assisted",
-      "tag": "Structure first",
+      "tag": "Prove it safely",
       "color": "#6d7bff",
-      "value": "Same Bert, one profile.",
-      "body": "Enterprise changes are high risk. Merging profiles across hundreds of thousands of users is not a button you hand to an admin on day one. Phase 1 is guided by Adobe: structured workflows, humans in the loop, and a platform that stays consistent while we learn what customers really need.",
+      "value": "Experts turn it on, so customers get the value without the risk.",
+      "body": "Connecting organizations is a high-stakes, partly irreversible change to identity, storage and licensing for every user in a company. So we shipped first with Adobe specialists running the process beside the customer's admin. I designed the staged enablement model, the admin-side indicators and every moment the end user would notice.",
       "outcomes": [
         "End users stop switching profiles",
-        "Fewer escalations to support",
-        "Customers unblocked, one org at a time"
+        "Customers unblocked, one org at a time",
+        "A playbook worth encoding"
       ],
       "features": [
-        "Guided setup with Adobe",
-        "Unified end-user profile",
-        "Clear status in the admin hierarchy"
+        "Staged enablement",
+        "Connected Enterprise indicators",
+        "Impacted-features banners"
       ],
       "n": 1
     },
     {
       "id": "vis",
-      "name": "Admin Self-Serve",
-      "tag": "Autonomy second",
+      "name": "AI-Assisted Self-Serve",
+      "tag": "Encode the expert",
       "color": "#2ec4b6",
-      "value": "One console, one mental model.",
-      "body": "Two admin surfaces meant two mental models, duplicated logic and a hard ceiling on self-serve. Phase 2 unifies them into a single Admin Console that serves every admin role, so enterprises can run Connected Enterprise on their own with confidence and control.",
-      "outcomes": [
-        "One shell for every admin role",
-        "Shared patterns that scale across clouds",
-        "Confidence and visibility at scale"
-      ],
-      "features": [
-        "Unified Admin Console",
-        "Role-based views",
-        "Shared permission model"
-      ],
-      "n": 2
-    },
-    {
-      "id": "com",
-      "name": "AI Agentic",
-      "tag": "Intelligence third",
-      "color": "#ee4f9a",
-      "value": "Say what you want. Approve what happens.",
-      "body": "This is what the platform was built for. Admins express intent and an assistant does the work, but only because phases 1 and 2 gave it a structured system to reason over. Trust is the design problem: every consequential action is previewed, explained and approved by a person.",
+      "value": "Admins express intent. The system handles execution, transparently and safely.",
+      "body": "Phase 1 worked, and it exposed the bottleneck: every setup needed an Adobe expert. So I asked what would happen if the product were the expert. The platform already supported an assistant, so there was no reason to wait. It shows the future state, names risks next to benefits, states its confidence, and waits for the admin to approve.",
       "outcomes": [
         "Intent instead of configuration",
         "Risk shown next to benefit",
-        "Humans approve every consequential change"
+        "People approve every consequential change"
       ],
       "features": [
         "Readiness health score",
         "Preview before consent",
         "Profile consolidation guide"
+      ],
+      "n": 2
+    },
+    {
+      "id": "com",
+      "name": "Unified Self-Serve",
+      "tag": "One platform",
+      "color": "#ee4f9a",
+      "value": "System relationships, not screens.",
+      "body": "The assistant runs on today's two surfaces, but admins still live in two mental models, with duplicated logic and a ceiling on self-serve. Phase 3 is the deeper fix, and it is independent of Phase 2 and follows it on the roadmap. It is an information architecture project, not a UI cleanup. It defines how permissions, ownership and policies work across all clouds, then expresses that as one shell with role-based views.",
+      "outcomes": [
+        "One mental model for every admin",
+        "One coherent system for the AI to reason over",
+        "Shared patterns that scale across clouds"
+      ],
+      "features": [
+        "Unified Admin Console",
+        "Role-based views",
+        "Shared permission model"
       ],
       "n": 3
     }
@@ -77,7 +77,7 @@ window.DATA = {
       "role": "Creative",
       "kind": "End user",
       "img": "assets/bert.png",
-      "desc": "A designer at Acme with one profile for Marketing and another for Creative."
+      "desc": "A creative at Acme with profiles in both the Marketing and Creative organizations."
     },
     {
       "id": "amy",
@@ -85,7 +85,7 @@ window.DATA = {
       "role": "System admin",
       "kind": "Admin",
       "img": "assets/amy.jpg",
-      "desc": "Manages products, users and access rules for one of Acme's two orgs."
+      "desc": "Manages products, users and access rules for one of Acme's orgs."
     },
     {
       "id": "ethan",
@@ -93,13 +93,13 @@ window.DATA = {
       "role": "Global admin",
       "kind": "Admin",
       "img": "assets/ethan.jpg",
-      "desc": "Manages the org hierarchy across all of Acme. The main voice of the AI story."
+      "desc": "Responsible for the company-wide Adobe hierarchy. The voice of the AI story."
     }
   ],
   "steps": [
     {
       "n": 1,
-      "title": "The profile wall",
+      "title": "Two orgs, two Berts",
       "short": "Profile wall",
       "pillar": "pro",
       "cap": "Profile wall",
@@ -107,19 +107,23 @@ window.DATA = {
       "status": "now",
       "who": [],
       "line": "Bert gets the brand, then loses his own work.",
-      "story": "A colleague shares a brand with Bert. It lives on his Marketing profile. To add his designs from Creative he has to switch profiles, and the moment he does, everything on the first profile disappears. He is stuck.",
-      "value": "A workflow blocker that turns into support tickets.",
+      "story": "Sophia in Marketing invites Bert to the WKND brand. He opens it from his Creative profile and it is not there. He switches profiles to find it, and now his Creative files are gone. A creative with access in two orgs has two profiles, two storage buckets and two app lists.",
+      "value": "Workflow friction and storage fragmentation, felt by the person doing the work.",
       "moment": "The brand is there. His assets are not.",
       "imgs": [
         "assets/sophia-invite.jpg",
-        "assets/pre-brands.jpg",
-        "assets/pre-empty.jpg"
+        "d:twoprofiles"
       ],
       "names": [
-        "A shared brand arrives on his Marketing profile",
-        "Brand open, designs out of reach",
-        "After switching: no files"
-      ]
+        "Sophia shares a brand with Bert",
+        "Why it breaks: two identities for one person"
+      ],
+      "whos": [
+        "bert",
+        "bert"
+      ],
+      "pid": "bert",
+      "lens": "He never asked for two profiles. He just wanted to open the brand and add his work."
     },
     {
       "n": 2,
@@ -130,16 +134,21 @@ window.DATA = {
       "when": "The problem",
       "status": "now",
       "who": [],
-      "line": "Separate consoles are a feature. Separate experiences are the bug.",
-      "story": "Enterprises divide administration by product or by business unit for legal, compliance and org reasons, and admins want those boundaries. But end users work across them. Admins can manage separately, yet cannot enable cross-cloud collaboration, and storage fragments per profile.",
-      "value": "Admins want to manage separately. End users should not feel the separation.",
+      "line": "Admins want to manage separately. End users shouldn't feel the separation.",
+      "story": "Enterprises split Adobe into organizations by business unit, by region, or because an acquisition never got merged. For admins that is a strength: clear boundaries, separate budgets, separate policies. For end users it is friction, and cross-cloud workflows like a content supply chain break at the seams.",
+      "value": "Keep the boundaries. Remove the seams.",
       "moment": "A boundary that protects the company and slows the person.",
       "imgs": [
         "d:boundaries"
       ],
       "names": [
         "Orgs, products, storage and users: where the seams show"
-      ]
+      ],
+      "whos": [
+        null
+      ],
+      "pid": "amy",
+      "lens": "Her boundaries are correct and intentional. What she lacks is a way to let work cross them safely."
     },
     {
       "n": 3,
@@ -151,43 +160,55 @@ window.DATA = {
       "status": "now",
       "who": [],
       "line": "Concept testing with enterprise admins says the same thing.",
-      "story": "Research with pilot customers confirmed two patterns: some divide administration by product, others by business or organizational structure. Both groups wanted Connected Enterprise, for the relief it brings their end users.",
+      "story": "I partnered with UX research on concept testing with enterprise admins from global companies, using interactive prototypes and advisory workshops. Admins were enthusiastic about unified identity, but they wanted connection without giving up control. What they asked for shaped everything that followed.",
       "value": "A shared problem across very different organizations.",
-      "moment": "Every participant was excited about the relief for their end users.",
+      "moment": "Excitement about the relief for end users, and a clear list of fears.",
       "imgs": [
-        "ph:Research highlight reel or quote cards. Add: 2 to 3 anonymized participant quote cards, or a short clip of the research synthesis.",
-        "d:quote"
+        "d:research"
       ],
       "names": [
-        "Space for research evidence",
-        "What customers said"
-      ]
+        "What enterprise admins told us"
+      ],
+      "whos": [
+        null
+      ],
+      "pid": "amy",
+      "lens": "Admins like her said it in different words: end-user escalations are the cost they want gone."
     },
     {
       "n": 4,
-      "title": "Guided by Adobe first",
-      "short": "Guided setup",
+      "title": "Staged enablement",
+      "short": "Staged enablement",
       "pillar": "gov",
-      "cap": "Guided setup",
+      "cap": "Staged enablement",
       "when": "Phase 1",
       "status": "now",
       "who": [],
-      "line": "Start where the risk is highest, with a human in the loop.",
-      "story": "Rather than handing admins a self-serve merge, Phase 1 is Adobe-assisted. Admins see clear confirmation in the hierarchy that an org is connected, and automation rules explain exactly what is changing and why, so nothing happens by surprise.",
-      "value": "Reduce enterprise risk and standardize workflows before handing over control.",
-      "moment": "A visible indicator and a banner that explains the impact.",
+      "line": "Early steps are reversible. Later steps are not. The UI makes that line explicit.",
+      "story": "Adobe specialists run a staged model beside the customer's admin: a pre-analysis report, then Connected Enterprise on with no users changed yet, then a small test list, then batches, then all eligible users. Admins see clear confirmation in the hierarchy, and a banner tells system admins which features are impacted before anything changes.",
+      "value": "Unified identities without betting the company on a blind switch.",
+      "moment": "A visible indicator, and a banner that explains the impact.",
       "imgs": [
+        "d:stages",
         "assets/gac-visual.jpg",
         "assets/impacted-features.jpg"
       ],
       "names": [
+        "The five-step enablement model",
         "Global admin: Connected Enterprise status in the hierarchy",
-        "System admin: a banner explains impacted automation rules"
-      ]
+        "System admin: impacted automation rules, flagged before they change"
+      ],
+      "whos": [
+        null,
+        "ethan",
+        "amy"
+      ],
+      "pid": "amy",
+      "lens": "She sees that her auto-assignment rules are affected, and why, before they change."
     },
     {
       "n": 5,
-      "title": "Same Bert, one profile",
+      "title": "One profile, one place",
       "short": "Bert resolved",
       "pillar": "gov",
       "cap": "Bert resolved",
@@ -195,212 +216,180 @@ window.DATA = {
       "status": "now",
       "who": [],
       "line": "The payoff: Bert simply works.",
-      "story": "Bert gets an email explaining the change. Next time he signs in there is no profile picker at all. He opens the same shared brand and sees his own assets next to it, in one place.",
+      "story": "Bert gets an email saying no action is needed. Next time he signs in there is no profile picker at all. He opens the same shared brand and sees his own work next to it, in one place.",
       "value": "End users stop switching profiles. Escalations stop at the source.",
       "moment": "No profile picker. No missing files.",
       "imgs": [
-        "assets/bert-email.jpg",
-        "assets/signin-no-picker.jpg",
+        "d:oneprofile",
         "assets/express-brands-shared.jpg"
       ],
       "names": [
-        "An email explains the change",
-        "Sign in: no profile picker",
-        "Shared brand and his own, together"
-      ]
+        "Before and after, in three moments",
+        "Shared brand and his own work, together"
+      ],
+      "whos": [
+        "bert",
+        "bert"
+      ],
+      "pid": "bert",
+      "lens": "A clear email, one sign-in, and the brand and his work in the same place."
     },
     {
       "n": 6,
-      "title": "One Admin Console",
-      "short": "Unified console",
+      "title": "Encode the expert",
+      "short": "Expert in the product",
       "pillar": "vis",
-      "cap": "Unified console",
+      "cap": "Expert in the product",
       "when": "Phase 2",
       "status": "now",
       "who": [],
-      "line": "Redesign the system relationships, not the screens.",
-      "story": "Admins used two surfaces: one for org-level management, one for hierarchy-level decisions. Two mental models, duplicated logic, and a ceiling on self-serve. We unified them into a single console where every admin role gets its own view of the same platform, and shared patterns scale to every cloud.",
-      "value": "Self-serve that scales, on one permission and ownership model.",
-      "moment": "Two stacked consoles become one shell.",
+      "line": "Phase 2 puts the Adobe specialist inside the product.",
+      "story": "The process was the bottleneck: manual, expert-dependent, and it did not scale. Admins asked it directly: \"Do we have to do this manually?\" I ran design charrettes and a note-and-vote with design, product and engineering. Three ideas rose to the top, and together they form an assistant that never acts blind.",
+      "value": "Self-serve without the anxiety. Better information, faster. People stay in control.",
+      "moment": "From rough sketches to a product that explains, previews and asks.",
       "imgs": [
-        "d:unify",
-        "ph:Before / after: the unified Admin Console. Add: Figma screens of the two consoles (before) and the unified console (after). A screen recording of switching admin roles would be ideal."
-      ],
-      "names": [
-        "Two surfaces, one platform underneath",
-        "Unified Admin Console"
-      ]
-    },
-    {
-      "n": 7,
-      "title": "Say what you want",
-      "short": "Preview before consent",
-      "pillar": "com",
-      "cap": "Preview before consent",
-      "when": "Phase 3",
-      "status": "now",
-      "who": [],
-      "line": "Express intent. See the future state. Then decide.",
-      "story": "In Phase 3 the admin stops executing and starts expressing intent. Three ideas rose to the top of a cross-functional workshop: a readiness health score, a preview of the org's future state before anything is enabled, and a guide that weighs the pros and cons of consolidating profiles.",
-      "value": "Better information, faster. People stay in control.",
-      "moment": "Ethan asks what merging Bert's profiles would do, and sees it before it happens.",
-      "imgs": [
-        "d:demo",
-        "ph:Screen recording: preview before consent. Add: a prototype screen recording (MP4/WebM) of the assistant flow. Set the video path on this beat in data.js.",
+        "d:quote6",
         "d:ideas"
       ],
       "names": [
-        "Try it: the preview-before-consent flow",
-        "Prototype recording",
+        "What admins asked",
         "Three ideas that rose to the top"
-      ]
+      ],
+      "whos": [
+        null,
+        null
+      ],
+      "pid": "ethan",
+      "lens": "The expert's judgment, available at any hour, in plain language."
+    },
+    {
+      "n": 7,
+      "title": "Intent, not configuration",
+      "short": "Intent",
+      "pillar": "vis",
+      "cap": "Intent",
+      "when": "Phase 2",
+      "status": "now",
+      "who": [],
+      "line": "Express intent. The system handles execution.",
+      "story": "Today an admin has to configure this, assign that and check the other thing. With the assistant, Ethan says what he wants: create an org hierarchy for Acme HQ, organized by region. The assistant drafts it on the canvas, and Ethan edits and submits. The canvas stays the source of truth, and chat is the steering wheel.",
+      "value": "AI drafts. The human decides.",
+      "moment": "One sentence becomes a draft hierarchy he can edit.",
+      "imgs": [
+        "d:intentflow",
+        "assets/ai-intent.jpg",
+        "assets/ai-drafts.jpg"
+      ],
+      "names": [
+        "From intent to a draft hierarchy",
+        "Ethan states his intent in plain language",
+        "The assistant drafts the hierarchy on the canvas"
+      ],
+      "whos": [
+        null,
+        "ethan",
+        "ethan"
+      ],
+      "pid": "ethan",
+      "lens": "He describes the outcome. He does not click through ten settings."
     },
     {
       "n": 8,
-      "title": "Designing for trust",
-      "short": "Trust",
-      "pillar": "com",
-      "cap": "Trust",
-      "when": "Phase 3",
+      "title": "Preview before consent",
+      "short": "Flagship AI moment",
+      "pillar": "vis",
+      "cap": "Flagship AI moment",
+      "when": "Phase 2",
       "status": "now",
       "who": [],
-      "line": "Trust before capability. The inversion of consumer AI.",
-      "story": "Enterprise AI lives in high-stakes territory. Five challenges shaped the work, and three contributions answered them: an interaction model that goes intent, preview, consent; trust patterns that show confidence and risk beside benefit; and guardrails where AI proposes and admins approve.",
-      "value": "An assistant that gets adopted, not blocked in security review.",
+      "line": "Show the future. Name the risk. State the confidence. Then wait for a yes.",
+      "story": "Ethan asks what his org would look like with Connected Enterprise on, and gets a visual preview with warnings. Then he asks about one user: what is the impact of merging Bert Smith's profiles? The answer always has the same trust-building shape: current and unified profile, the benefit, the risk, and a confidence level. Try it yourself.",
+      "value": "\"The agent is reasoning over the system we built.\"",
+      "moment": "Benefit, risk and confidence, before anything changes.",
+      "imgs": [
+        "d:demo",
+        "assets/ai-preview.jpg",
+        "assets/ai-merge.jpg",
+        "ph:Screen recording: preview before consent. Add the prototype recording: Ethan asks, preview is generated, he asks about Bert, sees benefit, risk and confidence, approves."
+      ],
+      "names": [
+        "Try it: the preview-before-consent flow",
+        "A preview of the future org, with warning badges",
+        "Impact of merging Bert's profiles: benefit, risk, confidence",
+        "Prototype recording"
+      ],
+      "whos": [
+        "ethan",
+        "ethan",
+        "ethan",
+        "ethan"
+      ],
+      "pid": "ethan",
+      "lens": "Benefit, risk and confidence, grounded in his real org, and the choice stays his."
+    },
+    {
+      "n": 9,
+      "title": "Trust before capability",
+      "short": "Trust",
+      "pillar": "vis",
+      "cap": "Trust",
+      "when": "Phase 2",
+      "status": "now",
+      "who": [],
+      "line": "The inversion of consumer AI.",
+      "story": "Consumer AI ships capability and earns trust later. Enterprise AI must earn trust first, or it never gets past security review. Five challenges shaped the work, and three contributions answered them. Each one traces back to something admins told us.",
+      "value": "\"Transparently and safely\" is the difference between an AI that gets adopted and one that gets blocked.",
       "moment": "Nothing consequential happens without a person saying yes.",
       "imgs": [
+        "d:quote9",
         "d:trust"
       ],
       "names": [
+        "What admins said",
         "The trust loop and the patterns behind it"
-      ]
+      ],
+      "whos": [
+        null,
+        null
+      ],
+      "pid": "ethan",
+      "lens": "He approves each change with the full picture, and can reverse it."
+    },
+    {
+      "n": 10,
+      "title": "One platform, role-based views",
+      "short": "Unified console",
+      "pillar": "com",
+      "cap": "Unified console",
+      "when": "Phase 3",
+      "status": "direction",
+      "who": [],
+      "line": "One building, one front door, and the concierge works every floor.",
+      "story": "The assistant runs on today's two surfaces, but admins still moved between the Global Admin Console, the Admin Console and product surfaces. Two mental models meant duplicated logic and a hard ceiling on self-serve. I defined how permissions, ownership and policies work across all clouds, then expressed it as one shell where each admin role gets its own view. Phase 3 makes self-serve durable, and the AI moves into it natively: the same trust model, one source of truth.",
+      "value": "One mental model for every admin, and one coherent system for the AI.",
+      "moment": "Two consoles become one shell, with a view per role.",
+      "imgs": [
+        "assets/today-ac.jpg",
+        "assets/unified-wire.jpg",
+        "ph:Hi-fi unified Admin Console. Add: high-fidelity screens of the unified console, or a recording of switching admin roles.",
+        "d:roles"
+      ],
+      "names": [
+        "Today: a separate Admin Console",
+        "Direction: one unified surface",
+        "Unified Admin Console",
+        "One shell, a view for each admin role"
+      ],
+      "whos": [
+        "amy",
+        "ethan",
+        null,
+        null
+      ],
+      "pid": "amy",
+      "lens": "One console, one vocabulary, a view scoped to her role."
     }
   ],
-  "personaStories": {
-    "bert": {
-      "home": "Creative Cloud apps",
-      "label": "End user view",
-      "hook": "Bert wants to design, not manage profiles.",
-      "goal": "Open the brand, add his work, and keep going.",
-      "value": "One profile, all his files and apps.",
-      "beats": [
-        {
-          "n": 1,
-          "lens": "He opens the shared brand, switches profile to add his designs, and his files vanish. Same person, two half-views of his work."
-        },
-        {
-          "n": 2,
-          "lens": "He never asked for two orgs. He only feels the seam when he tries to collaborate across it."
-        },
-        {
-          "n": 3,
-          "lens": "He is not in the study, but every participant described him: the person who cannot find their files."
-        },
-        {
-          "n": 4,
-          "lens": "Nothing to do. His company is being connected carefully, off to the side of his work."
-        },
-        {
-          "n": 5,
-          "lens": "He gets a clear email, signs in once, and the brand and his work are in the same place. No action needed."
-        },
-        {
-          "n": 6,
-          "lens": "He does not see this phase directly. He feels it as everything continuing to work as his company scales."
-        },
-        {
-          "n": 7,
-          "lens": "He is the subject of the question. The assistant shows what unifying his profiles would unlock, and what it would not."
-        },
-        {
-          "n": 8,
-          "lens": "Someone who can see what changes for him has already approved it, and can undo it."
-        }
-      ]
-    },
-    "amy": {
-      "home": "Admin Console",
-      "label": "System admin view",
-      "hook": "Amy keeps Acme Creative running and absorbs every escalation.",
-      "goal": "Unblock her people without losing control of products and access.",
-      "value": "Clear signals about what changes and why.",
-      "beats": [
-        {
-          "n": 1,
-          "lens": "She sees the same story as a queue of requests. People cannot find their work and she cannot fix it from her console."
-        },
-        {
-          "n": 2,
-          "lens": "Her boundaries are correct and intentional. What she lacks is a way to let work cross them safely."
-        },
-        {
-          "n": 3,
-          "lens": "Admins like her said the same thing in different words: end user escalations are the cost they want gone."
-        },
-        {
-          "n": 4,
-          "lens": "She notices her automatic assignment rules are affected, and the banner tells her exactly why and who to contact."
-        },
-        {
-          "n": 5,
-          "lens": "Escalations from her org drop. The question she used to field no longer comes up."
-        },
-        {
-          "n": 6,
-          "lens": "She gets one console and one vocabulary, with a view scoped to her role."
-        },
-        {
-          "n": 7,
-          "lens": "She gets a clear preview of the impact on her users before anyone commits."
-        },
-        {
-          "n": 8,
-          "lens": "She sees what the assistant proposes within her own permissions, and why."
-        }
-      ]
-    },
-    "ethan": {
-      "home": "Global Admin Console",
-      "label": "Global admin view",
-      "hook": "Ethan oversees the whole hierarchy and carries the platform decisions.",
-      "goal": "Connect Acme's orgs safely, and know the impact before it happens.",
-      "value": "From guided setup, to self-serve, to an assistant he can trust.",
-      "beats": [
-        {
-          "n": 1,
-          "lens": "He sees the pattern at hierarchy level: the structure he set up for governance is the structure that splits his users' work."
-        },
-        {
-          "n": 2,
-          "lens": "He needs one model where boundaries stay, and the user experience stops reflecting them."
-        },
-        {
-          "n": 3,
-          "lens": "Hierarchy-level admins confirmed both ways of dividing an enterprise, so the model had to support both."
-        },
-        {
-          "n": 4,
-          "lens": "Inside the hierarchy he sees Connected Enterprise enabled for his org, with a clear explanation of what changes."
-        },
-        {
-          "n": 5,
-          "lens": "The structure he set up now serves users instead of splitting them, which is the proof he needs to take the next step."
-        },
-        {
-          "n": 6,
-          "lens": "He manages the hierarchy and the org detail in the same place, with the same patterns, and can run it himself."
-        },
-        {
-          "n": 7,
-          "lens": "He asks in plain language and gets benefit, risk and confidence, grounded in the real org."
-        },
-        {
-          "n": 8,
-          "lens": "He approves each change with the full picture, and reverses it if he needs to."
-        }
-      ]
-    }
-  },
   "trust": {
     "challenges": [
       "High-stakes actions",
@@ -411,15 +400,15 @@ window.DATA = {
     ],
     "patterns": [
       {
-        "t": "Intent, preview, consent",
+        "t": "Interaction model: intent, preview, consent",
         "d": "AI never acts on a consequential change on its own."
       },
       {
-        "t": "Confidence and risk, together",
+        "t": "Trust patterns: confidence and risk, together",
         "d": "Benefit never appears without the risk that comes with it."
       },
       {
-        "t": "AI proposes, admins approve",
+        "t": "Guardrails: AI proposes, admins approve",
         "d": "Consequential actions stay reversible."
       }
     ]
@@ -427,36 +416,151 @@ window.DATA = {
   "ideas": [
     {
       "t": "Readiness health score",
-      "d": "A score with a confidence level and concrete steps to improve readiness."
+      "d": "A score with a confidence level and steps to improve it. Replaces the expert's \"are you ready?\" call.",
+      "img": "assets/sk-health.jpg"
     },
     {
       "t": "Preview before consent",
-      "d": "An interactive picture of the org's future state before anything is enabled."
+      "d": "An interactive picture of the org's future state before enabling. Answers the fear of irreversibility.",
+      "img": "assets/sk-preview.jpg"
     },
     {
       "t": "Profile consolidation guide",
-      "d": "Pros and cons for each user, so the decision is informed."
+      "d": "Pros and cons for each consolidation, so a per-user risk becomes an informed decision.",
+      "img": "assets/sk-guide.jpg"
     }
   ],
-  "quote": {
-    "text": "It is just going to be so significant for our users. I just cannot wait!",
-    "by": "Enterprise admin, concept testing"
+  "research": {
+    "quotes": [
+      {
+        "text": "It is just going to be so significant for our users. I cannot wait!",
+        "by": "Enterprise admin, global company"
+      },
+      {
+        "text": "I would never want to manage this at an individual level. That is not scalable.",
+        "by": "Enterprise admin, global company"
+      }
+    ],
+    "findings": [
+      {
+        "t": "Strong enthusiasm",
+        "d": "Unified identity across orgs was welcomed."
+      },
+      {
+        "t": "Keep admin boundaries",
+        "d": "Connection without giving up control."
+      },
+      {
+        "t": "Reversibility is essential",
+        "d": "The fear that shaped preview before consent."
+      },
+      {
+        "t": "Unsupported products",
+        "d": "A major risk. Admins asked for the list up front."
+      }
+    ]
+  },
+  "quotes": {
+    "6": {
+      "text": "Do we have to do this manually?",
+      "by": "Enterprise admin, global company"
+    },
+    "9": {
+      "text": "This feature should never be enabled without some sort of secondary security requirement.",
+      "by": "Enterprise admin, global company"
+    }
+  },
+  "roles": [
+    {
+      "name": "Ethan",
+      "role": "Global admin",
+      "img": "assets/ethan.jpg",
+      "d": "Hierarchy, policies, Connected Enterprise"
+    },
+    {
+      "name": "Amy",
+      "role": "System admin",
+      "img": "assets/amy.jpg",
+      "d": "Org settings, users, identity"
+    },
+    {
+      "name": "Jenny",
+      "role": "Product admin",
+      "img": "assets/jenny.jpg",
+      "d": "Products and assignments"
+    },
+    {
+      "name": "Tom",
+      "role": "Storage admin",
+      "img": "assets/tom.jpg",
+      "d": "Storage, ownership, content"
+    }
+  ],
+  "stages": [
+    [
+      "1",
+      "Pre-analysis",
+      "Who has multiple profiles, what is unsupported, what will change",
+      1
+    ],
+    [
+      "2",
+      "Connected Enterprise on",
+      "Org relationship set. No users changed yet",
+      1
+    ],
+    [
+      "3",
+      "Test mode",
+      "A small test list is unified first",
+      1
+    ],
+    [
+      "4",
+      "Batches",
+      "Roll out in groups",
+      0
+    ],
+    [
+      "5",
+      "All eligible users",
+      "The point of no return",
+      0
+    ]
+  ],
+  "whyOrder": {
+    "title": "Independent tracks, sequenced by value",
+    "text": "The assistant does not need a new console, so AI went first on today's surfaces. Unification followed as the deeper, longer-term fix, and the AI moves into it natively.",
+    "points": [
+      [
+        "Biggest bottleneck",
+        "Setup still needed an Adobe expert. The assistant is that expert, made self-serve."
+      ],
+      [
+        "Answers the research",
+        "Fear of irreversible change became preview before consent."
+      ],
+      [
+        "Soonest to ship",
+        "It runs on the surfaces customers already use."
+      ]
+    ]
   },
   "headline": [
-    "From expert-dependent operations",
+    "From expert-dependent",
     "to an AI-ready platform."
   ],
   "eyebrow": "Enterprise platform & AI",
-  "lead": "How we redesigned the way Adobe's clouds connect for large enterprises, one phase at a time, so that AI could finally act on a platform it can trust.",
-  "role": "Platform design lead. I aligned 80+ product and service teams, defined the platform principles every cloud now follows, and designed the system relationships, not just the screens.",
+  "lead": "Large companies want their organizations kept apart, but the people doing the work shouldn't feel the walls. I led the design of Connected Enterprise across three phases, taking it from expert-run setup to AI-assisted self-serve to one unified platform.",
+  "role": "Staff designer and platform design lead across all three phases. I owned the end-to-end admin and end-user experience, the staged enablement model, and the AI interaction model of intent, preview and consent. I ran design charrettes with product and engineering, partnered with UX research on concept testing, and aligned dozens of product teams whose surfaces are affected.",
   "stats": [
     [
       "3",
       "phases, each earning the next"
     ],
     [
-      "80+",
-      "teams aligned on one platform model"
+      "Dozens",
+      "of product teams aligned on one model"
     ],
     [
       "1",
@@ -466,13 +570,13 @@ window.DATA = {
   "principles": [
     {
       "n": "1",
-      "t": "AI requires structured platforms first",
-      "d": "You cannot bolt agentic experiences onto fragmentation. You earn them."
+      "t": "Same principles, bigger surface",
+      "d": "The expert's playbook became the AI's behavior, then the platform's foundation."
     },
     {
       "n": "2",
       "t": "Enterprise trust grows incrementally",
-      "d": "Assisted, then autonomous, then intelligent. That order is how you bring a customer along."
+      "d": "Assisted, then autonomous, then intelligent. That order brings a customer along."
     },
     {
       "n": "3",
@@ -480,23 +584,23 @@ window.DATA = {
       "d": "System relationships, not screens."
     }
   ],
-  "closing": "Connected Enterprise took administration from expert-driven operations to an AI-ready platform, and opened the door to Adobe's next intelligent experiences.",
+  "closing": "Phase 1 proved the value. Phase 2 made it self-serve with AI. Phase 3 makes it last. Connected Enterprise took administration from expert-driven operations to an AI-ready platform, and opened the door to Adobe's next intelligent experiences.",
   "connect": [
     {
-      "t": "Org hierarchy",
-      "d": "One model for how orgs, products and users relate."
+      "t": "The playbook becomes the assistant",
+      "d": "Every manual step Adobe support did is a step the assistant learns to explain."
     },
     {
-      "t": "Unified profile",
-      "d": "One identity per person, across clouds."
+      "t": "Fear shapes the design",
+      "d": "Admins feared irreversible change, so AI had to preview before consent."
     },
     {
-      "t": "Shared storage",
-      "d": "Assets stay with the person, not the profile."
+      "t": "AI shipped first, the platform is where it grows up",
+      "d": "Independent tracks, sequenced by value. Unification follows, and the assistant becomes native to it."
     },
     {
-      "t": "Permission model",
-      "d": "The same ownership rules for every admin role."
+      "t": "One model makes agents auditable",
+      "d": "One permission, ownership and policy model is the path from assisted to autonomous to intelligent."
     }
   ],
   "demo": {
@@ -561,5 +665,76 @@ window.DATA = {
       "text": "Reverted. Bert Smith's two profiles are back as they were."
     }
   },
-  "disclaimer": "Names, organizations and data in the screens are illustrative. Some work is in progress and subject to change."
+  "disclaimer": "Names, organizations and data in the screens are illustrative. Some work is in progress and subject to change.",
+  "quote": {
+    "text": "It is just going to be so significant for our users. I cannot wait!",
+    "by": "Enterprise admin, global company"
+  },
+  "flows": {
+    "twoprofiles": {
+      "note": "One person, two identities",
+      "steps": [
+        [
+          "Creative profile",
+          "His own work",
+          "Files, storage and apps live here"
+        ],
+        [
+          "Enterprise profile",
+          "The shared brand",
+          "Sophia invites him from the company org"
+        ],
+        [
+          "Switch to find it",
+          "Context lost",
+          "Each switch hides the other half of his work"
+        ]
+      ]
+    },
+    "oneprofile": {
+      "note": "Staged change, no surprises",
+      "steps": [
+        [
+          "Before",
+          "Two profiles",
+          "Two storage buckets and two app lists"
+        ],
+        [
+          "Sign in",
+          "One identity",
+          "No profile picker, nothing to choose"
+        ],
+        [
+          "After",
+          "One place",
+          "Shared brand and his own work, together"
+        ]
+      ]
+    },
+    "intentflow": {
+      "note": "Ethan stays in control",
+      "steps": [
+        [
+          "Intent",
+          "Say what you need",
+          "Plain language, no configuration"
+        ],
+        [
+          "Draft",
+          "Assistant proposes",
+          "An org hierarchy drawn on the canvas"
+        ],
+        [
+          "Edit",
+          "Adjust freely",
+          "Move, rename, remove"
+        ],
+        [
+          "Submit",
+          "Preview then consent",
+          "Nothing changes until he approves"
+        ]
+      ]
+    }
+  }
 };
