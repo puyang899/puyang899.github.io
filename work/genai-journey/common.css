@@ -11,7 +11,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.wrap{max-width:1250px;margin:0 auto;padding:0 40px}
 .dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
   background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:28px 28px;
   -webkit-mask-image:radial-gradient(ellipse at 15% 20%,#000,transparent 55%),radial-gradient(ellipse at 90% 80%,#000,transparent 50%);

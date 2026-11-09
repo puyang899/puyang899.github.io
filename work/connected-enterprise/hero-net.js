@@ -22,14 +22,13 @@
   }
 
   const R2 = rnd(11), P2 = [];
-  for (let i = 0; i < 72; i++) { const g = i % 4, a = g / 4 * 6.283 + .8, rr = R2() * 70 + 10, th = R2() * 6.283; P2.push({ g, hx: Math.cos(a) * 150, hy: Math.sin(a) * 150, ox: Math.cos(th) * rr, oy: Math.sin(th) * rr, z: R2(), ph: R2() * 6 }); }
+  for (let i = 0; i < 72; i++) { const g = i % 4, a = g / 4 * 6.283 + .8, rr = R2() * 60 + 10, th = R2() * 6.283; P2.push({ g, hx: Math.cos(a) * 120, hy: Math.sin(a) * 120, ox: Math.cos(th) * rr, oy: Math.sin(th) * rr, z: R2(), ph: R2() * 6 }); }
 
   const draw = (x, W, H, t, p) => {
-      const cx = W / 2, cy = H / 2, s = Math.min(W, H) / 380, rot = t * .08, ca = Math.cos(rot), sa = Math.sin(rot);
+      const cx = W / 2, cy = H / 2, s = Math.min(W, H) / 400, rot = t * .08, ca = Math.cos(rot), sa = Math.sin(rot);
       const q = P2.map(o => { const k = 1 - .55 * p, bx = o.hx * k + o.ox * (1 + .3 * p), by = o.hy * k + o.oy * (1 + .3 * p); const X = bx + Math.sin(t * .6 + o.ph) * 5, Y = by + Math.cos(t * .5 + o.ph) * 5; return { x: cx + (X * ca - Y * sa) * s, y: cy + (X * sa + Y * ca) * s, g: o.g, z: o.z }; });
       links(x, q, s, p, 62, 78, .85, .5); dots(x, q, s, p);
       const hp = Math.max(0, (p - .6) / .4); glow(x, cx, cy, 170 * s * hp, "#6c7bff", .12 * hp);
-      label(x, "One connected enterprise", cx, H - 22, hp * .85, 14);
   };
 
   let started = false;

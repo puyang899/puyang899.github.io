@@ -547,10 +547,10 @@ window.DATA = {
     ]
   },
   "headline": [
-    "From expert-dependent",
-    "to an AI-ready platform."
+    "Connecting orgs into",
+    "one AI-ready platform."
   ],
-  "eyebrow": "Enterprise platform & AI",
+  "eyebrow": "Connected Enterprise",
   "lead": "Large companies want their organizations kept apart, but the people doing the work shouldn't feel the walls. I led the design of Connected Enterprise across three phases, taking it from expert-run setup to AI-assisted self-serve to one unified platform.",
   "role": "Staff designer and platform design lead across all three phases. I owned the end-to-end admin and end-user experience, the staged enablement model, and the AI interaction model of intent, preview and consent. I ran design charrettes with product and engineering, partnered with UX research on concept testing, and aligned dozens of product teams whose surfaces are affected.",
   "stats": [

@@ -62,7 +62,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 
 		<!-- Option B style hero banner -->
 		<style>
-			.hero-b{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;padding:140px 64px 40px;box-sizing:border-box;
+			.hero-b{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;padding:140px max(40px,calc((100vw - 1170px)/2)) 40px;box-sizing:border-box;
 			    background:#0a0b0d;background-image:radial-gradient(circle at 15% 0%, rgba(126,242,195,.08), transparent 40%),
 			                       radial-gradient(circle at 85% 20%, rgba(139,123,255,.10), transparent 45%);}
 			.hero-b video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(20%) brightness(.85);}
@@ -101,18 +101,30 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			.feature-tile-2{background:linear-gradient(135deg,#8b7bff 0%,#c13f9f 100%)}
 			@media (max-width:1199px){.feature-tiles-grid{width:940px}}
 			@media (max-width:979px){.feature-tiles-grid{width:724px}}
+			@media (min-width:768px){
+				.feature-tiles-grid{width:min(1170px,calc(100% - 80px))}
+				section#thumbnails .container{width:min(1170px,calc(100% - 80px))!important;margin:0 auto}
+				section#thumbnails .grid-sizer{width:calc((100% + 30px)/12 - 30px)!important}
+				section#thumbnails .gutter-sizer{width:30px!important}
+				section#thumbnails .span4{width:calc((100% + 30px)/3 - 30px)!important}
+				section#thumbnails .span6{width:calc((100% + 30px)/2 - 30px)!important}
+				section#thumbnails .span8{width:calc((100% + 30px)*2/3 - 30px)!important}
+				section#thumbnails .span12{width:100%!important}
+			}
 			@media (max-width:767px){
 				.feature-tiles-grid{grid-template-columns:1fr;gap:20px;width:calc(100% - 40px)}
 				.feature-tile-1,.feature-tile-2{aspect-ratio:351/210;padding:32px 20px}
+				section#thumbnails .container{width:calc(100% - 40px)!important;margin:0 auto}
+				section#thumbnails .masonry-thumbs{margin-left:0!important;margin-right:0!important}
 			}
 			@media (max-width:767px){
-				.hero-b{padding-left:24px;padding-right:24px}
+				.hero-b{padding-left:20px;padding-right:20px}
 				.hero-b-headline{font-size:clamp(24px,7.6vw,40px)}
 				.br-d{display:none}
 				.br-m{display:inline}
 			}
 		</style>
-		<link rel="stylesheet" href="assets/site-header.css?v=6">
+		<link rel="stylesheet" href="assets/site-header.css?v=9">
 	</head>
 	<body class="home page-template-default page page-id-62 no-transitions mejs-semplice-ui">
 						<header class="site-header site-header--c"><div class="sh-inner">
@@ -128,7 +140,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			</video>
 			<div class="hero-b-inner">
 				<span class="hero-b-tag">// enterprise &amp; AI product design</span>
-				<h1 class="hero-b-headline">Designing <span class="grad">AI-powered</span><br class="br-m"> software<br class="br-d"> people trust.</h1>
+				<h1 class="hero-b-headline">Designing <span class="grad">AI-powered</span><br> software people trust.</h1>
 				<p class="hero-b-sub">I'm Pu Yang, Product Design Manager at Adobe. For 13+ years I've designed complex enterprise software, from cloud admin tools to clinical AI, making powerful systems clear and usable.</p>
 				<a class="hero-b-btn" href="about/">More about me →</a>
 			</div>

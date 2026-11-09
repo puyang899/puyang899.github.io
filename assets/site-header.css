@@ -29,12 +29,12 @@
 }
 .site-header *{box-sizing:border-box}
 .site-header a{text-decoration:none !important}
-.site-header .sh-inner{max-width:1440px; margin:0 auto; padding:22px 64px; display:flex; align-items:center; justify-content:space-between; gap:24px;
+.site-header .sh-inner{max-width:1250px; margin:0 auto; padding:22px 40px; display:flex; align-items:center; justify-content:space-between; gap:24px;
   transition:padding .3s ease}
 .site-header.is-scrolled .sh-inner{padding-top:14px; padding-bottom:14px}
 .site-header .sh-right{display:flex; align-items:center; gap:8px}
 .site-header .sh-nav ul{display:flex; gap:4px; list-style:none; margin:0; padding:0}
-.site-header .sh-nav a{display:block; font-family:var(--sh-sans) !important; font-size:16px; font-weight:600; color:var(--sh-sub) !important;
+.site-header .sh-nav a{display:block; line-height:24px; font-family:var(--sh-sans) !important; font-size:16px; font-weight:600; color:var(--sh-sub) !important;
   transition:color .2s ease, background-color .2s ease}
 .site-header .sh-nav a:hover,.site-header .sh-nav a:focus-visible,.site-header .sh-nav a[aria-current="page"]{color:var(--sh-ink) !important}
 .site-header a:focus-visible{outline:2px solid var(--sh-mint); outline-offset:3px; border-radius:6px}
