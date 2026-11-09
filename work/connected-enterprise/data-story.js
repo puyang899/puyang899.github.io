@@ -5,7 +5,7 @@
 window.CE = {
   title: "Connected Enterprise",
   eyebrow: "Enterprise platform & AI",
-  headline: ["Earn trust,", "then hand over control."],
+  headline: ["From expert-dependent operations", "to an AI-ready platform."],
   lead: "Large companies want their organizations kept apart, but the people doing the work shouldn't feel the walls. I led the design of Connected Enterprise across three phases, taking it from expert-run setup to AI-assisted self-serve to one unified platform.",
   role: "Staff designer and platform design lead across all three phases. I owned the end-to-end admin and end-user experience, the staged enablement model, and the AI interaction model of intent, preview and consent. I ran design charrettes with product and engineering, partnered with UX research on concept testing, and aligned dozens of product teams whose surfaces are affected.",
   stats: [["3", "phases, each earning the next"], ["Dozens", "of product teams aligned on one model"], ["1", "profile for every end user"]],

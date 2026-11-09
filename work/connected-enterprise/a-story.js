@@ -38,7 +38,7 @@
       <div class="a-metrics">${D.outcomes.metrics.map(m => `<div class="ph"><b>Metric placeholder</b><strong>${m.ph}</strong><span>${m.note}</span></div>`).join("")}</div>
       <ul class="a-ship">${D.outcomes.shipped.map(x => `<li>${x}</li>`).join("")}</ul></section>
     <section class="wrap sec"><div class="sec-head rv"><div class="eyebrow">My role</div><h2>Platform design lead</h2></div><div class="a-role"><p>${D.role}</p></div></section>`;
-  U.mount("a", html);
+  U.mount("a2", html);
 
   const upd = () => {
     $$(".a-beat").forEach(sec => {
