@@ -121,7 +121,7 @@
     <div class="sh-right"><nav class="sh-nav" aria-label="Main"><ul><li><a href="../../index.html" aria-current="page">Work</a></li><li><a href="../../about/">About</a></li></ul></nav><a class="sh-cta" href="mailto:depp899@gmail.com">Get in touch</a></div></div></header>`;
   function mount(opt, html) {
     document.body.insertAdjacentHTML("afterbegin", `<div class="dots"></div>${header}<main id="top">${html}</main>${footer()}
-      <nav class="opt-switch" aria-label="Design options (preview only)"><span>Option</span>${[["a1", "A1", "a1.html"], ["a2", "A2", "a2.html"], ["b", "B", "archive/b.html"], ["c", "C", "archive/c.html"]].filter(o => o[0][0] === "a" || opt === "b" || opt === "c").map(o => `<a href="${o[2]}" class="${o[0] === opt ? "on" : ""}">${o[1]}</a>`).join("")}</nav>`);
+      <nav class="opt-switch" aria-label="Design options (preview only)"><span>Option</span>${[["a1", "A1", "index.html"], ["a2", "A2", "archive/a2.html"], ["b", "B", "archive/b.html"], ["c", "C", "archive/c.html"]].filter(o => o[0][0] === "a" || opt === "b" || opt === "c").map(o => `<a href="${o[2]}" class="${o[0] === opt ? "on" : ""}">${o[1]}</a>`).join("")}</nav>`);
     $$(".demo-host").forEach(demo);
     bindPersona();
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });

@@ -76,7 +76,7 @@ window.DATA = {
       "name": "Bert",
       "role": "Creative",
       "kind": "End user",
-      "img": "assets/bert.png",
+      "img": "assets/bert-photo.jpg",
       "desc": "A creative at Acme with profiles in both the Marketing and Creative organizations."
     },
     {
