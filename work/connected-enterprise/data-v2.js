@@ -1,73 +1,77 @@
 /* Connected Enterprise v2: content overlay on data.js. Loaded after data.js, before common-v2.js.
-   Video slots: any step image may be .mp4 / .webm / .gif. Planned walkthroughs:
-   - Phase 2 (step 8): AI preview-before-consent walkthrough
-   - Phase 1 (step 4/5): self-serve / staged enablement walkthrough */
+   Video slots: any step image may be .mp4 / .webm / .gif. Walkthroughs: D.walkthroughs (full-width video after each phase's last step). */
 (function () {
   const D = window.DATA;
 
   D.headline = ["Connecting orgs into", "one AI-ready platform."];
   D.lead = "Big companies split Adobe into separate organizations on purpose. The people doing the work pay for it, with a profile for every org. I led design for Connected Enterprise across three phases: a pilot run by Adobe experts, then AI-assisted self-serve, then one unified admin platform.";
 
+  /* Placeholders marked "XX" / "#" are to be filled in by Pu */
   D.roleStrip = [
-    ["My role", "Staff designer, design lead for the platform"],
-    ["Scope", "Admin and end-user experience, staged enablement, AI interaction model"],
-    ["Partners", "Product, engineering, UX research, dozens of product teams"],
-    ["Status", "Phase 1 shipped · Phase 2 validated · Phase 3 in progress"]
+    ["Project info", ["20XX - Present", "Adobe Design", "Location TBD"]],
+    ["Teammates", ["# Product Managers", "# Engineers", "UX Research partner", "Dozens of product teams"]],
+    ["My role", "Staff designer and design lead across all three phases. I owned the admin and end-user experience and the AI interaction model, working closely with product, engineering and research."]
   ];
 
   D.problem = {
-    statement: "Admins want to manage separately, without limiting end users' cross-org work.",
-    lead: "Enterprises keep separate Adobe organizations for legal, budget and compliance reasons. That's healthy for admins. But a person who works in two orgs gets two profiles, and every workflow that crosses the boundary breaks.",
+    statement: "Admins need separate orgs. Users need one place to work.",
+    lead: "Enterprises split Adobe into separate orgs for good reasons. But anyone who works across them gets a separate profile in each, and their work splits too.",
     pains: [
       ["Workflow friction", "Users switch profiles to move between Express, Creative Cloud, GenStudio and AEM."],
       ["Storage fragmentation", "Each profile has its own storage, so files get scattered and collaboration stalls."],
       ["Escalated to the top", "Executives at key enterprise customers escalated it. Content supply chains depend on fixing it."]
     ],
-    hard: "Why it's hard: connecting orgs is a high-stakes, partly irreversible change to identity, storage and licensing for every user."
+    mapIntro: "Here is what that looks like for Bert, a designer whose company runs three Adobe orgs."
   };
 
+  D.whyOrder = null;
   D.researchV2 = {
-    lead: "I partnered with UX research on concept testing before Phase 1 shipped. We walked enterprise admins through the rules, the rollout states, and Figma prototypes of the admin and end-user experiences.",
-    method: [
-      ["Concept testing", "Two sessions with each enterprise admin, using concept slides and Figma prototypes"],
-      ["Advisory board", "Two workshops with the customer advisory board"],
-      ["Field teams", "Sounding-board sessions with account and solution teams"],
-      ["Limitation", "We tested with admins only. End users come next."]
+    lead: "Before Phase 1 shipped, UX research and I put the rules, rollout states and Figma prototypes in front of enterprise admins. They loved the outcome and feared the change.",
+    meta: [["8", "enterprises"], ["16", "sessions total"], ["2", "advisory board workshops"]],
+    customers: [
+      ["workday", "Workday", 1.45], ["coca-cola", "The Coca-Cola Company", 1.1], ["thermofisher", "Thermo Fisher Scientific", 1.1], ["@MIG", "Multi Image Group"],
+      ["volkswagen", "Volkswagen Group", 1.0], ["eon", "E.ON", .95], ["@WPP", "WPP"], ["@NSW Education", "NSW Department of Education"]
     ],
-    useCases: [
-      ["Consoles split by product", "Each console has expert admins for its own products. They don't want that structure to limit what end users can do."],
-      ["Consoles split for legal reasons", "Businesses must stay separate, but a central team still provides assets across all of them."]
+    loved: [
+      { q: "It is just going to be so significant for our users. I cannot wait!", d: "Straight into a pilot with early enterprise customers.", who: ["amy","Amy","System admin"] },
+      { q: "Each console keeps its own contracts, projects and products.", d: "Only the profile is unified. Admin control stays the same.", alt: true },
+      { q: "I think that's a very good idea to have that level of refinement.", d: "Separate sharing for internal and external audiences." }
     ],
-    findings: [
-      { t: "Huge relief for end users", q: "It is just going to be so significant for our users. I cannot wait!", d: "We moved straight into a pilot with early enterprise customers.", ph: "Phase 1" },
-      { t: "Keep admin boundaries", q: "Contracts, projects and products stay with each console.", d: "Admins keep control. Only the profile is unified, and access stays the same.", ph: "Principle", alt: true },
-      { t: "Fear of no way back", q: "Participants need to feel confident they can go back if it doesn't turn out as expected.", d: "Test mode, batches, a preview before consent, and undo.", ph: "Phases 1 & 2", alt: true },
-      { t: "Unsupported products are the top risk", q: "Can we get a list of all the unsupported products?", d: "Impacted-feature banners, and risk shown next to benefit.", ph: "Phases 1 & 2" },
-      { t: "Manual doesn't scale", q: "I would never want to manage this at an individual level. That is not scalable.", d: "Batches and groups in Phase 1. The assistant handles scale in Phase 2.", ph: "Phase 2" },
-      { t: "\u201cMesh\u201d meant nothing", q: "No one would understand the word \u201cmesh\u201d. It would have to be learned.", d: "Renamed it Connected Enterprise and used plain-language labels.", ph: "Naming", alt: true }
-    ],
-    validated: ["Connected Enterprise indicators", "Unified-profile indicator", "First sign-in notification", "Unified view of assets", "No profile picker for admins", "Batch consolidation"]
+    feared: [
+      { q: "I need to feel confident I can go back if it doesn't turn out as expected.", d: "Test mode, batches, preview before consent, and undo.", who: ["ethan","Ethan","Global admin"], alt: true },
+      { q: "Can we get a list of all the unsupported products?", d: "Impacted-feature banners, with risk shown next to benefit." },
+      { q: "I would never want to manage this at an individual level. That is not scalable.", d: "Batches and groups, then the assistant handles scale." }
+    ]
   };
 
-  D.statusTags = { gov: "Shipped", vis: "Designed & validated", com: "In progress" };
 
   D.designPrinciples = [
-    { t: "End users never feel the walls", d: "One person, one profile, one place for their work.", ph: ["gov", "com"] },
-    { t: "Admins keep control", d: "Boundaries, contracts and access stay with each org. Connecting is staged and opt-in.", ph: ["gov", "com"] },
-    { t: "Intent, preview, consent", d: "Admins say what they want. The system shows the result first, and nothing consequential happens without a yes.", ph: ["vis"] },
-    { t: "Risk next to benefit", d: "Every recommendation shows what could go wrong and how confident the system is.", ph: ["gov", "vis"] },
-    { t: "Reversible by default", d: "Pre-analysis, test mode, batches and undo. Trust grows one step at a time.", ph: ["gov", "vis"] }
+    { t: "End users never feel the walls", d: "One person, one profile, one place for their work, no matter how many orgs sit behind it.", ic: "user", c: "gov" },
+    { t: "Admins stay in control", d: "Boundaries, contracts and access stay with each org. Connecting is staged and opt-in.", ic: "shield", c: "pro" },
+    { t: "AI proposes, people decide", d: "Admins state intent. The assistant previews the result, shows risk next to benefit, and nothing happens without a yes.", ic: "ai", c: "vis", ai: true },
+    { t: "Reversible by default", d: "Pre-analysis, test mode, batches and undo. Trust grows one step at a time.", ic: "undo", c: "com" }
   ];
 
   D.phaseIntro = {
-    gov: { goal: "Prove the value safely, with Adobe experts running setup beside the admin.", who: ["ethan", "amy", "bert"], pr: [1, 2, 5] },
-    vis: { goal: "Put the expert inside the product, so admins can set it up themselves without the anxiety.", who: ["ethan"], pr: [3, 4, 5] },
+    gov: { goal: "Prove the value safely, with Adobe experts running setup beside the admin.", who: ["ethan", "amy", "bert"], pr: [1, 2, 4] },
+    vis: { goal: "Put the expert inside the product, so admins can set it up themselves without the anxiety.", who: ["ethan"], pr: [3, 4] },
     com: { goal: "One platform and one permission model, so self-serve and AI scale across every cloud.", who: ["amy", "ethan"], pr: [1, 2] }
   };
 
   D.personas.forEach(p => {
     p.need = { bert: "Needs: open a shared brand and find his own work, without switching profiles.", amy: "Needs: keep her org's rules intact, and know what changes before it does.", ethan: "Needs: connect the whole hierarchy without an expert and without surprises." }[p.id];
   });
+
+  D.acmeV2 = {
+    title: "Meet Acme Corporation.",
+    lead: "A fictional enterprise with two Adobe orgs, Marketing and Creative. Bert works across both. Amy and Ethan keep them running.",
+    stats: [["2", "Adobe orgs, kept separate"], ["2", "profiles for one Bert"]],
+    voices: [
+      { id: "bert", tag: "End user problem", q: "Why do I have to switch profiles just to find my own files?" },
+      { id: "amy", tag: "Admin need", q: "Unify the profile, but don't touch my org's rules." },
+      { id: "ethan", tag: "Global admin need", q: "Connect the whole company without an expert, and without surprises." }
+    ]
+  };
 
   D.impact = {
     lead: "Early enterprise customers are already running on it. Here is what the pilot rollout shows so far.",
@@ -83,17 +87,75 @@
       ["@Stagwell", "Stagwell", 1], ["@Cetera", "Cetera", 1]
     ],
     kpis: [
-      { k: "Pilot customers onboarded", target: "All target pilot customers", now: "10 enterprises live, with more in discovery", lvl: 1 },
-      { k: "Time to unify one profile", target: "Under 2 minutes (p95)", now: "800+ users unified in a two-day rollout", lvl: 1 },
-      { k: "Users hit by consolidation errors", target: "As close to zero as possible", now: "The largest rollout, 21 groups, finished smoothly", lvl: 1 },
-      { k: "Customer satisfaction", target: "Positive feedback from pilots", now: "Pilots want to expand. Apps work with no repeat sign-in.", lvl: 1 },
-      { k: "Issues caught before execution", target: "Catch problems in the dry run, not in production", now: "Pre-analysis flags unsupported products and ineligible users up front. It's the seed of the AI readiness score.", lvl: .7 }
+      { k: "Pilot customers onboarded", target: "All target pilot customers", now: "10 enterprises live, more in discovery", st: "Met" },
+      { k: "Time to unify a profile", target: "Under 2 minutes (p95)", now: "800+ users unified in a two-day rollout", st: "Met" },
+      { k: "Consolidation errors", target: "As close to zero as possible", now: "Largest rollout, 21 groups, finished smoothly", st: "Met" },
+      { k: "Customer satisfaction", target: "Positive pilot feedback", now: "Pilots are asking to expand. No repeat sign-in.", st: "Met" },
+      { k: "Issues caught before execution", target: "Catch problems in the dry run", now: "Pre-analysis flags risky products and users up front", st: "In progress", note: "Seeds the AI readiness score" }
     ],
-    next: "Next goals: fewer support tickets per customer over time, and setup that no longer needs an Adobe expert."
+    next: [
+      ["Fewer support tickets", "per customer, quarter over quarter"],
+      ["No Adobe expert needed", "admins set it up themselves in Phase 2"]
+    ]
   };
 
   D.closing = "Phase 1 proved the value with real customers. Phase 2 makes it self-serve with an assistant admins can trust. Phase 3 makes it last, with one platform for every admin. Connected Enterprise took administration from expert-driven operations to an AI-ready platform.";
 
   // Research beat (step 3) moves into its own section; index-v2.js skips it
   D.skipSteps = [3];
+
+  // Staged enablement: copy matches the new screenshots
+  D.steps.forEach(st => { if (st.title !== "Staged enablement") return;
+    st.title = "Adobe at their side, one step at a time";
+    st.cap = "Five steps, one gate";
+    st.line = "Early steps can be undone. Later steps can't. The UI makes that line clear.";
+    st.story = "Adobe specialists turn it on with the customer's admin in five steps, from a pre-analysis report to all users. Global admins see it enabled on the org. System admins get a notice and can see which users are now unified.";
+    st.lens = "She's told her org is now connected, and can see Bert's unified profile."; });
+  // Bert's shot: projects from every org in one place
+  D.steps.forEach(st => { const i = (st.imgs || []).indexOf("assets/express-brands-shared.jpg");
+    if (i > -1) { st.imgs[i] = "assets/ce-bert-projects.jpg"; st.names[i] = "Bert sees his projects from every org in one place"; } });
+  // Amy's shot: the Connected Enterprise enabled notice
+  D.steps.forEach(st => { const i = (st.imgs || []).indexOf("assets/impacted-features.jpg");
+    if (i > -1) { st.imgs[i] = "assets/ce-enabled-amy.jpg"; st.names[i] = "System admin: notified that her org is now part of a Connected Enterprise";
+      st.imgs.splice(i + 1, 0, "assets/ce-unified-bert.jpg"); st.names.splice(i + 1, 0, "System admin: Bert's user detail shows his unified profile");
+      st.whos.splice(i + 1, 0, "amy"); } });
+  D.steps.forEach(st => { const i = (st.imgs || []).indexOf("assets/gac-visual.jpg");
+    if (i > -1 && st.whos && st.whos[i] === "ethan") { st.imgs[i] = "assets/ce-enabled-ethan.jpg"; st.names[i] = "Global admin: Connected Enterprise shown as enabled on the org"; } });
+  // Phase 2: Ethan's AI screens replace the earlier shots (diagram stays first)
+  const aiShots = {
+    "d:intentflow": [["assets/ce-ai-ask.jpg", "Ethan describes the hierarchy he wants"],
+                     ["assets/ce-ai-hierarchy.jpg", "The assistant drafts the org hierarchy for review"]],
+    "d:demo": [["assets/ce-ai-report.jpg", "A pre-analysis report with benefits, impacts and confidence"],
+               ["assets/ce-ai-bert-impact.jpg?v=2", "Ethan asks about Bert and sees the benefit, risk and confidence"]] };
+  D.steps.forEach(st => { const a = aiShots[(st.imgs || [])[0]]; if (!a) return;
+    st.imgs = [st.imgs[0], ...a.map(x => x[0])]; st.names = [st.names[0], ...a.map(x => x[1])];
+    st.whos = [st.whos[0], ...a.map(() => "ethan")]; });
+  // Preview before consent: drop the interactive demo, keep the screens
+  D.steps.forEach(st => { if ((st.imgs || [])[0] !== "d:demo") return;
+    st.imgs.shift(); st.names.shift(); st.whos.shift(); delete st.demo;
+    st.story = st.story.replace(/\s*Try it yourself\.?/, ""); });
+  // Trust: the admin quote moves into Ethan's chip
+  D.steps.forEach(st => { const i = (st.imgs || []).indexOf("d:quote9"); if (i < 0) return;
+    st.imgs.splice(i, 1); st.names.splice(i, 1); st.whos.splice(i, 1);
+    st.lens = "\u201c" + D.quotes[9].text.replace(/^[\u201c"]|[\u201d"]$/g, "") + "\u201d";
+    st.story = "Consumer AI ships capability and earns trust later. Enterprise AI must earn trust first, or it never gets past security review. So every change follows the same loop: intent, preview, consent, undo."; });
+  // Encode the expert folds into Intent: skip it and carry its quote forward
+  D.steps.forEach(st => { if ((st.imgs || [])[0] === "d:quote6") D.skipSteps.push(st.n); });
+  D.steps.forEach(st => { if (st.title !== "Intent, not configuration") return;
+    st.line = "Say what you want. The assistant does the setup.";
+    st.story = "Setup used to need an Adobe expert and a dozen manual steps. Now Ethan just asks, for example for an Acme HQ hierarchy by region. The assistant drafts it on the canvas, and he edits and submits.";
+    st.lens = "\u201cDo we have to do this manually?\u201d Not anymore. He just asks."; });
+  D.steps.forEach(st => { if (st.cap !== "Unified console") return;
+    const k = st.imgs.indexOf("assets/today-ac.jpg"); if (k < 0) return;
+    ["imgs", "names", "whos"].forEach(f => st[f].splice(k, 1));
+    st.imgs = st.imgs.map(x => x === "assets/unified-wire.jpg" ? "d:unify" : x);
+    const r = st.imgs.indexOf("d:roles"); if (r >= 0) ["imgs", "names", "whos"].forEach(f => st[f].splice(r, 1));
+    const u = st.imgs.indexOf("d:unify"); st.names[u] = "One shell, a view for each admin role"; st.whos[u] = null; });
+  // Walkthroughs play full width after each phase's last step; drop the Phase 3 placeholder slot
+  D.steps.forEach(st => { if (st.cap !== "Unified console") return;
+    const k = st.imgs.findIndex(x => x.startsWith("ph:")); if (k >= 0) ["imgs", "names", "whos"].forEach(f => st[f].splice(k, 1)); });
+  D.walkthroughs = {
+    vis: { src: "assets/ce-phase2.mp4", eyebrow: "Walkthrough \u00b7 Phase 2", title: "From one sentence to a connected enterprise", sub: "Ethan describes the hierarchy he wants. The assistant drafts it, previews the impact, and waits for his approval." },
+    com: { src: "assets/ce-phase3.mp4", eyebrow: "Walkthrough \u00b7 Phase 3", title: "One console, every admin", sub: "The unified Admin Console, end to end: one place to sign in, with a view shaped for each admin\u2019s role." }
+  };
 })();

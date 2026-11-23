@@ -1,4 +1,9 @@
 (function () {
+  const ROLE_ICO = [
+    '<svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>',
+    '<svg viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.8"/><circle cx="14" cy="8" r="2.2"/><path d="M2.5 16c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M13 11.6c2 0 3.8 1.2 4.4 3.6"/></svg>',
+    '<svg viewBox="0 0 20 20"><path d="M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg>'
+  ];
   const D = window.DATA;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -233,7 +238,7 @@
     </div>
     <div class="hero-viz${D.heroNetwork ? " hero-net" : ""}">${D.heroNetwork ? "" : heroSvg()}</div>
   </section>
-  ${D.roleStrip ? `<div class="wrap"><dl class="v2-role rv">${D.roleStrip.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div>` : ""}`;
+  ${D.roleStrip ? `<div class="wrap"><dl class="v2-role glass rv">${D.roleStrip.map((x, i) => `<div class="rl-${i}" style="--i:${i}"><dt><i aria-hidden="true">${ROLE_ICO[i]}</i>${x[0]}</dt><dd>${i === 1 ? `<ul>${x[1].map(l => `<li>${l}</li>`).join("")}</ul>` : Array.isArray(x[1]) ? x[1].map((l, j) => j ? `<span>${l}</span>` : `<b>${l}</b>`).join("") : x[1].replace(/^([^.]+\.)/, "<b>$1</b>")}</dd></div>`).join("")}</dl></div>` : ""}`;
 
   const pillars = () => `
   <section class="sec wrap" id="value">
@@ -249,16 +254,14 @@
     ${D.whyOrder ? `<div class="why rv"><div><div class="eyebrow">Why this order</div><h3>${D.whyOrder.title}</h3><p>${D.whyOrder.text}</p></div><ol>${D.whyOrder.points.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div>` : ""}
   </section>`;
 
-  const acme = () => `
+  const acme = () => { const A = D.acmeV2; return `
   <section class="sec wrap" id="acme">
-    <div class="acme">
-      <div class="rv"><div class="eyebrow">The story</div><h2 style="margin:14px 0 18px">Meet Acme, and the people inside it.</h2>
-        <p class="lead">A fictional enterprise with two orgs and one very frustrated designer. Three people live the same story from different seats.</p>
-        <div class="acme-facts">${D.stats.slice(0, 2).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div>
-      <div class="pers">${D.personas.map((p, i) => `
-        <div class="persona glass rv" style="transition-delay:${i * .12}s" data-id="${p.id}"><img src="${p.img}" alt="${p.name}"><div><small>${p.kind}</small><b>${p.name}</b><div class="role">${p.role}</div>${p.need ? `<div class="v2-need">${p.need}</div>` : ""}</div><p>${p.desc}</p></div>`).join("")}</div>
+    <div class="ac-top">
+      <div class="rv"><div class="eyebrow" style="color:var(--red)">The story</div><h2>${A.title}</h2><p class="lead">${A.lead}</p></div>
+      <div class="ac-pers">${D.personas.map((p, i) => `
+        <div class="ac-p rv${p.id === "bert" ? " wide" : ""}" style="transition-delay:${i * .1}s"><img src="${p.img}" alt="${p.name}"><div><small>${p.kind}</small><b>${p.name}</b><span>${p.role}</span></div></div>`).join("")}</div>
     </div>
-  </section>`;
+  </section>`; };
 
   const takeaways = () => `
   <section class="sec wrap" id="cycle">
