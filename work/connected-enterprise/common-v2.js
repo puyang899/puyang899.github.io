@@ -234,7 +234,7 @@
       <div class="eyebrow" style="margin-bottom:18px">${D.eyebrow}</div>
       <h1>${D.headline[0].replace("expert-dependent", "<span style=\"white-space:nowrap\">expert-dependent</span>")}<br><em>${D.headline[1]}</em></h1>
       <p class="lead">${D.lead}</p>
-      <div class="cta"><a class="btn solid" href="#problem">Read the story</a><a class="btn ghost" href="#story" data-step="8">Jump to the AI part</a></div>
+      <div class="cta"><a class="btn solid" href="#problem">Read the story</a><a class="btn ghost" href="#wt-vis">See the AI in action</a></div>
     </div>
     <div class="hero-viz${D.heroNetwork ? " hero-net" : ""}">${D.heroNetwork ? "" : heroSvg()}</div>
   </section>
@@ -315,6 +315,15 @@
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-step]");
       if (b) { e.preventDefault(); GJ.goStep(+b.dataset.step); }
+      // Lazy media above the video grows the page mid-scroll, so re-aim until it settles
+      const w = e.target.closest('a[href^="#wt-"]'), t = w && document.querySelector(w.getAttribute("href"));
+      if (t) {
+        e.preventDefault(); history.replaceState(null, "", w.getAttribute("href"));
+        let n = 0;
+        const off = () => t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+        const aim = () => { if (n++ > 6 || Math.abs(off()) < 6) return; window.scrollBy({ top: off(), behavior: "smooth" }); setTimeout(aim, 700); };
+        aim();
+      }
       const h = e.target.closest(".hn");
       if (h) GJ.goStep(+h.dataset.n);
     });

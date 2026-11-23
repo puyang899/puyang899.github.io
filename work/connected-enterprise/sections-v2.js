@@ -63,7 +63,7 @@
       ${R[k].map((f, i) => quote(f, i, k)).join("")}</div>`;
   const research = () => `
   <section class="sec wrap" id="research">
-    <div class="sec-head rv"><div class="eyebrow" style="color:var(--red)">Research</div><h2>Admins wanted it. They also feared it.</h2><p class="lead">${R.lead}</p></div>
+    <div class="sec-head rv"><div class="eyebrow" style="color:var(--red)">Research</div><h2>Admins wanted the outcome, not the risk.</h2><p class="lead">${R.lead}</p></div>
     <div class="v2-cust glass rv">
       <div class="wh-meta"><small class="wh-h">Who we talked to</small><dl>${R.meta.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join("")}</dl></div>
       <ul class="wh-logos">${R.customers.map(logo).join("")}</ul>
@@ -83,20 +83,19 @@
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IM_ICO[k]}</svg>`;
   const impact = () => { const [hero, ...sup] = I.stats; return `
   <section class="sec wrap" id="impact">
-    <div class="sec-head rv"><div class="eyebrow" style="color:var(--gov)">Impact</div><h2>Phase 1 is live, and it's working.</h2><p class="lead">${I.lead}</p></div>
+    <div class="sec-head rv"><div class="eyebrow" style="color:var(--gov)">Impact</div><h2 class="im-h2">Real customers, real results.</h2><p class="lead">${I.lead}</p></div>
     <div class="im-top">
       <div class="im-hero glass rv">
         <div class="im-h-copy"><span class="im-k">Unified so far</span><b class="v2-num" data-to="${hero[0]}" data-suf="${hero[1]}">0${hero[1]}</b><p>users now sign in once and work with <strong>one profile</strong> instead of one per org.</p></div>
         <div class="im-dots" aria-hidden="true">${Array.from({ length: 100 }, (_, i) => `<i style="--d:${(i % 10 + Math.floor(i / 10)) * 45}ms"></i>`).join("")}</div>
         <small class="im-leg"><i></i>Each dot is about 20 users</small>
       </div>
-      <div class="im-sup">${sup.map((s, i) => `<div class="im-card glass rv" style="transition-delay:${.1 + i * .1}s"><i class="im-ic">${ico(IM_SUP[i][0])}</i><div><b class="v2-num" data-to="${s[0]}" data-suf="${s[1]}">0${s[1]}</b><span>${IM_SUP[i][1]}</span><small>${IM_SUP[i][2]}</small></div></div>`).join("")}</div>
+      <div class="im-sup">${sup.map((s, i) => `<div class="im-card glass rv" style="--k:${i};transition-delay:${.1 + i * .1}s"><i class="im-ic">${ico(IM_SUP[i][0])}</i><div><b class="v2-num" data-to="${s[0]}" data-suf="${s[1]}">0${s[1]}</b><span>${IM_SUP[i][1]}</span><small>${IM_SUP[i][2]}</small></div></div>`).join("")}</div>
     </div>
-    <div class="im-sc-head rv"><h3 class="v2-sub">How we measure success</h3><span class="im-key"><em class="ok">Met</em> 4 of 5 targets met. 1 in progress.</span></div>
-    <div class="im-sc" role="list" aria-label="Success metrics: target and result so far">${I.kpis.map((k, i) => `<article class="glass rv${k.st === "Met" ? "" : " sc-wip"}" role="listitem" style="transition-delay:${i * .07}s">
-      <div class="sc-top"><span class="sc-n">0${i + 1}</span><em class="${k.st === "Met" ? "ok" : "sc-wip"}">${k.st}</em></div>
-      <b>${k.k}</b>
-      <dl><dt>Target</dt><dd>${k.target}</dd><dt>So far</dt><dd class="now">${k.now}${k.note ? `<small>${k.note}</small>` : ""}</dd></dl></article>`).join("")}</div>
+    <div class="im-sc-head rv"><h3 class="v2-sub">How we measure success</h3><span class="im-key">All ${I.kpis.length} pilot targets met.</span></div>
+    <div class="im-sc" role="list" aria-label="Success metrics">${I.kpis.map((k, i) => `<article class="rv${k.st === "Met" ? "" : " sc-wip"}" role="listitem" style="--i:${i};transition-delay:${i * .07}s">
+      <small class="sc-k">${k.k}</small><b>${k.big.replace("<", `<small class="sc-pre">&lt;</small>`)}${k.unit ? `<small>${k.unit}</small>` : ""}</b><span>${k.label}</span><p class="sc-t"><i>Target</i>${k.target}</p></article>`).join("")}</div>
+    <div class="v2-logos im-logos rv"><small>Enterprise customers in the pilot</small><ul>${I.logos.map(logo).join("")}</ul></div>
     <div class="im-next rv"><span class="im-k">What's next</span>${I.next.map(n => `<div><i>\u2192</i><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div>
   </section>`; };
 
@@ -112,7 +111,21 @@
       const step = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v) + suf; if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }), { threshold: .6 });
-    $$(".v2-num").forEach(el => io.observe(el));
+    $$(".v2-num").forEach(el => { if (!el.closest(".im-top")) io.observe(el); });
+    /* Impact: dots and counters replay on a loop while on screen */
+    const top = $(".im-top");
+    if (top) {
+      const nums = $$(".v2-num", top), set = (el, v) => el.textContent = fmt(v) + el.dataset.suf;
+      const count = (el, delay, dur) => { const to = +el.dataset.to; setTimeout(() => { const t0 = performance.now(); const step = t => { if (!top.classList.contains("on")) return; const k = Math.min(1, (t - t0) / dur); set(el, Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, delay); };
+      if (reduce) { top.classList.add("on"); nums.forEach(el => set(el, +el.dataset.to)); }
+      else {
+        let timer = 0, vis = false;
+        const play = () => { nums.forEach(el => set(el, 0)); top.classList.remove("off"); void top.offsetWidth; top.classList.add("on");
+          nums.forEach((el, i) => count(el, i ? 500 + i * 450 : 0, i ? 1200 : 2000)); timer = setTimeout(out, 8000); };
+        const out = () => { top.classList.add("off"); timer = setTimeout(() => { top.classList.remove("on"); timer = setTimeout(() => vis ? play() : (timer = 0), 1100); }, 500); };
+        new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !timer) play(); }, { threshold: .35 }).observe(top);
+      }
+    }
     const fig = $(".v2-pmap");
     if (fig) {
       const centre = () => {

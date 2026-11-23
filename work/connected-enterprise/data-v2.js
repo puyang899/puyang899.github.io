@@ -4,7 +4,7 @@
   const D = window.DATA;
 
   D.headline = ["Connecting orgs into", "one AI-ready platform."];
-  D.lead = "Big companies split Adobe into separate organizations on purpose. The people doing the work pay for it, with a profile for every org. I led design for Connected Enterprise across three phases: a pilot run by Adobe experts, then AI-assisted self-serve, then one unified admin platform.";
+  D.lead = "Enterprises split Adobe into separate organizations for good reasons, but their people pay the price: a separate profile in every org. I led design for Connected Enterprise across three phases, from an expert-led pilot to AI-assisted self-serve to one unified admin platform.";
 
   /* Placeholders marked "XX" / "#" are to be filled in by Pu */
   D.roleStrip = [
@@ -15,18 +15,18 @@
 
   D.problem = {
     statement: "Admins need separate orgs. Users need one place to work.",
-    lead: "Enterprises split Adobe into separate orgs for good reasons. But anyone who works across them gets a separate profile in each, and their work splits too.",
+    lead: "Each org keeps its own users, contracts and policies, which is exactly what admins want. But anyone who works across orgs gets a separate profile in each, and their files, assets and access split with it.",
     pains: [
       ["Workflow friction", "Users switch profiles to move between Express, Creative Cloud, GenStudio and AEM."],
       ["Storage fragmentation", "Each profile has its own storage, so files get scattered and collaboration stalls."],
-      ["Escalated to the top", "Executives at key enterprise customers escalated it. Content supply chains depend on fixing it."]
+      ["Escalated to the top", "Executives at key enterprise customers raised it directly. Their content supply chains depend on a fix."]
     ],
     mapIntro: "Here is what that looks like for Bert, a designer whose company runs three Adobe orgs."
   };
 
   D.whyOrder = null;
   D.researchV2 = {
-    lead: "Before Phase 1 shipped, UX research and I put the rules, rollout states and Figma prototypes in front of enterprise admins. They loved the outcome and feared the change.",
+    lead: "Before Phase 1 shipped, UX research and I tested the rules, rollout states and Figma prototypes with enterprise admins. They wanted a simpler setup, but not at the cost of control or a way back.",
     meta: [["8", "enterprises"], ["16", "sessions total"], ["2", "advisory board workshops"]],
     customers: [
       ["workday", "Workday", 1.45], ["coca-cola", "The Coca-Cola Company", 1.1], ["thermofisher", "Thermo Fisher Scientific", 1.1], ["@MIG", "Multi Image Group"],
@@ -87,11 +87,10 @@
       ["@Stagwell", "Stagwell", 1], ["@Cetera", "Cetera", 1]
     ],
     kpis: [
-      { k: "Pilot customers onboarded", target: "All target pilot customers", now: "10 enterprises live, more in discovery", st: "Met" },
-      { k: "Time to unify a profile", target: "Under 2 minutes (p95)", now: "800+ users unified in a two-day rollout", st: "Met" },
-      { k: "Consolidation errors", target: "As close to zero as possible", now: "Largest rollout, 21 groups, finished smoothly", st: "Met" },
-      { k: "Customer satisfaction", target: "Positive pilot feedback", now: "Pilots are asking to expand. No repeat sign-in.", st: "Met" },
-      { k: "Issues caught before execution", target: "Catch problems in the dry run", now: "Pre-analysis flags risky products and users up front", st: "In progress", note: "Seeds the AI readiness score" }
+      { k: "Pilot customers onboarded", target: "All target pilot customers", now: "10 enterprises live, more in discovery", st: "Met", big: "10", label: "enterprises live, with more in discovery" },
+      { k: "Time to unify a profile", target: "Under 2 minutes at p95", now: "800+ users unified in a two-day rollout", st: "Met", big: "<2", unit: "mins", label: "to unify a profile, with 800+ users unified in a two-day rollout" },
+      { k: "Consolidation errors", target: "As close to zero as possible", now: "Largest rollout, 21 groups, finished smoothly", st: "Met", big: "21", unit: "groups", label: "in the largest rollout, which finished smoothly" },
+      { k: "Customer satisfaction", target: "Positive pilot feedback", now: "Pilots are asking to expand. No repeat sign-in.", st: "Met", big: "1", unit: "sign-in", label: "for every user, and pilot customers are asking to expand" }
     ],
     next: [
       ["Fewer support tickets", "per customer, quarter over quarter"],
@@ -151,11 +150,19 @@
     st.imgs = st.imgs.map(x => x === "assets/unified-wire.jpg" ? "d:unify" : x);
     const r = st.imgs.indexOf("d:roles"); if (r >= 0) ["imgs", "names", "whos"].forEach(f => st[f].splice(r, 1));
     const u = st.imgs.indexOf("d:unify"); st.names[u] = "One shell, a view for each admin role"; st.whos[u] = null; });
+  // Phase 3 copy: fuller phase line, tighter step story, Ethan and Amy share the lens
+  D.pillars.forEach(p => { if (p.id === "com") p.value = "One console and one permission model. Every admin gets a view shaped to their role."; if (p.id === "vis") p.value = "Admins say what they want. An assistant does the setup, in the open and only with their approval."; });
+  D.steps.forEach(st => { if (st.cap !== "Unified console") return;
+    st.title = "One platform, a view per role";
+    st.line = "One front door for every admin, and the assistant works on every floor.";
+    st.story = "Admins still bounced between the Global Admin Console, the Admin Console and product surfaces. I defined one model for permissions, ownership and policies across every cloud, then built one shell where each role gets its own view. The AI moves in natively, on the same trust model.";
+    st.pids = ["ethan", "amy"];
+    st.lens = "Ethan oversees every org from one console. Amy sees only what her role needs: her org's users, identity and settings."; });
   // Walkthroughs play full width after each phase's last step; drop the Phase 3 placeholder slot
   D.steps.forEach(st => { if (st.cap !== "Unified console") return;
     const k = st.imgs.findIndex(x => x.startsWith("ph:")); if (k >= 0) ["imgs", "names", "whos"].forEach(f => st[f].splice(k, 1)); });
   D.walkthroughs = {
-    vis: { src: "assets/ce-phase2.mp4", eyebrow: "Walkthrough \u00b7 Phase 2", title: "From one sentence to a connected enterprise", sub: "Ethan describes the hierarchy he wants. The assistant drafts it, previews the impact, and waits for his approval." },
-    com: { src: "assets/ce-phase3.mp4", eyebrow: "Walkthrough \u00b7 Phase 3", title: "One console, every admin", sub: "The unified Admin Console, end to end: one place to sign in, with a view shaped for each admin\u2019s role." }
+    vis: { src: "assets/ce-phase2.mp4", rate: 1.5, eyebrow: "Walkthrough \u00b7 Phase 2", title: "From one sentence to a connected enterprise", sub: "Ethan describes the hierarchy he wants. The assistant drafts it, previews the impact, and waits for his approval." },
+    com: { src: "assets/ce-phase3.mp4", rate: 1.5, eyebrow: "Walkthrough \u00b7 Phase 3", title: "One console, every admin", sub: "The unified Admin Console, end to end: one place to sign in, with a view shaped for each admin\u2019s role." }
   };
 })();
