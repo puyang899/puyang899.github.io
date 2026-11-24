@@ -162,7 +162,7 @@
   D.steps.forEach(st => { if (st.cap !== "Unified console") return;
     const k = st.imgs.findIndex(x => x.startsWith("ph:")); if (k >= 0) ["imgs", "names", "whos"].forEach(f => st[f].splice(k, 1)); });
   D.walkthroughs = {
-    vis: { src: "assets/ce-phase2.mp4", rate: 1.5, eyebrow: "Walkthrough \u00b7 Phase 2", title: "From one sentence to a connected enterprise", sub: "Ethan describes the hierarchy he wants. The assistant drafts it, previews the impact, and waits for his approval." },
+    vis: { src: "assets/ce-phase2.mp4", rate: 1.75, eyebrow: "Walkthrough \u00b7 Phase 2", title: "From one sentence to a connected enterprise", sub: "Ethan describes the hierarchy he wants. The assistant drafts it, previews the impact, and waits for his approval." },
     com: { src: "assets/ce-phase3.mp4", rate: 1.5, eyebrow: "Walkthrough \u00b7 Phase 3", title: "One console, every admin", sub: "The unified Admin Console, end to end: one place to sign in, with a view shaped for each admin\u2019s role." }
   };
 })();
