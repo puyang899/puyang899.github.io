@@ -2,11 +2,6 @@
   var cards=[].slice.call(document.querySelectorAll(".thumb"));
   if(!cards.length)return;
 
-  cards.forEach(function(c){
-    var cta=document.createElement("span");cta.className="t-cta";cta.textContent="View case study \u2192";
-    c.querySelector(".thumb-inner").appendChild(cta);
-  });
-
   // Reveal when scrolled into view, and reset once the card drops back below the screen
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
