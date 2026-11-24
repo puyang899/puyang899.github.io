@@ -310,7 +310,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 						.feature-tile.rv-in{opacity:1;transform:none;filter:none}
 			
 			@media (prefers-reduced-motion:reduce){.feature-tile{opacity:1;transform:none;transition:none}}
-			/* Flat layout (?layout=flat): no panel, hero video fades into the page and everything scrolls together */
+			/* Flat layout (default; archived panel version at ?layout=panel): no panel, hero video fades into the page and everything scrolls together */
 			html.flat{background:#141416}
 			html.flat body::before{opacity:var(--glow,0);transition:opacity .6s ease;
 			    background:radial-gradient(42vw 42vw at 10% 35%,rgba(126,242,195,.13),transparent 70%),radial-gradient(48vw 48vw at 92% 60%,rgba(139,123,255,.16),transparent 70%),radial-gradient(45vw 32vw at 50% 105%,rgba(193,63,159,.12),transparent 70%)}
@@ -340,7 +340,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 		</style>
 		<link rel="stylesheet" href="assets/site-header.css?v=16">
 		<link rel="stylesheet" href="assets/card-motion.css?v=23">
-	<script>(function(){var q=location.search,c=document.documentElement.classList;if(/[?&]layout=flat\b/.test(q))c.add("flat");var m=q.match(/[?&]glow=([12])/);if(m)c.add("glow-"+m[1])})();</script>
+	<script>(function(){var q=location.search,c=document.documentElement.classList;if(!/[?&]layout=panel\b/.test(q))c.add("flat");var m=q.match(/[?&]glow=([012])/),gl=m?m[1]:"2";if(gl!="0")c.add("glow-"+gl)})();</script>
 </head>
 	<body class="home page-template-default page page-id-62 no-transitions mejs-semplice-ui">
 						<header class="site-header site-header--c"><div class="sh-inner">
