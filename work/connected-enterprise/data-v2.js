@@ -4,7 +4,7 @@
   const D = window.DATA;
 
   D.headline = ["Connecting orgs into", "one AI-ready platform."];
-  D.lead = "Enterprises split Adobe into separate organizations for good reasons, but their people pay the price: a separate profile in every org. I led design for Connected Enterprise across three phases, from an expert-led pilot to AI-assisted self-serve to one unified admin platform.";
+  D.lead = "Large enterprises often manage their Adobe products across separate organizations, for good reasons. But their people pay the price: a separate profile in every org. I led design for Connected Enterprise across three phases, from an expert-led pilot to AI-assisted self-serve to one unified admin platform.";
 
   /* Placeholders marked "XX" / "#" are to be filled in by Pu */
   D.roleStrip = [

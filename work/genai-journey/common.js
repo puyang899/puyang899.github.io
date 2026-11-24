@@ -220,6 +220,16 @@
     requestAnimationFrame(tick);
   };
 
+  const ROLE_ICO = [
+    '<svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>',
+    '<svg viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.8"/><circle cx="14" cy="8" r="2.2"/><path d="M2.5 16c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M13 11.6c2 0 3.8 1.2 4.4 3.6"/></svg>',
+    '<svg viewBox="0 0 20 20"><path d="M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg>'
+  ];
+  const ROLE_STRIP = [
+    ["Project info", ["20XX - Present", "Adobe Design", "Location TBD"]],
+    ["Teammates", ["# Product Managers", "# Engineers", "UX Research partner", "Legal and security partners"]],
+    ["My role", "Design lead for the GenAI adoption and governance journey. I owned the admin and end-user experience across governance, visibility and compliance, working closely with product, engineering and research."]
+  ];
   /* ---------- section builders ---------- */
   const hero = () => `
   <section class="wrap hero" id="overview">
@@ -227,11 +237,11 @@
       <div class="eyebrow" style="margin-bottom:18px">GenAI Adoption &amp; Governance Journey</div>
       <h1>Say yes to GenAI.<br><em>Stay in control.</em></h1>
       <p class="lead">One end-to-end story for how an enterprise governs, sees and proves its GenAI use across Adobe products, told through Dana, the IT admin rolling it out to creative teams.</p>
-      <div class="cta"><a class="btn solid" href="#acme">Follow the journey</a><a class="btn ghost" href="#roadmap">See the roadmap</a></div>
+      <div class="cta"><a class="btn solid" href="#acme">Follow the journey</a><a class="btn ghost" href="#impact">Hear from customers</a></div>
     </div>
     <div class="hero-viz">${heroSvg()}</div>
-    
-  </section>`;
+  </section>
+  ${ROLE_STRIP ? `<div class="wrap"><dl class="v2-role glass rv">${ROLE_STRIP.map((x, i) => `<div class="rl-${i}" style="--i:${i}"><dt><i aria-hidden="true">${ROLE_ICO[i]}</i>${x[0]}</dt><dd>${i === 1 ? `<ul>${x[1].map(l => `<li>${l}</li>`).join("")}</ul>` : Array.isArray(x[1]) ? x[1].map((l, j) => j ? `<span>${l}</span>` : `<b>${l}</b>`).join("") : x[1].replace(/^([^.]+\.)/, "<b>$1</b>")}</dd></div>`).join("")}</dl></div>` : ""}`;
 
   const pillars = () => `
   <section class="sec wrap" id="value">
@@ -246,20 +256,34 @@
       </article>`).join("")}</div>
   </section>`;
 
-  const roadmap = () => {
-    const cell = (p, c) => D.roadmap.filter(r => r.pillar === p.id && r.col === c).map(r => `
-      <button class="rm-item ${r.col === 3 ? "h2" : ""}" data-step="${r.step}" data-p="${p.id}">
-        <b>${r.name}</b>${r.sub ? `<span class="s">${r.sub}</span>` : ""}${r.rel === "beta" ? `<span class="rm-beta">Beta</span>` : ""}</button>`).join("");
-    return `<section class="sec wrap" id="roadmap">
-      <div class="sec-head rv"><div class="eyebrow">Program roadmap</div><h2>What lands, and when.</h2>
-        <p class="lead">Every roadmap item maps to a step in the journey above. Select one to revisit its scene.</p></div>
-      <div class="rm rv">
-        <div class="rm-h"></div>${D.rmCols.map(c => `<div class="rm-h"><b>${c.name}</b></div>`).join("")}
-        ${D.pillars.map(p => `<div class="rm-lane c-${p.id}" data-p="${p.id}">${p.name}</div>` +
-          [0, 1, 2, 3].map(c => `<div class="rm-cell c-${p.id}" data-p="${p.id}">${cell(p, c)}</div>`).join("")).join("")}
-      </div>
-      <p class="rm-note">${D.disclaimer}</p></section>`;
+  const VOICES = {
+    lead: { co: "Global advertising holding company", img: "q-agency1", ctx: "Individual quota overrides", q: "That\u2019s really good behavior. We can control group level consumption behavior through those groups. And then when we identify individuals, we can scope them individually." },
+    more: [
+      { co: "Global advertising holding company", img: "q-agency1", p: "vis", ctx: "Quota management", q: "I love it. If we were able to see in one of the tabs the breakdown of consume, percentage, total, like all of that right in the tab like that, that\u2019s great." },
+      { co: "Global marketing group", img: "q-agency2", p: "gov", ctx: "Group-level quota", q: "That will definitely be preferred for us." },
+      { co: "Global food and beverage company", img: "q-brand", p: "gov", ctx: "Shared group quota", q: "If they are all consuming at the same level, that\u2019s a thumbs up. That\u2019s good." },
+      { co: "Global agency network", img: "q-agency3", p: "vis", ctx: "Usage visualization", q: "Visualizing it\u2019s good. I\u2019m totally, totally in favor of visualizing it." },
+      { co: "Global marketing group", img: "q-agency2", p: "vis", ctx: "End-user account menu", q: "I really like the breakdown." }
+    ]
   };
+  const qCap = v => `<figcaption><img src="assets/${v.img}.jpg" alt="" loading="lazy"><b>${v.co}</b></figcaption>`;
+  const KPIS = [
+    { k: "Customer validation", big: "4", unit: "companies", label: "global enterprises validated the concepts", st: "Result", t: "3 agency groups, 1 consumer brand" },
+    { k: "Access requests", big: "<1", unit: "day", label: "from model request to admin decision", st: "Goal", t: "Once access requests ship" },
+    { k: "Quota self-serve", big: "100%", unit: "", label: "of quotas set self-serve, no Adobe ticket", st: "Goal", t: "Once quota management ships" },
+    { k: "Provenance", big: "100%", unit: "", label: "of generated assets traceable to prompt and model", st: "Goal", t: "Audit-ready for Legal" }
+  ];
+  const impact = () => `<section class="sec wrap" id="impact">
+      <div class="sec-head rv"><div class="eyebrow">Impact</div><h2>How we measure success.</h2>
+        <p class="lead">Early validation with enterprise customers, plus the outcomes we track as each capability ships.</p></div>
+      <div class="gv-sc" role="list" aria-label="Success metrics">${KPIS.map((k, i) => `<article class="rv" role="listitem" style="--i:${i};transition-delay:${i * .07}s">
+        <small class="sc-k">${k.k}</small><b>${k.big.replace("<", `<small class="sc-pre">&lt;</small>`)}${k.unit ? `<small>${k.unit}</small>` : ""}</b><span>${k.label}</span><p class="sc-t"><i>${k.st}</i>${k.t}</p></article>`).join("")}</div>
+      <div class="gv-q-head rv"><h3>What customers say</h3>
+        <p>We walked enterprise admins at four global agency groups and consumer brands through the quota and usage concepts. Here is how they reacted.</p></div>
+      <figure class="gv-lead glass rv"><small class="gv-t">${VOICES.lead.ctx}</small><blockquote>\u201c${VOICES.lead.q}\u201d</blockquote>${qCap(VOICES.lead)}</figure>
+      <div class="gv-grid">${VOICES.more.map((v, i) => `<figure class="gv-q c-${v.p} rv" style="transition-delay:${i * .07}s"><small class="gv-t">${v.ctx}</small><blockquote>\u201c${v.q}\u201d</blockquote>${qCap(v)}</figure>`).join("")}</div>
+      <p class="gv-note rv">Customer names withheld. Photos are illustrative.</p>
+    </section>`;
 
   const acme = () => `
   <section class="sec wrap" id="acme">
@@ -321,11 +345,11 @@
   <section class="wrap"><div class="closing rv">
     <div class="eyebrow" style="color:#fff;opacity:.85">Governance, Visibility &amp; Compliance</div>
     <h2 style="margin-top:14px">GenAI adoption IT can say yes to.</h2>
-    <p>Fine-grain control, clear visibility and provable provenance, in one admin story. Help us shape the roadmap.</p>
-    <div class="cta"><a class="btn solid" href="#overview">Replay the journey</a><a class="btn ghost" href="#roadmap" style="border-color:#fff">Review the roadmap</a></div></div>
+    <p>Fine-grain control, clear visibility and provable provenance, in one admin story.</p>
+    <div class="cta"><a class="btn solid" href="#overview">Replay the journey</a><a class="btn ghost" href="#impact" style="border-color:#fff">What customers say</a></div></div>
     <div class="int-only wrap" style="padding:0 0 40px"><div class="eyebrow" style="margin-bottom:12px">Open questions (internal)</div>
       <ul style="color:var(--muted);display:grid;gap:8px;padding-left:20px">${D.open.map(o => `<li>${o}</li>`).join("")}</ul></div>
-    <footer class="footer"><a class="totop" href="#overview">Back to top <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></a></footer></section>`;
+    <footer class="footer site-copy"><p>Website design and content © 2026 Pu Yang</p></footer><div class="to-the-top"><a class="top-button" href="#overview" aria-label="Back to top"><svg width="53" height="20" viewBox="0 0 53 20" aria-hidden="true"><polygon points="43.886,16.221 42.697,17.687 26.5,4.731 10.303,17.688 9.114,16.221 26.5,2.312"/></svg></a></div></section>`;
 
   /* ---------- mount ---------- */
   GJ.mount = function (opts) {
@@ -334,7 +358,7 @@
       <a class="sh-brand" href="../../index.html" aria-label="Pu Yang, home">pu yang<span class="sh-dot">.</span></a>
       <div class="sh-right"><nav class="sh-nav" aria-label="Main"><ul><li><a href="../../index.html" aria-current="page">Work</a></li><li><a href="../../about/">About</a></li></ul></nav><a class="sh-cta" href="mailto:depp899@gmail.com">Get in touch</a></div>
     </div></header>
-    <main>${hero()}${pillars()}${acme()}<div id="story"></div>${cycle()}${roadmap()}${closing()}</main>`);
+    <main>${hero()}${pillars()}${acme()}<div id="story"></div>${cycle()}${impact()}${closing()}</main>`);
 
     {
       GJ.navInd = () => {};
@@ -354,7 +378,7 @@
       if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + ({ cycle: "acme", story: "acme" }[e.target.id] || e.target.id)));
       if (e.isIntersecting && GJ.navInd) GJ.navInd();
     }), { rootMargin: "-45% 0px -50% 0px" });
-    ["overview", "value", "roadmap", "acme", "story", "connect", "cycle"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    ["overview", "value", "impact", "acme", "story", "connect", "cycle"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
     // step chips / roadmap items
     document.addEventListener("click", e => {
@@ -404,7 +428,7 @@
       if (sel) {
         const s = D.steps[sel - 1];
         const feeds = EDGES.filter(e => e[0] === sel).map(e => `Step ${e[1]} (${e[2]})`), needs = EDGES.filter(e => e[1] === sel).map(e => `Step ${e[0]} (${e[2]})`);
-        info.innerHTML = `<b>${s.n}. ${s.cap}</b> — ${s.value}<br>${needs.length ? `Relies on: ${needs.join(", ")}. ` : ""}${feeds.length ? `Feeds: ${feeds.join(", ")}.` : ""}${!needs.length && !feeds.length ? "Stands on its own, extending each release before it." : ""} <button class="chip" style="--c:var(--${s.pillar});margin-left:8px" data-step="${s.n}">Jump to scene →</button>`;
+        info.innerHTML = `<b>${s.n}. ${s.cap}</b>: ${s.value}<br>${needs.length ? `Relies on: ${needs.join(", ")}. ` : ""}${feeds.length ? `Feeds: ${feeds.join(", ")}.` : ""}${!needs.length && !feeds.length ? "Stands on its own, extending each release before it." : ""} <button class="chip" style="--c:var(--${s.pillar});margin-left:8px" data-step="${s.n}">Jump to scene →</button>`;
       } else info.textContent = "Select a step to trace its connections.";
       draw();
     }
@@ -412,3 +436,5 @@
     addEventListener("resize", draw); addEventListener("load", draw); setTimeout(draw, 300);
   };
 })();
+(()=>{const upd=()=>{const t=document.querySelector('.to-the-top');if(t)t.classList.toggle('on',scrollY>400)};addEventListener('scroll',upd,{passive:true});addEventListener('load',upd);
+document.addEventListener('click',e=>{const a=e.target.closest('.top-button');if(!a)return;e.preventDefault();history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'smooth'})});})();

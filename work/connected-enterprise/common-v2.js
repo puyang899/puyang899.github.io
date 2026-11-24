@@ -277,7 +277,7 @@
     <h2 style="margin-top:14px">An AI-ready platform, built one phase at a time.</h2>
     <p>${D.closing}</p>
     <div class="cta"><a class="btn solid" href="#overview">Replay the journey</a></div></div>
-    <footer class="footer"><span class="disc">${D.disclaimer}</span><a class="totop" href="#overview">Back to top <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></a></footer></section>`;
+    <footer class="footer site-copy"><p>Website design and content © 2026 Pu Yang</p></footer><div class="to-the-top"><a class="top-button" href="#overview" aria-label="Back to top"><svg width="53" height="20" viewBox="0 0 53 20" aria-hidden="true"><polygon points="43.886,16.221 42.697,17.687 26.5,4.731 10.303,17.688 9.114,16.221 26.5,2.312"/></svg></a></div></section>`;
 
   /* ---------- mount ---------- */
   GJ.mount = function (opts) {
@@ -376,3 +376,6 @@
     addEventListener("resize", draw); addEventListener("load", draw); setTimeout(draw, 300);
   };
 })();
+
+(()=>{const upd=()=>{const t=document.querySelector('.to-the-top');if(t)t.classList.toggle('on',scrollY>400)};addEventListener('scroll',upd,{passive:true});addEventListener('load',upd);
+document.addEventListener('click',e=>{const a=e.target.closest('.top-button');if(!a)return;e.preventDefault();history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'smooth'})});})();

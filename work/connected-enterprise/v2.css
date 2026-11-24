@@ -272,3 +272,27 @@ video.v2-vid{display:block;width:100%;height:auto}
 .a-sec:has(>.wt:last-child)+.a-sec .story-intro{padding-top:56px}
 @media(min-width:1100px){#sec-com .v2-ph .lead{max-width:none;white-space:nowrap}}
 .sec-head.v2-ph{margin-bottom:12px}
+
+/* Fewer boxes: open layouts for pains, customers, small quotes and principles */
+.v2-pains article.glass,.v2-cust.glass,.v2-pr article.glass{background:none;border:0;border-radius:0;backdrop-filter:none;box-shadow:none}
+.v2-pains{gap:40px}
+.v2-pains article.glass{overflow:visible;padding:26px 0 0;border-top:1px solid var(--line)}
+.v2-pains article::after{display:none}
+.v2-pains article::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:2px;background:#ff5a4e}
+.v2-cust.glass{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rq:not(.rq-big){border:0;border-left:2px solid color-mix(in srgb,var(--k) 55%,transparent);border-radius:0;background:none;padding:4px 0 4px 20px}
+.v2-pr{gap:0}
+.v2-pr article.glass{overflow:visible;padding:6px 28px 10px;border-left:1px solid var(--line)}
+.v2-pr article.glass:first-child{padding-left:0;border-left:0}
+.v2-pr article::before{display:none}
+@media(max-width:1100px){.v2-pr{row-gap:40px}.v2-pr article.glass:nth-child(odd){padding-left:0;border-left:0}}
+@media(max-width:640px){.v2-pr article.glass{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}.v2-pr{row-gap:28px}}
+.v2-pmap{border:0;background:none;border-radius:0;padding-left:0;padding-right:0}
+.footer.site-copy{width:100vw;margin:0 0 0 calc(50% - 50vw);padding:80px 20px;background:#000;text-align:center;max-width:none;box-sizing:border-box}
+.footer.site-copy p{margin:0 auto;max-width:none;font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:300;letter-spacing:2px;line-height:1.75;color:#a9a9a9}
+.to-the-top{position:fixed;right:40px;bottom:40px;z-index:2000;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.to-the-top.on{opacity:1;visibility:visible}
+.to-the-top a{display:block;padding:10px;cursor:pointer;transition:transform .2s}
+.to-the-top a svg{display:block;fill:#b2b2b2}
+.to-the-top a:hover{transform:scale(1.15)}
+@media(max-width:767px){.to-the-top{bottom:16px;right:16px}}
