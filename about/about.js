@@ -7,14 +7,14 @@
   var hero=document.querySelector('.ab-hero'),cv=hero&&hero.querySelector('canvas');
   if(cv){
     var cx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(2,devicePixelRatio||1),stars=[],bokeh=[],shoot=null,nextShoot=MONO?1500:4000,falls=[],vis=true;
-    var MONO=hero.classList.contains('mono'),COL=MONO?['255,255,255','255,255,255','255,255,255','255,255,255']:['255,255,255','199,168,255','255,154,213','126,242,195'];
+    var MONO=hero.classList.contains('mono'),COL=MONO?['255,255,255','255,255,255','255,255,255','255,255,255']:['255,255,255','199,168,255','108,198,255','126,242,195'];
     function seed(){
       W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
       var n=Math.round(W*H/5200);stars=[];
       for(var i=0;i<n;i++){var y=Math.pow(Math.random(),1.6)*H*.62;
         stars.push({x:Math.random()*W,y:y,r:Math.random()*1.1+.25,b:Math.random()*.55+.2,s:Math.random()*1.6+.4,p:Math.random()*6.28,c:Math.random()<.82?0:(1+(Math.random()*2|0))});}
       bokeh=[];var m=MONO?0:Math.round(W/70);
-      for(var j=0;j<m;j++)bokeh.push({x:Math.random()*W,y:H*(.45+Math.random()*.4),r:Math.random()*16+6,a:Math.random()*.16+.05,s:Math.random()*.5+.15,p:Math.random()*6.28,c:Math.random()<.5?'255,190,120':(Math.random()<.5?'199,168,255':'255,154,213'),vx:(Math.random()-.5)*.06});
+      for(var j=0;j<m;j++)bokeh.push({x:Math.random()*W,y:H*(.45+Math.random()*.4),r:Math.random()*16+6,a:Math.random()*.16+.05,s:Math.random()*.5+.15,p:Math.random()*6.28,c:Math.random()<.5?'255,190,120':(Math.random()<.5?'199,168,255':'108,198,255'),vx:(Math.random()-.5)*.06});
     }
     function frame(t){
       if(vis){
@@ -104,7 +104,7 @@
       arcs+='<path class="arc" pathLength="1" d="'+d+'" style="transition-delay:'+(.35+i*.42).toFixed(2)+'s"/>';
       runs+='<path class="arc-run" pathLength="1" d="'+d+'" style="animation-delay:'+(-i*.75).toFixed(2)+'s"/>';}
     box.innerHTML='<svg viewBox="'+VB.x+' '+VB.y+' '+VB.w+' '+VB.h+'" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs>'+
-      '<linearGradient id="abArcGrad" x1="0" x2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset=".5" stop-color="#c7a8ff"/><stop offset="1" stop-color="#7ef2c3"/></linearGradient>'+
+      '<linearGradient id="abArcGrad" x1="0" x2="1"><stop offset="0" stop-color="#6cc6ff"/><stop offset=".5" stop-color="#c7a8ff"/><stop offset="1" stop-color="#7ef2c3"/></linearGradient>'+
       '<radialGradient id="abDotGrad" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c7a8ff"/><stop offset="1" stop-color="#c7a8ff" stop-opacity="0"/></radialGradient>'+
       '<radialGradient id="abSpot" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
       '<mask id="abHiMask"><rect x="0" y="0" width="360" height="140" fill="#000"/>'+

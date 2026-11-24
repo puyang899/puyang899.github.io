@@ -1,6 +1,6 @@
 /* About page redesign: shared styles for options A/B/C */
 :root{
-  --mint:#7ef2c3; --violet:#8b7bff; --pink:#ff9ad5; --lav:#c7a8ff;
+  --mint:#7ef2c3; --violet:#8b7bff; --pink:#6cc6ff; --lav:#c7a8ff;
   --mag:#b9127d; --pur:#7604c8;
   --ink:#eef0f2; --sub:#b9bec6; --mute:#7f858e; --line:rgba(255,255,255,.1);
   --glass:rgba(16,16,22,.62);
@@ -140,7 +140,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .ab-pin.on i::after{animation:abPulse 2.8s ease-out infinite;animation-delay:var(--d,0s)}
 .ab-pin.now i{background:var(--mint);box-shadow:0 0 0 3px rgba(126,242,195,.25),0 0 18px rgba(126,242,195,1)}
 .ab-pin.now i::after{border-color:rgba(126,242,195,.8);animation-duration:1.8s}
-.ab-pin.edu i{background:var(--pink);box-shadow:0 0 0 3px rgba(255,154,213,.22),0 0 14px rgba(255,154,213,.9)}
+.ab-pin.edu i{background:var(--pink);box-shadow:0 0 0 3px rgba(108,198,255,.22),0 0 14px rgba(108,198,255,.9)}
 @keyframes abPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .ab-pin .lb{position:absolute;white-space:nowrap;font-size:15px;line-height:1.25;color:#fff;font-weight:700;opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .ab-pin .lb small{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:var(--sub)}
