@@ -96,8 +96,21 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			.feature-tiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:1170px;max-width:100%;margin:0 auto}
 			.feature-tile{text-decoration:none;border-radius:20px;display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;box-sizing:border-box;color:#fff;
 			    font-size:clamp(22px,2.2vw,30px);font-weight:700;text-align:center;transition:transform .3s ease}
+			#thumbnails .thumb-inner{position:relative;container-type:inline-size}
+			#thumbnails .grid-item.snap,#thumbnails .grid-item.snap>a,#thumbnails .grid-item.snap .thumb-inner{height:100%;display:block;overflow:hidden}#thumbnails .grid-item.snap .thumb-inner>img{height:100%;width:100%;object-fit:cover}
+			.ct{--u:calc(100cqw / var(--w));position:absolute;left:calc(var(--cx) / var(--w) * 100%);top:calc((var(--b) - 49.9) * var(--u));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;pointer-events:none;color:#fff;font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+			.ct>span{display:block;line-height:1!important;letter-spacing:0}
+			.ct-t{font-size:calc(61.5 * var(--u))!important;font-weight:700}
+			.ct-s{font-size:calc(77.5 * var(--u))!important;font-weight:300;margin-top:calc(53.5 * var(--u))}
+			.ct-x{font-size:calc(60.4 * var(--u))!important;font-weight:300;margin-top:calc(47.4 * var(--u))}
+			@media (max-width:767px){.ct-t,.ft-title{font-size:13px!important}.ct-s,.ft-sub{font-size:16px!important;margin-top:7px}.ct-x{font-size:13px!important;margin-top:6px}.ft-title{margin-top:26px}}
 			.feature-tile:hover{transform:translateY(-4px)}
+			.feature-tile:hover,.feature-tile:focus,.feature-tile:visited,.feature-tile:active{color:#fff!important}
 			.feature-tile-1{aspect-ratio:570/460;background:linear-gradient(90deg,#e21a4b 0%,#b9127d 50%,#8f09ab 100%)}
+			.feature-tile-1,.feature-tile-2{flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;padding:0;container-type:inline-size}
+			.ft-title{font-size:calc(61.5cqw / 17.1);font-weight:700;line-height:1;margin-top:calc(142.1cqw / 17.1)}
+			.ft-sub{font-size:calc(77.5cqw / 17.1);font-weight:300;line-height:1;margin-top:calc(53.5cqw / 17.1)}
+			.ft-shot{position:absolute;left:9%;width:82%;top:37%;bottom:0;height:63%;object-fit:cover;object-position:top center;border-radius:clamp(5px,.6vw,9px) clamp(5px,.6vw,9px) 0 0;box-shadow:0 12px 36px rgba(0,0,0,.35)}
 			.feature-tile-2{background:linear-gradient(90deg,#8a08b0 0%,#7604c8 50%,#6400dd 100%)}
 			@media (max-width:1199px){.feature-tiles-grid{width:940px}}
 			@media (max-width:979px){.feature-tiles-grid{width:724px}}
@@ -113,7 +126,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			}
 			@media (max-width:767px){
 				.feature-tiles-grid{grid-template-columns:1fr;gap:20px;width:calc(100% - 40px)}
-				.feature-tile-1,.feature-tile-2{aspect-ratio:351/210;padding:32px 20px}
+				.feature-tile-1,.feature-tile-2{aspect-ratio:351/210;padding:0}
 				section#thumbnails .container{width:calc(100% - 40px)!important;margin:0 auto}
 				section#thumbnails .masonry-thumbs{margin-left:0!important;margin-right:0!important}
 			}
@@ -129,9 +142,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			.hero-b .hero-dim{position:absolute;inset:0;z-index:3;background:#000;opacity:var(--dim,0);pointer-events:none}
 			.hero-b-inner{transform:translateY(calc(var(--dim,0)*-24px));opacity:calc(1 - var(--dim,0)*.3)}
 			.fade-content:not(.footer){position:relative;z-index:2;overflow-x:clip;margin-top:-48px;padding-top:24px;border-radius:36px;
-			    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.22) 40%);border:1px solid rgba(255,255,255,.14);border-bottom-color:rgba(255,255,255,.05);
-			    -webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);
-			    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 40px rgba(255,255,255,.03),0 -24px 60px -34px rgba(0,0,0,.7)}
+			    background:#141416;border:1px solid rgba(255,255,255,.06)}
 			html{background:#050507}body{background:transparent!important}
 			body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 			    background:radial-gradient(40vw 40vw at 12% 28%,rgba(126,242,195,.34),transparent 70%),radial-gradient(45vw 45vw at 88% 55%,rgba(139,123,255,.38),transparent 70%),radial-gradient(40vw 30vw at 50% 100%,rgba(193,63,159,.30),transparent 70%),#050507}
@@ -141,12 +152,37 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 						.feature-tile.rv-in{opacity:1;transform:none;filter:none}
 			.feature-tile.rv-in:hover{transition-delay:0s;transform:translateY(-4px);transition:transform .45s ease}
 			@media (prefers-reduced-motion:reduce){.feature-tile{opacity:1;transform:none;transition:none}}
+			/* Flat layout (?layout=flat): no panel, hero video fades into the page and everything scrolls together */
+			html.flat{background:#141416}
+			html.flat body::before{opacity:var(--glow,0);transition:opacity .6s ease;
+			    background:radial-gradient(42vw 42vw at 10% 35%,rgba(126,242,195,.13),transparent 70%),radial-gradient(48vw 48vw at 92% 60%,rgba(139,123,255,.16),transparent 70%),radial-gradient(45vw 32vw at 50% 105%,rgba(193,63,159,.12),transparent 70%)}
+			html.flat.glow-1 body::before{background:radial-gradient(42vw 42vw at 10% 35%,rgba(126,242,195,.06),transparent 70%),radial-gradient(48vw 48vw at 92% 60%,rgba(139,123,255,.08),transparent 70%),radial-gradient(45vw 32vw at 50% 105%,rgba(193,63,159,.06),transparent 70%)}
+			html.flat.glow-2 body::before{background:radial-gradient(44vw 40vw at 8% 30%,rgba(185,18,125,.14),transparent 70%),radial-gradient(50vw 46vw at 94% 62%,rgba(118,4,200,.17),transparent 70%),radial-gradient(46vw 30vw at 45% 106%,rgba(143,9,171,.13),transparent 70%)}
+			html.flat .hero-b{transform:none;background:transparent;min-height:80vh;padding-bottom:clamp(80px,11vw,170px)}
+			html.flat .hero-b .hero-dim{display:none}
+			html.flat .hero-b-inner{transform:none;opacity:1}
+			html.flat .hero-b-tag{margin-top:clamp(24px,4vw,56px)}
+			html.flat .hero-b::after{display:none}
+			html.flat .hero-b video{-webkit-mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.45) 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.45) 72%,transparent 100%)}
+			html.flat .fade-content:not(.footer){margin-top:0;padding-top:0;border:0;border-radius:0;background:transparent}
 			.fade-content.footer{position:relative;z-index:2;background:#000}
+			html.flat .fade-content.footer,html.flat .fade-content.footer #footer-holder,html.flat .fade-content.footer .content-p,html.flat .fade-content.footer .content-container,html.flat .fade-content.footer .row,html.flat .fade-content.footer .column{background:transparent!important}
+			html.flat .fade-content.footer{background:#000!important;padding-top:8px}
+			html.flat .fade-content.footer::before,html.flat .fade-content.footer::after{content:"";position:absolute;top:calc(-1 * var(--cr));width:var(--cr);height:var(--cr);background:#000;pointer-events:none}
+			html.flat .fade-content.footer::before{left:0;-webkit-mask:radial-gradient(circle at 100% 0,transparent calc(var(--cr) - .5px),#000 var(--cr));mask:radial-gradient(circle at 100% 0,transparent calc(var(--cr) - .5px),#000 var(--cr))}
+			html.flat .fade-content.footer::after{right:0;-webkit-mask:radial-gradient(circle at 0 0,transparent calc(var(--cr) - .5px),#000 var(--cr));mask:radial-gradient(circle at 0 0,transparent calc(var(--cr) - .5px),#000 var(--cr))}
+			html.flat{--cr:40px}
+			html.flat .fade-content.footer #footer-holder{clip-path:inset(0);height:var(--fh,auto)}
+			html.flat.fh-on .fade-content.footer #footer-holder>*{position:fixed;left:0;right:0;bottom:0}
+			@media (max-width:767px){html.flat{--cr:24px}}
 			@media (max-width:767px){.fade-content:not(.footer){margin-top:-38px;padding-top:16px;border-radius:24px}}
+			@media (max-width:767px){html.flat .fade-content:not(.footer){margin-top:0;padding-top:0;border-radius:0}}
+			@media (max-width:767px){.ft-shot{top:47%;height:53%;left:12%;width:76%}}
 		</style>
 		<link rel="stylesheet" href="assets/site-header.css?v=16">
 		<link rel="stylesheet" href="assets/card-motion.css?v=12">
-	</head>
+	<script>(function(){var q=location.search,c=document.documentElement.classList;if(/[?&]layout=flat\b/.test(q))c.add("flat");var m=q.match(/[?&]glow=([12])/);if(m)c.add("glow-"+m[1])})();</script>
+</head>
 	<body class="home page-template-default page page-id-62 no-transitions mejs-semplice-ui">
 						<header class="site-header site-header--c"><div class="sh-inner">
 			<a class="sh-brand" href="index.html" aria-label="Pu Yang, home">pu yang<span class="sh-dot">.</span></a>
@@ -169,60 +205,60 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			<!-- content fade -->
 			<div class="fade-content">
 				<div class="feature-tiles"><div class="feature-tiles-grid">
-					<a class="feature-tile feature-tile-1" href="work/connected-enterprise/">Connected Enterprise</a>
-					<a class="feature-tile feature-tile-2" href="work/genai-journey/">Project 2</a>
+					<a class="feature-tile feature-tile-1" href="work/connected-enterprise/"><span class="ft-title">Adobe</span><span class="ft-sub">AI-assisted Connected Enterprise</span><img class="ft-shot" src="wp-content/uploads/2026/ce-tile.jpg?v=2" alt="Adobe Admin Console home with the AI Assistant previewing Connected Enterprise" loading="lazy" decoding="async"></a>
+					<a class="feature-tile feature-tile-2" href="work/genai-journey/"><span class="ft-title">Adobe</span><span class="ft-sub">GenAI Adoption &amp; Governance</span><img class="ft-shot" src="wp-content/uploads/2026/genai-tile.jpg?v=3" alt="Admin Console AI Assistant showing Sign and Stock usage" loading="lazy" decoding="async"></a>
 				</div></div>
 				<div id="content-holder" class=""><div id="content_ene4fbmjj" class="content-thumbnails" data-sort="1">
 
-				<div class="content-container" style="padding-top: 30px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span8" data-thumb-src="./wp-content/uploads/2020/12/big1-1-gray.png?v=1"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1-gray.png?v=1" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2-gray.png?v=1"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+				<div class="content-container" style="padding-top: 30px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-2 span6" data-thumb-src="./wp-content/uploads/2017/08/ai.png?v=lt2"><a href="work/decision-support-for-cancer-treatment/" title="AI-assisted Cancer Treatment Support"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #ffffff !important;">Global Admin Console<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Global Admin Console" src="wp-content/uploads/2020/11/big2-gray.png?v=1" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-2 span6" data-thumb-src="./wp-content/uploads/2017/08/ai.png"><a href="work/decision-support-for-cancer-treatment/" title="AI-driven Cancer Treatment Support"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">AI-assisted Cancer Treatment Support<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="AI-assisted Cancer Treatment Support" src="wp-content/uploads/2017/08/ai.png?v=lt2" /><span class="ct" style="--w:1710;--cx:854;--b:192"><span class="ct-t">Siemens Healthcare</span><span class="ct-s">AI-assisted Cancer Treatment Support</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span6" data-thumb-src="./wp-content/uploads/2020/12/big1-1-gray-s.png?v=4"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1-gray-s.png?v=4" /><span class="ct" style="--w:1710;--cx:851;--b:192"><span class="ct-t">Adobe</span><span class="ct-s">Automated User Sync from Microsoft and Google</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-3 span8" data-thumb-src="./wp-content/uploads/2017/05/5-1-wide.png?v=2"><a href="work/helx-touch/" title="Helx Ultrasound System with Touch"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">AI-driven Cancer Treatment Support<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="AI-driven Cancer Treatment Support" src="wp-content/uploads/2017/08/ai.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-3 span6" data-thumb-src="./wp-content/uploads/2017/05/5-1.png"><a href="work/helx-touch/" title="Helx Ultrasound System with Touch"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">Helx Ultrasound System with Touch<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="Helx Ultrasound System with Touch" src="wp-content/uploads/2017/05/5-1-wide.png?v=2" /><span class="ct" style="--w:2310;--cx:1155;--b:1056"><span class="ct-t">Siemens Healthcare</span><span class="ct-s">HELX Ultrasound System with Touch</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2-gray.png?v=lt2"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Helx Ultrasound System with Touch<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="Helx Ultrasound System with Touch" src="wp-content/uploads/2017/05/5-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-4 span6" data-thumb-src="./wp-content/uploads/2021/01/3.png"><a href="work/sharestory/" title="Share-history"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Share-history<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">MOBILE APP</span></h3></div><img decoding="async" alt="Share-history" src="wp-content/uploads/2021/01/3.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-5 span6" data-thumb-src="./wp-content/uploads/2015/04/Group-172786.png"><a href="work/bluemix/" title="IBM Bluemix App"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #ffffff !important;">Global Admin Console<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Global Admin Console" src="wp-content/uploads/2020/11/big2-gray.png?v=lt2" /><span class="ct" style="--w:1110;--cx:553;--b:192"><span class="ct-t">Adobe</span><span class="ct-s">Global Admin Console</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-5 span4" data-thumb-src="./wp-content/uploads/2015/04/Group-172786-s.png?v=1"><a href="work/bluemix/" title="IBM Bluemix App"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">IBM Bluemix App<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Bluemix App" src="wp-content/uploads/2015/04/Group-172786.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-6 span4" data-thumb-src="./wp-content/uploads/2017/06/Group-172788-dark.png?v=1"><a href="work/message-in-the-bottle/" title="Message in a Bottle"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">IBM Bluemix App<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Bluemix App" src="wp-content/uploads/2015/04/Group-172786-s.png?v=1" /><span class="ct" style="--w:1110;--cx:555;--b:1056"><span class="ct-t">IBM Cloud</span><span class="ct-s">IBM Bluemix Mobile App</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-7 span8" data-thumb-src="./wp-content/uploads/2017/07/8-2-dark.png?v=lt2"><a href="work/ibm-cloud-manager/" title="IBM Cloud Manager with Openstack"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Message in a Bottle<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SCHOOL PROJECT</span></h3></div><img decoding="async" alt="Message in a Bottle" src="wp-content/uploads/2017/06/Group-172788-dark.png?v=1" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-7 span8" data-thumb-src="./wp-content/uploads/2017/07/8-2-dark.png?v=1"><a href="work/ibm-cloud-manager/" title="IBM Cloud Manager with Openstack"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">IBM Cloud Manager with Openstack<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Cloud Manager with Openstack" src="wp-content/uploads/2017/07/8-2-dark.png?v=lt2" /><span class="ct" style="--w:2310;--cx:600;--b:562"><span class="ct-t">IBM Cloud</span><span class="ct-s">IBM Cloud Manager</span><span class="ct-x">with Openstack</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-8 span8" data-thumb-src="./wp-content/uploads/2017/05/master-project-dark.png?v=lt2"><a href="work/photo-turntable/" title="Photo Turntable"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">IBM Cloud Manager with Openstack<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Cloud Manager with Openstack" src="wp-content/uploads/2017/07/8-2-dark.png?v=1" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-8 span8" data-thumb-src="./wp-content/uploads/2017/05/master-project-dark.png?v=2"><a href="work/photo-turntable/" title="Photo Turntable"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">Photo Turntable<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">MASTER'S FINAL PROJECT</span></h3></div><img decoding="async" alt="Photo Turntable" src="wp-content/uploads/2017/05/master-project-dark.png?v=lt2" /><span class="ct" style="--w:2310;--cx:497;--b:648"><span class="ct-t">PolyU Master’s Project</span><span class="ct-s">Photo-turntable</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-6 span4" data-thumb-src="./wp-content/uploads/2017/06/Group-172788-dark.png?v=lt2"><a href="work/message-in-the-bottle/" title="Message in a Bottle"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Photo Turntable<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">MASTER'S FINAL PROJECT</span></h3></div><img decoding="async" alt="Photo Turntable" src="wp-content/uploads/2017/05/master-project-dark.png?v=2" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-9 span4" data-thumb-src="./wp-content/uploads/2017/06/10-dark.png?v=1"><a href="work/work-collection/" title="Other Projects"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">Message in a Bottle<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SCHOOL PROJECT</span></h3></div><img decoding="async" alt="Message in a Bottle" src="wp-content/uploads/2017/06/Group-172788-dark.png?v=lt2" /><span class="ct" style="--w:1110;--cx:556;--b:1056"><span class="ct-t">PolyU Project</span><span class="ct-s">Message in a Bottle</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-4 span8" data-thumb-src="./wp-content/uploads/2021/01/3-wide.png?v=1"><a href="work/sharestory/" title="Share-history"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Share-history<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">MOBILE APP</span></h3></div><img decoding="async" alt="Share-history" src="wp-content/uploads/2021/01/3-wide.png?v=1" /><span class="ct" style="--w:2310;--cx:1156;--b:192"><span class="ct-t">Learning App</span><span class="ct-s">Share-history for Kids</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-9 span4" data-thumb-src="./wp-content/uploads/2017/06/10-dark.png?v=lt2"><a href="work/work-collection/" title="Other Projects"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Other Projects<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">ARCHIVE</span></h3></div><img decoding="async" alt="Other Projects" src="wp-content/uploads/2017/06/10-dark.png?v=1" /></div></a></div></div>
+						display: none;color: #000000 !important;">Other Projects<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">ARCHIVE</span></h3></div><img decoding="async" alt="Other Projects" src="wp-content/uploads/2017/06/10-dark.png?v=lt2" /><span class="ct" style="--w:1110;--cx:553;--b:1056"><span class="ct-t">Archive</span><span class="ct-s">Other projects</span></span></div></a></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -239,11 +275,22 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 					});
 
                 	var index = 0;
+                	/* round item heights so subpixel differences don't change masonry's left/right placement */
+                	function snap(){
+                		var it=$grid.children(".grid-item").get(), cw=$grid[0].getBoundingClientRect().width, hs=[];
+                		it.forEach(function(e){ e.style.height=""; e.classList.remove("snap"); });
+                		var multi=it.some(function(e){ return e.getBoundingClientRect().width < cw*0.9; });
+                		it.forEach(function(e){ hs.push(e.getBoundingClientRect().height); });
+                		var h=Math.round(Math.min.apply(Math,hs));
+                		it.forEach(function(e,k){ if(multi){ e.style.height=h+"px"; e.classList.add("snap"); } else { e.style.height=Math.round(hs[k])+"px"; } });
+                	}
+                	$(window).on("resize", function(){ snap(); $grid.masonry("layout"); });
 
                 	/* layout Masonry after each image loads */
                 	$grid.imagesLoaded().progress(function() {
                 		
 	                  	$(".masonry-content_ene4fbmjj-item-" + index).css("opacity", 1);
+	                  	snap();
 	                  	$grid.masonry("layout");
 	                  	index++;
                 	});
@@ -446,8 +493,8 @@ var semplice = {"gallery_prev":"<svg version=\"1.1\" id=\"Ebene_1\" xmlns=\"http
 <script>
 (function(){var h=document.querySelector(".hero-b");if(!h)return;var d=document.createElement("div");d.className="hero-dim";h.appendChild(d);
 var ft=document.querySelectorAll(".feature-tile");if(ft.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("rv-in")}else if(e.boundingClientRect.top>(e.rootBounds?e.rootBounds.height*.5:0)){e.target.classList.remove("rv-in")}})},{threshold:.3,rootMargin:"0px 0px -12% 0px"});ft.forEach(function(t){io.observe(t)})}
-var raf=0;function u(){raf=0;var p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight*1.2)));h.style.setProperty("--dim",(p*.85).toFixed(3));h.style.setProperty("--ty",(Math.min(scrollY,h.offsetHeight*1.2)*.6).toFixed(1)+"px")}
-addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(u)},{passive:true});u()})();
+var raf=0;function u(){raf=0;if(document.documentElement.classList.contains("flat")){var g=Math.min(1,Math.max(0,(scrollY-h.offsetHeight*.45)/(h.offsetHeight*.5)));document.documentElement.style.setProperty("--glow",g.toFixed(3));return}var p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight*1.2)));h.style.setProperty("--dim",(p*.85).toFixed(3));h.style.setProperty("--ty",(Math.min(scrollY,h.offsetHeight*1.2)*.6).toFixed(1)+"px")}
+addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(u)},{passive:true});u();function fh(){var d=document.documentElement,x=document.querySelector(".fade-content.footer #footer-holder");if(!x||!d.classList.contains("flat"))return;d.classList.remove("fh-on");d.style.removeProperty("--fh");d.style.setProperty("--fh",x.offsetHeight+"px");d.classList.add("fh-on")}fh();addEventListener("resize",fh);addEventListener("load",fh)})();
 </script>
 </body>
 </html>
