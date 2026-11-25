@@ -76,3 +76,8 @@
 
 /* Get in touch hidden for now; delete this line to bring it back */
 .site-header--c .sh-cta{display:none !important}
+
+/* Site-wide page transition: a short crossfade between same-origin pages (View Transitions API). */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
