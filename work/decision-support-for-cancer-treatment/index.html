@@ -63,8 +63,201 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 		<!-- bottom admin bar -->
 		<style>html{margin-top:0px!important;}#wpadminbar{top:auto!important;bottom:0;}}</style>
 		<link rel="stylesheet" href="../../assets/site-header.css?v=9">
-	</head>
-	<body class="work-template-default single single-work postid-446 no-transitions is-work mejs-semplice-ui">
+	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/project-legacy.css?v=2"><link rel="stylesheet" href="../../assets/project-nav.css?v=20">
+<style id="cds-extras">
+body.pl :is(#content_7poly5tmq,#content_27n9ft784,#content_sn0ptiwf0,#content_b246mzvaz) .container{height:auto!important}
+body.pl :is(#content_7poly5tmq,#content_27n9ft784,#content_sn0ptiwf0,#content_b246mzvaz) .row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px 40px}
+body.pl :is(#content_7poly5tmq,#content_27n9ft784,#content_sn0ptiwf0,#content_b246mzvaz) :is(.grid-sizer,.gutter-sizer,.masonry-offset){display:none}
+body.pl :is(#content_7poly5tmq,#content_27n9ft784,#content_sn0ptiwf0,#content_b246mzvaz) .masonry-item{position:static!important;float:none!important}
+body.pl :is(#content_7poly5tmq,#content_27n9ft784,#content_b246mzvaz) .masonry-item{width:100%!important;max-width:1000px}
+body.pl #content_sn0ptiwf0 .masonry-item{width:calc(50% - 20px)!important;max-width:460px}
+body.pl #content_sn0ptiwf0 .mc-sub-content-container{padding-top:0!important}
+body.pl #content #content_7poly5tmq .column-image img{display:block;width:100%!important;max-width:720px!important;height:auto!important;margin:0 auto}
+.cds-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;padding:0 16px}
+.cds-stat{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.cds-stats.in .cds-stat{opacity:1;transform:none}
+.cds-stats.in .cds-stat:nth-child(2){transition-delay:.15s}.cds-stats.in .cds-stat:nth-child(3){transition-delay:.3s}.cds-stats.in .cds-stat:nth-child(4){transition-delay:.45s}.cds-stats.in .cds-stat:nth-child(5){transition-delay:.6s}
+.cds-num{display:block;font:800 clamp(40px,4.6vw,60px)/1.05 "Source Sans 3",sans-serif;background:linear-gradient(135deg,#6d7bff,#2ec4b6 55%,#ee4f9a);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.pl .cds-num b{font-weight:inherit;color:transparent!important}
+.cds-lbl{display:block;margin-top:12px;color:#c9ccd6;font:400 17px/1.45 "Source Sans 3",sans-serif;max-width:300px}
+.cds-cycle svg,.cds-venn svg{display:block;width:100%;height:auto;overflow:visible}
+.cy-ring{fill:none;stroke:#2ec4b6;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1)}
+.cy-arrow path{fill:#2ec4b6}.cy-arrow{opacity:0;transition:opacity .3s ease calc(.3s + var(--i)*.4s)}
+.cy-lbl{fill:#e9e9ee;font:600 22px "Source Sans 3",sans-serif;letter-spacing:.06em;opacity:0;transition:opacity .5s ease calc(.2s + var(--i)*.25s)}
+.cy-mid{fill:#e9e9ee;font:300 34px "Source Sans 3",sans-serif;opacity:0;transition:opacity .6s ease 1.4s}
+.cds-cycle.in .cy-ring{stroke-dashoffset:0}.cds-cycle.in :is(.cy-arrow,.cy-lbl,.cy-mid){opacity:1}
+.cds-cycle.in .cy-spin{animation:cySpin 18s linear 2s infinite}
+.vn-c circle{fill:rgba(46,196,182,.07);stroke:#2ec4b6;stroke-width:5}
+.vn-c{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.7);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--i)*.3s)}
+.vn-lbl{fill:#e9e9ee;font:600 22px "Source Sans 3",sans-serif;letter-spacing:.06em}
+.vn-core{fill:#ee4f9a;opacity:0;transition:opacity .4s ease 1.2s}
+.cds-venn.in .vn-c{opacity:1;transform:none}.cds-venn.in .vn-core{opacity:1;animation:vnPulse 2s ease-in-out 1.6s infinite}
+@keyframes vnPulse{50%{r:11}}
+.cds-flow{list-style:none;margin:0;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:0}
+.cds-flow li{flex:1;display:flex;align-items:center;opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i)*.35s)}
+.cds-flow li:last-child{flex:0 0 auto}
+.cds-flow span{flex:0 0 auto;padding:12px 18px;border-radius:999px;background:#ef7b5b;color:#fff;font:600 16px/1.2 "Source Sans 3",sans-serif;white-space:nowrap}
+.cds-flow li:not(:last-child)::after{content:"";flex:1;height:2px;margin:0 10px;background:linear-gradient(90deg,rgba(239,123,91,.3),#ef7b5b);transform:scaleX(0);transform-origin:left;transition:transform .5s ease;transition-delay:calc(var(--i)*.35s + .3s);-webkit-mask:linear-gradient(#000 0 0);mask:none}
+.cds-flow.in li{opacity:1;transform:none}.cds-flow.in li::after{transform:scaleX(1)}
+@media (max-width:760px){.cds-stats{grid-template-columns:1fr 1fr}body.pl #content_sn0ptiwf0 .masonry-item{width:100%!important}.cds-flow{flex-direction:column;align-items:stretch;gap:0}.cds-flow li{flex-direction:column}.cds-flow span{text-align:center}.cds-flow li:not(:last-child)::after{width:2px;height:24px;flex:none;margin:6px 0;transform-origin:top}}
+@media (max-width:480px){.cds-stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){:is(.cds-stats,.cds-cycle,.cds-venn,.cds-flow) *{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+
+/* Hero iMac: looping version of the home thumbnail animation */
+body.pl .cds-anim{display:block;position:relative;max-width:720px;margin:0 auto;container-type:inline-size;line-height:0}
+body.pl #content #content_7poly5tmq .cds-anim img{max-width:100%!important}
+.cds-anim .ov{--u:calc(100cqw / var(--W));position:absolute;inset:0;pointer-events:none}
+.cds-anim .ov>i{position:absolute;display:block;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));background:var(--im) no-repeat calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1)/100cqw auto}
+.cds-anim .ov .sb{transform-origin:50% 100%}
+.cds-anim .ov .dt{border-radius:50%}
+.cds-anim .ov .ts{background:linear-gradient(90deg,rgba(255,140,60,0) 0,rgba(255,130,50,.55) 50%,rgba(255,140,60,0) 100%) no-repeat -60% 0/30% 100%;-webkit-mask:url(../../wp-content/uploads/2017/08/ai-tlmask.png?v=1) 0 0/100% 100%;mask:url(../../wp-content/uploads/2017/08/ai-tlmask.png?v=1) 0 0/100% 100%;opacity:0}
+.cds-anim.play .ov .tl{animation:cdsDraw 1s cubic-bezier(.4,0,.2,1) .05s both}
+.cds-anim.play .ov .ts{animation:cdsSweep 2.2s ease-in-out 1s infinite}
+.cds-anim.play .ov .sb{animation:cdsBar .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.cds-anim.play .ov .sl{animation:cdsUp .4s ease var(--d) both}
+.cds-anim.play .ov .wp{animation:cdsDraw .7s linear var(--d) both}
+.cds-anim.play .ov .dt{animation:cdsDot .5s cubic-bezier(.3,1.7,.5,1) var(--d) both}
+.cds-anim.play .ov .rk{animation:cdsDraw .25s ease-out var(--d) both,cdsRk .35s ease var(--d) both}
+@keyframes cdsDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cdsSweep{0%{opacity:1;background-position:-60% 0}70%,100%{opacity:1;background-position:160% 0}}
+@keyframes cdsBar{from{transform:scaleY(0)}}
+@keyframes cdsUp{from{opacity:0;transform:translateY(calc(6 * var(--u)))}}
+@keyframes cdsDot{from{transform:scale(0)}}
+@keyframes cdsRk{50%{transform:scaleY(1.5)}}
+@media (prefers-reduced-motion:reduce){.cds-anim .ov *{animation:none!important}}
+
+/* ---- Rebuilt animated sections ---- */
+body.pl :is(#content_p9zimbn6p,#content_gv4kiz40s,#content_myp9n2v9n,#content_p23c1mei3,#content_w4dr0mg54) .container{height:auto!important}
+body.pl :is(#content_p9zimbn6p,#content_gv4kiz40s,#content_myp9n2v9n,#content_p23c1mei3,#content_w4dr0mg54) .row{display:flex;justify-content:center;margin-left:0!important;margin-right:0!important}
+body.pl :is(#content_p9zimbn6p,#content_gv4kiz40s,#content_myp9n2v9n,#content_p23c1mei3,#content_w4dr0mg54) :is(.grid-sizer,.gutter-sizer,.masonry-offset){display:none}
+body.pl :is(#content_p9zimbn6p,#content_gv4kiz40s,#content_myp9n2v9n,#content_p23c1mei3,#content_w4dr0mg54) .masonry-item{position:static!important;float:none!important;width:100%!important;max-width:1170px}
+body.pl #content_ls8ctnfkb{display:none}
+body.pl #content_w4dr0mg54 .mc-content-container{padding-bottom:120px!important}
+.cdx svg text{font-family:"Source Sans 3",sans-serif}
+/* icons */
+.cdi-wrap{display:flex;justify-content:center;align-items:center;height:96px}
+.cdi{display:block;height:92px;width:auto;overflow:visible}
+.cdi-vl,.cdi-vr,.cdi-needle,.cdi-pl,.cdi-pr,.cdi-h{transform-box:view-box}
+.cdi-needle{transform-origin:40px 40px}
+.cdi-vl{transform:translateX(-18px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.cdi-vr{transform:translateX(18px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.cdi-vs{opacity:0;transition:opacity .5s ease .8s}
+.cdi-ring{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease .2s}
+.cdi-needle{transform:rotate(-200deg);opacity:0}
+.cdi-pl{transform:translateX(-12px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1) .4s,opacity .4s .4s}
+.cdi-pr{transform:translateX(12px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1) .4s,opacity .4s .4s}
+.cdi-arms{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease 1.1s}
+.in .cdi-vl,.in .cdi-vr,.in .cdi-pl,.in .cdi-pr{transform:none;opacity:1}
+.in .cdi-vs{opacity:1}
+.in .cdi-ring,.in .cdi-arms{stroke-dashoffset:0}
+.in .cdi-vl{animation:cdiVl 4s ease-in-out 1.6s infinite}.in .cdi-vr{animation:cdiVr 4s ease-in-out 1.6s infinite}.in .cdi-vs{animation:cdiVs 4s ease-in-out 1.6s infinite}
+.in .cdi-needle{opacity:1;animation:cdiSpin 1.4s cubic-bezier(.3,1.4,.5,1) .5s both,cdiWob 3.2s ease-in-out 2s infinite}
+.in .cdi-h{animation:cdiNod 2.4s ease-in-out 1.8s infinite}.in .cdi-pr .cdi-h{animation-delay:3s}
+@keyframes cdiVl{0%,100%{transform:none}50%{transform:translateX(-6px)}}
+@keyframes cdiVr{0%,100%{transform:none}50%{transform:translateX(6px)}}
+@keyframes cdiVs{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes cdiSpin{from{transform:rotate(-200deg)}to{transform:rotate(45deg)}}
+@keyframes cdiWob{0%,100%{transform:rotate(45deg)}30%{transform:rotate(62deg)}60%{transform:rotate(32deg)}}
+@keyframes cdiNod{0%,40%,100%{transform:none}20%{transform:translateY(-4px)}}
+/* passive / active / predictive */
+.ppp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:left}
+.ppp-col{background:#141417;border:1px solid #26262b;border-radius:20px;padding:0 0 22px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s ease calc(var(--i)*.18s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.18s)}
+.in .ppp-col{opacity:1;transform:none}
+.ppp-arrow{position:relative;height:58px;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--t);clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1) calc(.3s + var(--i)*.35s);overflow:hidden}
+.ppp-arrow::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+.in .ppp-arrow{clip-path:inset(0 0 0 0)}
+.in .ppp-arrow::after{animation:pppShine 4.2s ease-in-out calc(1.6s + var(--i)*.45s) infinite}
+.ppp-arrow span{font:700 15px/1 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.ppp-col:not(:last-child) .ppp-arrow span::after{content:"";display:inline-block;width:8px;height:8px;margin-left:12px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-2px) rotate(45deg)}
+.ppp-def{margin:20px 24px 0!important;min-height:84px;color:#e9e9ee!important;font:400 17px/1.55 "Source Sans 3",sans-serif!important}
+.ppp-ex{margin:18px 24px 0;padding-top:18px;border-top:1px solid #2c2c33}
+.ppp-ex h4{margin:0 0 8px!important;color:var(--c)!important;font:700 13px/1.3 "Source Sans 3",sans-serif!important;letter-spacing:.14em;text-transform:uppercase}
+.ppp-ex p{margin:0 0 18px!important;min-height:104px;color:#a9acb8!important;font:400 15px/1.55 "Source Sans 3",sans-serif!important}
+.ppp-img{border-radius:12px;overflow:hidden;aspect-ratio:1158/621;background:#222}
+.ppp-img img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:0!important;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ppp-col:hover .ppp-img img{transform:scale(1.05)}
+@keyframes pppShine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (max-width:900px){.ppp{grid-template-columns:1fr;max-width:520px;margin:0 auto}.ppp-def,.ppp-ex p{min-height:0}.ppp-col:not(:last-child) .ppp-arrow span::after{transform:translateY(-4px) rotate(135deg)}}
+/* testing quotes */
+.tq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;text-align:left}
+.tq-card{position:relative;margin:0;padding:40px 40px 32px;background:linear-gradient(160deg,#1c1c21,#141417);border:1px solid #2a2a31;border-radius:24px;display:flex;flex-direction:column;opacity:0;transform:translateY(28px);transition:opacity .6s ease calc(var(--i)*.2s),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.2s),border-color .3s}
+.tq-card::before{content:"";position:absolute;left:40px;right:40px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1) calc(.4s + var(--i)*.2s)}
+.in .tq-card{opacity:1;transform:none}.in .tq-card::before{transform:none}
+.tq-card:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.tq-mark{width:40px;height:30px;fill:var(--c);opacity:0;transform:scale(.4);transform-origin:left bottom;transition:opacity .4s ease calc(.5s + var(--i)*.2s),transform .6s cubic-bezier(.3,1.6,.5,1) calc(.5s + var(--i)*.2s)}
+.in .tq-mark{opacity:.9;transform:none}
+.tq-card blockquote{margin:22px 0 32px!important;padding:0!important;border:0!important;flex:1;color:#e9e9ee!important;font:400 21px/1.55 "Source Sans 3",sans-serif!important;font-style:normal!important;letter-spacing:0!important}
+.tq-card figcaption{display:flex;align-items:center;gap:16px;padding-top:24px;border-top:1px solid #2a2a31}
+.tq-av{position:relative;flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#0d0d10}
+.tq-av::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--c),transparent 60%,var(--c));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.in .tq-av::before{animation:tqSpin 6s linear infinite}
+.tq-av::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 50%,transparent)}
+.in .tq-av::after{animation:tqPulse 2.8s ease-out calc(1s + var(--i)*1.4s) infinite}
+.tq-av svg{width:44px;height:44px}
+.tq-id{display:flex;flex-direction:column;gap:4px;font-family:"Source Sans 3",sans-serif}
+.tq-id b{color:#fff;font-size:18px;font-weight:700}
+.tq-id>span{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#9a9daa;font-size:14px}
+.tq-role{font-style:normal;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 10px;border-radius:99px}
+@keyframes tqSpin{to{transform:rotate(360deg)}}
+@keyframes tqPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@media (max-width:900px){.tq{grid-template-columns:1fr}.tq-card{padding:32px 26px 26px}.tq-card blockquote{font-size:18px!important}}
+/* swimlane */
+.sw svg{display:block;width:100%;height:auto;overflow:visible}
+.sw .sw-t{font-size:21px;text-anchor:middle;opacity:0;transition:opacity .5s ease var(--d)}
+.sw .sw-ct{fill:#e9e9ee;font-size:20px}
+.sw .sw-p{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--d),transform .6s cubic-bezier(.2,.8,.2,1) var(--d)}
+.sw-b{opacity:0;transform:scale(.85);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease var(--d),transform .5s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.sw-b text{fill:#fff;font-size:21px;font-weight:600}
+.sw-l,.sw-c,.sw-dot{fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease var(--d)}
+.sw-l{stroke:#c9ccd6;stroke-width:2.2}.sw-c{stroke:#c9ccd6;stroke-width:2;transition-duration:1.2s}
+.sw-dot{stroke:#6b7280;stroke-width:2.5;stroke-dasharray:1;transition:stroke-dashoffset 1s ease var(--d),opacity .3s}
+.in .sw-dot{stroke-dasharray:.006 .012}
+.in :is(.sw-t,.sw-p,.sw-b){opacity:1;transform:none}
+.in :is(.sw-l,.sw-c,.sw-dot){stroke-dashoffset:0}
+.sw-tok{opacity:0}
+.in .sw-tok-a{animation:swA 6s linear 4.3s infinite}
+.in .sw-tok-b{animation:swB 6s linear 7.3s infinite}
+@keyframes swA{0%{opacity:0;transform:translate(440px,138px)}3%{opacity:1}15.3%{transform:translate(674px,138px)}26.3%{transform:translate(674px,307px)}73.1%{transform:translate(1389px,307px)}84.1%{transform:translate(1389px,138px)}97%{opacity:1}100%{opacity:0;transform:translate(1632px,138px)}}
+@keyframes swB{0%{opacity:0;transform:translate(440px,138px)}3%{opacity:1}12.5%{transform:translate(674px,138px)}30.7%{transform:translate(674px,479px)}68.9%{transform:translate(1389px,479px)}87.1%{transform:translate(1389px,138px)}97%{opacity:1}100%{opacity:0;transform:translate(1632px,138px)}}
+/* report mini diagrams */
+.rp{max-width:780px;margin:0 auto;padding:24px 0}
+.rp svg{display:block;width:100%;height:auto;overflow:visible}
+.rp-lbl{font-size:26px;text-anchor:middle}
+.rp-bt{fill:#fff;font-size:27px;font-weight:600;text-anchor:middle}
+.rp-in{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--d),transform .6s cubic-bezier(.2,.8,.2,1) var(--d)}
+.rp-line{fill:none;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease .5s}
+.in .rp-in{opacity:1;transform:none}.in .rp-line{stroke-dashoffset:0}
+.rp-cds{transform-box:fill-box;transform-origin:center}
+.rp-doc{opacity:0}
+.in .rp-doc{animation:rpDoc 3s cubic-bezier(.5,0,.3,1) 1.8s infinite}
+.in .rp-cds rect{animation:rpHit 3s ease 1.8s infinite}
+@keyframes rpDoc{0%{opacity:0;transform:translate(560px,188px) scale(.6)}12%{opacity:1;transform:translate(600px,188px) scale(1)}70%{opacity:1;transform:translate(880px,188px) scale(1)}82%,100%{opacity:0;transform:translate(950px,188px) scale(.5)}}
+@keyframes rpHit{0%,74%,100%{filter:none}82%{filter:brightness(1.25) drop-shadow(0 0 14px #5fcfb4)}}
+@media (prefers-reduced-motion:reduce){.cdx *,.cdx *::before,.cdx *::after{animation:none!important;transition:none!important}.cdx :is(.cdi-vl,.cdi-vr,.cdi-vs,.cdi-needle,.cdi-pl,.cdi-pr,.ppp-col,.tq-card,.tq-mark,.sw-t,.sw-p,.sw-b,.rp-in){opacity:1!important;transform:none!important}.cdx .cdi-needle{transform:rotate(45deg)!important}.cdx .ppp-arrow{clip-path:none!important}.cdx :is(.cdi-ring,.cdi-arms,.sw-l,.sw-c,.sw-dot,.rp-line){stroke-dashoffset:0!important}.cdx .tq-card::before{transform:none!important}}
+
+/* sticky notes: ink draws itself in, holds, then erases and loops */
+@property --sr{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --sa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.stk{display:block;position:relative;background-size:100% 100%;background-repeat:no-repeat;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.stk:hover{transform:translateY(-4px) rotate(-1deg)}
+.stk img.live-image{display:block;opacity:0}
+.stk.in img.live-image{opacity:1;animation:9s linear infinite both}
+.stk-d.in img.live-image{-webkit-mask:radial-gradient(#000 var(--sr),transparent calc(var(--sr) + 10%));mask:radial-gradient(#000 var(--sr),transparent calc(var(--sr) + 10%));animation-name:stkOut}
+.stk-r.in img.live-image{-webkit-mask:conic-gradient(from -30deg,#000 var(--sa),transparent calc(var(--sa) + 25deg));mask:conic-gradient(from -30deg,#000 var(--sa),transparent calc(var(--sa) + 25deg));animation-name:stkSpin;animation-delay:.9s}
+.stk-c.in img.live-image{-webkit-mask:radial-gradient(transparent var(--sr),#000 calc(var(--sr) + 10%));mask:radial-gradient(transparent var(--sr),#000 calc(var(--sr) + 10%));animation-name:stkIn;animation-delay:1.8s}
+@keyframes stkOut{0%{--sr:-10%;opacity:1}22%{--sr:95%}85%{--sr:95%;opacity:1}93%,100%{--sr:95%;opacity:0}}
+@keyframes stkSpin{0%{--sa:-30deg;opacity:1}24%{--sa:390deg}85%{--sa:390deg;opacity:1}93%,100%{--sa:390deg;opacity:0}}
+@keyframes stkIn{0%{--sr:100%;opacity:1}22%{--sr:-12%}85%{--sr:-12%;opacity:1}93%,100%{--sr:-12%;opacity:0}}
+.stk-d.in{animation:stkWob 9s ease-in-out infinite}.stk-r.in{animation:stkWob 9s ease-in-out .9s infinite}.stk-c.in{animation:stkWob 9s ease-in-out 1.8s infinite}
+@keyframes stkWob{0%,24%,100%{rotate:0deg}6%{rotate:-1.2deg}14%{rotate:1deg}}
+@media (prefers-reduced-motion:reduce){.stk img.live-image,.stk.in img.live-image{opacity:1;animation:none;-webkit-mask:none;mask:none}.stk.in{animation:none}}
+</style>
+<script id="cds-extras-js">document.addEventListener('DOMContentLoaded',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(b,d){var to=parseFloat(b.dataset.to),fmt=b.dataset.fmt,dec=(fmt.split('.')[1]||'').length,t0=null;if(rm)return;b.textContent=dec?'0.0':'0';setTimeout(function(){requestAnimationFrame(function s(t){t0=t0||t;var p=Math.min((t-t0)/1200,1),v=to*(1-Math.pow(1-p,3));b.textContent=p<1?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):fmt;if(p<1)requestAnimationFrame(s)})},d)}
+var els=document.querySelectorAll('.cds-stats,.cds-cycle,.cds-venn,.cds-flow,.cds-reveal');function go(e){e.classList.add('in');if(e.classList.contains('cds-stats'))e.querySelectorAll('.cds-num b').forEach(function(n,i){count(n,i*150)})}
+if(!('IntersectionObserver' in window)){els.forEach(go);return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);o.unobserve(x.target)}})},{threshold:.3});els.forEach(function(e){o.observe(e)})});</script>
+</head>
+	<body class="pl pl-lt work-template-default single single-work postid-446 no-transitions is-work mejs-semplice-ui">
 				<div id="project-panel-header">
 			
 <!-- Project Panel -->
@@ -168,10 +361,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 		<div class="cover-446 fullscreen-cover" data-bg-type="image" data-cover-id="446">						<div class="cover-image" data-parallax-scrolling="enabled"  ></div>
 									<div class="container">
 				<div class="row">
-					<div class="cover-headline span12 middle left" data-headline-format="text">
-													<h1 class="light"><font color="#D84C36">Clinical Decision Support</font>
-<br/>
-An AI-driven application for cancer treatment <br/>  </h1>
+					<div class="cover-headline span12 middle left" data-headline-format="text"><div class="pl-hero"><span class="pl-eyebrow">Cancer Treatment Support</span><h1 class="pl-hero-h">Evidence-based care, <em class="pl-grad">powered by AI.</em></h1><p class="pl-lead">An AI-driven clinical decision support tool that brings the right patient information to clinicians when they choose a cancer treatment.</p></div>
 											</div>
 				</div>
 			</div>
@@ -187,65 +377,18 @@ An AI-driven application for cancer treatment <br/>  </h1>
 	</div>		
 			<!-- content fade -->
 		<div class="fade-content">
-			<div id="content-holder" class=""><div id="content_56szcpvwq" class="multi-column">
+			<div id="content-holder" class=""><div class="pl-role-sec"><div class="container"><div class="row"><div class="span12"><dl class="pl-role"><div class="rl-0"><dt><i><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></i>Project info</dt><dd><b>Mar. 2017 – Nov. 2017</b><span>Siemens Healthcare</span><span>Princeton, NJ</span></dd></div><div class="rl-1"><dt><i><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="2.8"/><circle cx="14" cy="8" r="2.2"/><path d="M2.5 16c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M13 11.6c2 0 3.8 1.2 4.4 3.6"/></svg></i>Teammates</dt><dd><ul><li>1 UX Researcher</li><li>1 UX Design Intern</li></ul></dd></div><div class="rl-2"><dt><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg></i>My role</dt><dd><b>Lead designer</b>Led the design of 2 CDS applications, collaborating closely with the PM team in Germany and the dev team in Princeton.</dd></div></dl></div></div></div></div><div id="content_ltauczrbt" class="content-p">
 
-				<div class="mc-content-container" style="padding-top: 80px; padding-bottom: 40px; background-color: rgb(240, 240, 240);" data-content-id="content_56szcpvwq" data-content-type="multi-column"><div id="masonry-content_56szcpvwq" class="container" style="background-color: transparent; position: relative; height: 187px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><div class="mc-sub-content-container" style="padding-bottom: 40px;background-color: transparent;" data-content-id="content_56szcpvwq" data-content-type="multi-column">
-				<div class="single-edit" style="display: none;">
-					<ul>
-						<li><a class="edit-single" data-single-edit-content-id="column_content_f60y4lt2d" data-single-edit-column-id="#column_lakl71xcq" data-single-edit-content-type="column-content-p">Single Edit</a></li>
-						<li><a class="edit-column">Column Edit</a></li>
-					</ul>
-				</div>
-			<div data-content-id="content_56szcpvwq" data-paragraph-id="content_56szcpvwq" data-content-type="multi-column" class="wysiwyg-ce  "><p data-line-height="16px" data-font-size="18px"><span style="letter-spacing:3px;"><span class="semibold">PROJECT INFO</span></span></p><p data-font-size="18px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">Mar. 2017&nbsp;- Nov. 2017<br>Siemens Healthcare<br>Princeton, NJ</span></font></span></p></div></div></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 400px; top: 0px;"><div class="mc-sub-content-container" style="padding-bottom: 40px;background-color: transparent;" data-content-id="content_56szcpvwq" data-content-type="multi-column">
-				<div class="single-edit" style="display: none;">
-					<ul>
-						<li><a class="edit-single" data-single-edit-content-id="column_content_01l6s6ipv" data-single-edit-column-id="#column_junbon224" data-single-edit-content-type="column-content-p">Single Edit</a></li>
-						<li><a class="edit-column">Column Edit</a></li>
-					</ul>
-				</div>
-			<div data-content-id="content_56szcpvwq" data-paragraph-id="content_56szcpvwq" data-content-type="multi-column" class="wysiwyg-ce  "><p data-line-height="16px" data-font-size="18px"><span style="letter-spacing:3px;"><span class="semibold">TEAMMATES</span></span></p><p data-font-size="18px"><span style="letter-spacing:0.25px;"><span class="light">1 UX Researcher&nbsp;<br>1 UX Design Intern</span></span></p></div></div></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 800px; top: 0px;"><div class="mc-sub-content-container" style="padding-bottom: 40px;background-color: transparent;" data-content-id="content_56szcpvwq" data-content-type="multi-column">
-				<div class="single-edit" style="display: none;">
-					<ul>
-						<li><a class="edit-single" data-single-edit-content-id="column_content_f1tphx1u4" data-single-edit-column-id="#column_41p3k3fi7" data-single-edit-content-type="column-content-p">Single Edit</a></li>
-						<li><a class="edit-column">Column Edit</a></li>
-					</ul>
-				</div>
-			<div data-content-id="content_56szcpvwq" data-paragraph-id="content_56szcpvwq" data-content-type="multi-column" class="wysiwyg-ce  "><p data-line-height="16px" data-font-size="18px"><span style="letter-spacing:3px;"><span class="semibold">MY ROLE</span></span></p><p data-font-size="18px"><span class="light">Lead designer for 2 CDS applications and closely collaborate with the PM team in Germany and dev team in Princeton.&nbsp;<span style="letter-spacing:0.25px;">&nbsp;</span></span></p></div></div></div></div></div>
-		<script type="text/javascript">
-			(function ($) {
-				$(document).ready(function () {
-					/* init masonry */
-					var $grid = $("#masonry-content_56szcpvwq");
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #000000;" data-content-id="content_ltauczrbt" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_ltauczrbt" data-paragraph-id="content_ltauczrbt" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">AI-DRIVEN CLINICAL DECISION SUPPORT</span></font></span></p><p data-line-height="11px" style="text-align: center;"><span style="letter-spacing:2px;"><span class="regular">for Cancer Treatment</span></span></p><p data-font-size="22px"><span class="light"><span style="letter-spacing: 0.25px;">Clinical decision support (CDS) software provides clinicians, staff, and patients with AI-powered knowledge and patient-specific information. The information is presented at appropriate times to support diagnostic and treatment decisions for each patient.</span></span></p></div></div></div></div></div><div id="content_7poly5tmq" class="multi-column">
 
-					$grid.masonry({
-						itemSelector: ".masonry-item",
-						columnWidth: ".grid-sizer",
-						gutter: ".gutter-sizer",
-						transitionDuration: 0,
-						isResizable: true,
-
-					});
-
-                	/* layout Masonry after each image loads */
-                	$grid.imagesLoaded().progress(function() {
-	                  	$grid.masonry("layout");
-                	});
-
-				});
-			})(jQuery);
-		</script>
-		</div></div><div id="content_ltauczrbt" class="content-p">
-
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_ltauczrbt" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_ltauczrbt" data-paragraph-id="content_ltauczrbt" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">AI-DRIVEN CLINICAL DECISION SUPPORT</span></font></span></p><p data-line-height="11px" style="text-align: center;"><span style="letter-spacing:2px;"><span class="regular">for Cancer Treatment</span></span></p><p data-font-size="22px"><span class="light"><span style="letter-spacing: 0.25px;">Clinical decision support (CDS) software provides clinicians, staff, and patients with the knowledge and patient-specific information empowered by Artificial Intelligence. The information is presented at appropriate times to support subsequent diagnostic and treatment clinical decisions for patients.</span></span></p></div></div></div></div></div><div id="content_7poly5tmq" class="multi-column">
-
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_7poly5tmq" data-content-type="multi-column"><div id="masonry-content_7poly5tmq" class="container" style="background-color: transparent; position: relative; height: 772.594px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_7poly5tmq" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000;" data-content-id="content_7poly5tmq" data-content-type="multi-column"><div id="masonry-content_7poly5tmq" class="container" style="background-color: transparent; position: relative; height: 772.594px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_7poly5tmq" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_ekp72qvot" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Asset-16@4x.png" alt="Asset 16@4x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Asset-16@4x.png" alt="Asset 16@4x" style="" /></div></div></div></div></div>
+			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/cds-imac.png?v=2" alt="Asset 16@4x" style=""><span class="cds-anim"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/cds-base.png?v=1" alt="Clinical decision support dashboard on an iMac" style="" /><span class="ov" style="--W:1954;--im:url(../../wp-content/uploads/2017/08/cds-imac.png?v=2)" aria-hidden="true"><i class="tl" style="--x:77.6;--y:193.3;--w:1652.1;--h:113.9"></i><i class="ts" style="--x:77.6;--y:193.3;--w:1652.1;--h:113.9"></i><i class="sb" style="--x:582.8;--y:533.2;--w:30.4;--h:72.2"></i><i class="sb" style="--x:770.8;--y:457.2;--w:32.3;--h:148.1;--d:.12s"></i><i class="sb" style="--x:882.8;--y:423.1;--w:34.2;--h:182.3;--d:.24s"></i><i class="sl" style="--x:582.8;--y:510.4;--w:30.4;--h:22.8;--d:.55s"></i><i class="sl" style="--x:770.8;--y:434.5;--w:32.3;--h:22.8;--d:.67s"></i><i class="sl" style="--x:882.8;--y:400.3;--w:34.2;--h:22.8;--d:.79s"></i><i class="wp" style="--x:1011.9;--y:390.8;--w:385.5;--h:188;--d:.3s;--im:url(../../wp-content/uploads/2017/08/cds-nodots.png?v=1)"></i><i class="dt" style="--x:1017.6;--y:553.1;--w:22.8;--h:22.8;--d:0.33s"></i><i class="dt" style="--x:1085;--y:463.9;--w:22.8;--h:22.8;--d:0.45s"></i><i class="dt" style="--x:1240.8;--y:441.1;--w:22.8;--h:22.8;--d:0.74s"></i><i class="dt" style="--x:1305.3;--y:498.1;--w:22.8;--h:22.8;--d:0.85s"></i><i class="dt" style="--x:1365.1;--y:411.7;--w:22.8;--h:22.8;--d:0.96s"></i><i class="rk" style="--x:601.7;--y:878.8;--w:55.1;--h:22.8;--d:0.55s"></i><i class="rk" style="--x:654.9;--y:878.8;--w:55.1;--h:22.8;--d:0.73s"></i></span></span></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -273,23 +416,23 @@ An AI-driven application for cancer treatment <br/>  </h1>
 
 				<div class="content-container" style="background-color: transparent; display: block;" data-content-id="content_tkqf14lsd" data-content-type="content-img"><div class="image full"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/2Artboard-5.png" alt="2Artboard 5" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/2Artboard-5.png" alt="2Artboard 5" style="" /></div></div></div><div id="content_ciopozh9i" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_ciopozh9i" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_ciopozh9i" data-paragraph-id="content_ciopozh9i" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">DESIGN PROCESS</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">The design process is iterative and best thought of as a&nbsp;cycle of exploring opportunity areas, creating potential solutions, and testing those creations to quickly gather feedback to move ideas and prototypes to solutions and plans that can be implemented.&nbsp;</span></font></span><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">Cross-functional collaboration is at the heart of the design process.</span></font></span></p></div></div></div></div></div><div id="content_sn0ptiwf0" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #000000;" data-content-id="content_ciopozh9i" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_ciopozh9i" data-paragraph-id="content_ciopozh9i" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">DESIGN PROCESS</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">The design process is iterative and best thought of as a&nbsp;cycle of exploring opportunity areas, creating potential solutions, and testing them to gather feedback quickly, moving ideas and prototypes toward solutions that can be implemented.&nbsp;</span></font></span><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">Cross-functional collaboration is at the heart of the design process.</span></font></span></p></div></div></div></div></div><div id="content_sn0ptiwf0" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_sn0ptiwf0" data-content-type="multi-column"><div id="masonry-content_sn0ptiwf0" class="container" style="background-color: transparent; position: relative; height: 397.859px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span5 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_sn0ptiwf0" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000;" data-content-id="content_sn0ptiwf0" data-content-type="multi-column"><div id="masonry-content_sn0ptiwf0" class="container" style="background-color: transparent; position: relative; height: 397.859px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span5 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_sn0ptiwf0" data-content-type="multi-column">
 				<div class="single-edit" style="top: 197.781px; left: 225.5px; display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_lzmtllrto" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Screen-Shot-2018-01-07-at-3.35.04-PM.png" alt="Screen Shot 2018-01-07 at 3.35.04 PM" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Screen-Shot-2018-01-07-at-3.35.04-PM.png" alt="Screen Shot 2018-01-07 at 3.35.04 PM" style="" /></div></div></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 600px; top: 0px;"><!-- Masonry offset --></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 700px; top: 0px;"><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_sn0ptiwf0" data-content-type="multi-column">
+			<div class="cds-cycle"><svg viewBox="-40 0 680 600" role="img" aria-label="Iterative design cycle: understand, explore, synthesize, create, prototype, test"><circle cx="300" cy="300" r="200" pathLength="1" class="cy-ring" transform="rotate(-90 300 300)"/><text x="300" y="310" text-anchor="middle" class="cy-mid">Iterative</text><g class="cy-arrow" style="--i:0" transform="translate(300.0 100.0) rotate(0)"><path d="M-11 -13 L13 0 L-11 13 Z"/></g><g class="cy-arrow" style="--i:1" transform="translate(500.0 300.0) rotate(90)"><path d="M-11 -13 L13 0 L-11 13 Z"/></g><g class="cy-arrow" style="--i:2" transform="translate(300.0 500.0) rotate(180)"><path d="M-11 -13 L13 0 L-11 13 Z"/></g><g class="cy-arrow" style="--i:3" transform="translate(100.0 300.0) rotate(270)"><path d="M-11 -13 L13 0 L-11 13 Z"/></g><text x="300" y="68" text-anchor="middle" class="cy-lbl" style="--i:0">UNDERSTAND</text><text x="496" y="195" text-anchor="start" class="cy-lbl" style="--i:1">EXPLORE</text><text x="496" y="421" text-anchor="start" class="cy-lbl" style="--i:2">SYNTHESIZE</text><text x="300" y="548" text-anchor="middle" class="cy-lbl" style="--i:3">CREATE</text><text x="104" y="421" text-anchor="end" class="cy-lbl" style="--i:4">PROTOTYPE</text><text x="104" y="195" text-anchor="end" class="cy-lbl" style="--i:5">TEST</text></svg></div></div></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 600px; top: 0px;"><!-- Masonry offset --></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 700px; top: 0px;"><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_sn0ptiwf0" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_0ol717hyy" data-single-edit-column-id="#column_6ufihrz31" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Screen-Shot-2018-01-07-at-3.43.35-PM.png" alt="Screen Shot 2018-01-07 at 3.43.35 PM" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Screen-Shot-2018-01-07-at-3.43.35-PM.png" alt="Screen Shot 2018-01-07 at 3.43.35 PM" style="" /></div></div></div></div></div>
+			<div class="cds-venn"><svg viewBox="0 0 600 560" role="img" aria-label="Cross-functional collaboration: product management, design and engineering overlap"><g class="vn-c" style="--i:0"><circle cx="300" cy="180" r="150"/><text x="300" y="155" text-anchor="middle" class="vn-lbl">PRODUCT</text><text x="300" y="183" text-anchor="middle" class="vn-lbl">MANAGEMENT</text></g><g class="vn-c" style="--i:1"><circle cx="190" cy="370" r="150"/><text x="140" y="390" text-anchor="middle" class="vn-lbl">DESIGN</text></g><g class="vn-c" style="--i:2"><circle cx="410" cy="370" r="150"/><text x="460" y="390" text-anchor="middle" class="vn-lbl">ENGINEERING</text></g><circle cx="300" cy="305" r="7" class="vn-core"/></svg></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -315,23 +458,23 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_t8fdk9mga" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_t8fdk9mga" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_t8fdk9mga" data-paragraph-id="content_t8fdk9mga" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">USER RESEARCH</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We focus&nbsp;on clinical decision support for prostate cancer treatment in this project. The collaboration sites with Johns Hopkins hospital and Radboud University Nijmegen were set up. Bi-weekly user interviews were conducted with the users: Radiologist, Urologist, NM Physician, etc. to understand their current workflow,&nbsp;pain points, and getting feedback on the concepts we developed.&nbsp;&nbsp;&nbsp;</span></font></span><br><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">&nbsp;&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_ayaegr1ri" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #151516;" data-content-id="content_t8fdk9mga" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_t8fdk9mga" data-paragraph-id="content_t8fdk9mga" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">USER RESEARCH</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">This project focuses on clinical decision support for prostate cancer treatment. We set up collaboration sites with Johns Hopkins Hospital and Radboud University Nijmegen. We held bi-weekly interviews with radiologists, urologists, NM physicians, and others to understand their workflows and pain points and to get feedback on our concepts.&nbsp;&nbsp;&nbsp;</span></font></span><br><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">&nbsp;&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_ayaegr1ri" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(240, 240, 240); display: block;" data-content-id="content_ayaegr1ri" data-content-type="multi-column"><div id="masonry-content_ayaegr1ri" class="container" style="background-color: transparent; position: relative; height: 135px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span3 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_ayaegr1ri" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #151516; display: block;" data-content-id="content_ayaegr1ri" data-content-type="multi-column"><div id="masonry-content_ayaegr1ri" class="container" style="background-color: transparent; position: relative; height: 135px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span3 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_ayaegr1ri" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_lzmtllrto" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/SOM_logo2x.png" alt="SOM_logo2x" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/SOM_logo2x.png" alt="SOM_logo2x" style="" /></div></div></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 500px; top: 0px;"><!-- Masonry offset --></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 600px; top: 0px;"><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_ayaegr1ri" data-content-type="multi-column">
+			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/SOM_logo2x-light.png" alt="SOM_logo2x" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/SOM_logo2x-light.png" alt="SOM_logo2x" style="" /></div></div></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 500px; top: 0px;"><!-- Masonry offset --></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 600px; top: 0px;"><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_ayaegr1ri" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_0ol717hyy" data-single-edit-column-id="#column_6ufihrz31" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Asset-1@2x-1.png" alt="Asset 1@2x" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Asset-1@2x-1.png" alt="Asset 1@2x" style="" /></div></div></div></div></div>
+			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Asset-1@2x-1-light.png" alt="Asset 1@2x" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Asset-1@2x-1-light.png" alt="Asset 1@2x" style="" /></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -357,16 +500,16 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_1i5685hgh" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_1i5685hgh" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_1i5685hgh" data-paragraph-id="content_1i5685hgh" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">UNDERSTAND</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">Why are we focusing on prostate cancer treatment? The new cases of prostate cancer are increasing every year.&nbsp;</span></font>It was estimated that 26,730 deaths from this disease would occur in 2017. The annual prostate cancer cost is very high.&nbsp;&nbsp;</span></p></div></div></div></div></div><div id="content_27n9ft784" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #000000;" data-content-id="content_1i5685hgh" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_1i5685hgh" data-paragraph-id="content_1i5685hgh" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">UNDERSTAND</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">Why are we focusing on prostate cancer treatment? New cases of prostate cancer increase every year.&nbsp;</span></font>It was estimated that 26,730 deaths from this disease would occur in 2017. The annual cost of prostate cancer care is very high.&nbsp;&nbsp;</span></p></div></div></div></div></div><div id="content_27n9ft784" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255); display: block;" data-content-id="content_27n9ft784" data-content-type="multi-column"><div id="masonry-content_27n9ft784" class="container" style="background-color: transparent; position: relative; height: 196.172px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span11 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_27n9ft784" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000; display: block;" data-content-id="content_27n9ft784" data-content-type="multi-column"><div id="masonry-content_27n9ft784" class="container" style="background-color: transparent; position: relative; height: 196.172px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span11 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_27n9ft784" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_t9gjbgtub" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Asset-4@2x-1.png" alt="Asset 4@2x" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Asset-4@2x-1.png" alt="Asset 4@2x" style="" /></div></div></div></div></div>
+			<div class="cds-stats"><div class="cds-stat"><span class="cds-num"><b data-to="1.1" data-fmt="1.1">1.1</b> million</span><span class="cds-lbl">new cases / year worldwide (2012)</span></div><div class="cds-stat"><span class="cds-num"><b data-to="29" data-fmt="29">29</b>%</span><span class="cds-lbl">5-year survival rate for US men diagnosed with prostate cancer that has spread to other parts of the body</span></div><div class="cds-stat"><span class="cds-num">$ <b data-to="35060000" data-fmt="35,060,000">35,060,000</b></span><span class="cds-lbl">estimated annual prostate cancer cost worldwide in 2030</span></div><div class="cds-stat"><span class="cds-num"><b data-to="220800" data-fmt="220,800">220,800</b></span><span class="cds-lbl">new cases / year in the US (2015)</span></div><div class="cds-stat"><span class="cds-num"><b data-to="26730" data-fmt="26,730">26,730</b></span><span class="cds-lbl">deaths estimated from this disease in 2017</span></div></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -392,9 +535,9 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_44qf9ajtf" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(240, 240, 240); display: block;" data-content-id="content_44qf9ajtf" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_44qf9ajtf" data-paragraph-id="content_44qf9ajtf" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">WORKFLOW ANALYSIS</span></span></p></div></div></div></div></div><div id="content_mp2wd4rp2" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #151516; display: block;" data-content-id="content_44qf9ajtf" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_44qf9ajtf" data-paragraph-id="content_44qf9ajtf" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">WORKFLOW ANALYSIS</span></span></p></div></div></div></div></div><div id="content_mp2wd4rp2" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_mp2wd4rp2" data-content-type="multi-column"><div id="masonry-content_mp2wd4rp2" class="container" style="background-color: transparent; position: relative; height: 192px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span5 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_mp2wd4rp2" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #151516;" data-content-id="content_mp2wd4rp2" data-content-type="multi-column"><div id="masonry-content_mp2wd4rp2" class="container" style="background-color: transparent; position: relative; height: 192px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span5 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_mp2wd4rp2" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_6pwocqh1k" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -434,14 +577,14 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_b246mzvaz" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px;background-color: #f0f0f0;" data-content-id="content_b246mzvaz" data-content-type="multi-column"><div id="masonry-content_b246mzvaz" class="container" style="background-color: transparent; position: relative; height: 72.4688px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_b246mzvaz" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px;background-color: #151516;" data-content-id="content_b246mzvaz" data-content-type="multi-column"><div id="masonry-content_b246mzvaz" class="container" style="background-color: transparent; position: relative; height: 72.4688px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_b246mzvaz" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_t9gjbgtub" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Asset-3@2x.png" alt="Asset 3@2x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Asset-3@2x.png" alt="Asset 3@2x" style="" /></div></div></div></div></div>
+			<ol class="cds-flow" aria-label="Care pathway"><li style="--i:0"><span>Screening</span></li><li style="--i:1"><span>Diagnosis / Staging</span></li><li style="--i:2"><span>Therapy Planning</span></li><li style="--i:3"><span>Follow-up</span></li></ol></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -467,7 +610,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_yiwn186l6" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px;background-color: #f0f0f0;" data-content-id="content_yiwn186l6" data-content-type="multi-column"><div id="masonry-content_yiwn186l6" class="container" style="background-color: transparent; position: relative; height: 185.281px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_yiwn186l6" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px;background-color: #151516;" data-content-id="content_yiwn186l6" data-content-type="multi-column"><div id="masonry-content_yiwn186l6" class="container" style="background-color: transparent; position: relative; height: 185.281px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_yiwn186l6" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_t9gjbgtub" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
@@ -509,7 +652,9 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-4-copy@2x.png" alt="Artboard 4 copy@2x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-4-copy@2x.png" alt="Artboard 4 copy@2x" style="" /></div></div><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_l0chmz36e" data-content-type="multi-column">
+			<div class="column-image no center cdx cds-reveal cdi-wrap"><svg class="cdi cdi-venn" viewBox="0 0 120 80" role="img" aria-label="Overlapping circles"><defs><clipPath id="cdiL"><circle cx="45" cy="40" r="26"/></clipPath><clipPath id="cdiR"><circle cx="75" cy="40" r="26"/></clipPath></defs>
+<g class="cdi-vl"><circle cx="45" cy="40" r="25" fill="none" stroke="#52c3a8" stroke-width="5"/></g><g class="cdi-vr"><circle cx="75" cy="40" r="26" fill="#52c3a8"/></g>
+<g class="cdi-vs" clip-path="url(#cdiL)"><g clip-path="url(#cdiR)"><rect x="40" y="10" width="40" height="60" fill="#52c3a8"/><rect x="40" y="17" width="40" height="3.2" fill="#152834"/><rect x="40" y="23" width="40" height="3.2" fill="#152834"/><rect x="40" y="29" width="40" height="3.2" fill="#152834"/><rect x="40" y="35" width="40" height="3.2" fill="#152834"/><rect x="40" y="41" width="40" height="3.2" fill="#152834"/><rect x="40" y="47" width="40" height="3.2" fill="#152834"/><rect x="40" y="53" width="40" height="3.2" fill="#152834"/><rect x="40" y="59" width="40" height="3.2" fill="#152834"/><rect x="40" y="65" width="40" height="3.2" fill="#152834"/></g></g></svg></div></div><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_l0chmz36e" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_wlli4lgdw" data-single-edit-column-id="#column_5ky06ywm1" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -523,7 +668,8 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-5-copy@2x.png" alt="Artboard 5 copy@2x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-5-copy@2x.png" alt="Artboard 5 copy@2x" style="" /></div></div><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_l0chmz36e" data-content-type="multi-column">
+			<div class="column-image no center cdx cds-reveal cdi-wrap"><svg class="cdi cdi-comp" viewBox="0 0 80 80" role="img" aria-label="Compass"><circle class="cdi-ring" cx="40" cy="40" r="36" fill="none" stroke="#52c3a8" stroke-width="3.5" pathLength="1"/><circle cx="40" cy="40" r="29" fill="#52c3a8"/>
+<g class="cdi-needle"><polygon points="40,20 46,40 40,60 34,40" fill="#152834"/><circle cx="40" cy="40" r="3.2" fill="#52c3a8"/></g></svg></div></div><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_l0chmz36e" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_cohhqd3lm" data-single-edit-column-id="#column_junbon224" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -537,7 +683,10 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-6-copy@2x.png" alt="Artboard 6 copy@2x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-6-copy@2x.png" alt="Artboard 6 copy@2x" style="" /></div></div><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_l0chmz36e" data-content-type="multi-column">
+			<div class="column-image no center cdx cds-reveal cdi-wrap"><svg class="cdi cdi-ppl" viewBox="0 0 100 92" role="img" aria-label="Two people connected">
+<g class="cdi-pl"><circle class="cdi-h" cx="26" cy="12" r="8" fill="none" stroke="#52c3a8" stroke-width="3.5"/><rect x="14" y="26" width="24" height="20" rx="4" fill="#52c3a8"/><rect x="20" y="40" width="12" height="46" rx="3" fill="#52c3a8"/></g>
+<g class="cdi-pr"><circle class="cdi-h" cx="74" cy="12" r="8" fill="none" stroke="#52c3a8" stroke-width="3.5"/><rect x="62" y="26" width="24" height="20" rx="4" fill="#52c3a8"/><rect x="68" y="40" width="12" height="46" rx="3" fill="#52c3a8"/></g>
+<path class="cdi-arms" d="M34 30 L50 50 L66 30" fill="none" stroke="#52c3a8" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></svg></div></div><div class="mc-sub-content-container" style="padding-top: 40px;background-color: transparent;" data-content-id="content_l0chmz36e" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_f1tphx1u4" data-single-edit-column-id="#column_41p3k3fi7" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -570,9 +719,9 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_pqr9wdfn7" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_pqr9wdfn7" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_pqr9wdfn7" data-paragraph-id="content_pqr9wdfn7" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">COMPETITOR ANALYSIS</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We researched the current market competitors on how they handle the clinical decision-making support software and also research on the AI supported decision-making process. The leanings are summarized below.</span></font></span></p></div></div></div></div></div><div id="content_01rkewbg9" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #000000;" data-content-id="content_pqr9wdfn7" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_pqr9wdfn7" data-paragraph-id="content_pqr9wdfn7" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">COMPETITOR ANALYSIS</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We researched how competitors approach clinical decision support software and how AI can support the decision-making process. Our learnings are summarized below.</span></font></span></p></div></div></div></div></div><div id="content_01rkewbg9" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_01rkewbg9" data-content-type="multi-column"><div id="masonry-content_01rkewbg9" class="container" style="background-color: transparent; position: relative; height: 405.109px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_01rkewbg9" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000;" data-content-id="content_01rkewbg9" data-content-type="multi-column"><div id="masonry-content_01rkewbg9" class="container" style="background-color: transparent; position: relative; height: 405.109px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_01rkewbg9" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_ekp72qvot" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
@@ -605,7 +754,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_g0yktogzv" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_g0yktogzv" data-content-type="multi-column"><div id="masonry-content_g0yktogzv" class="container" style="background-color: transparent; position: relative; height: 320px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span5 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_g0yktogzv" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000;" data-content-id="content_g0yktogzv" data-content-type="multi-column"><div id="masonry-content_g0yktogzv" class="container" style="background-color: transparent; position: relative; height: 320px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span5 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_g0yktogzv" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_6pwocqh1k" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -645,14 +794,14 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_p9zimbn6p" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255); display: block;" data-content-id="content_p9zimbn6p" data-content-type="multi-column"><div id="masonry-content_p9zimbn6p" class="container" style="background-color: transparent; position: relative; height: 399.812px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_p9zimbn6p" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000; display: block;" data-content-id="content_p9zimbn6p" data-content-type="multi-column"><div id="masonry-content_p9zimbn6p" class="container" style="background-color: transparent; position: relative; height: 399.812px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_p9zimbn6p" data-content-type="multi-column">
 				<div class="single-edit" style="top: 128.203px; left: 482.5px; display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_ekp72qvot" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/Screen-Shot-2017-08-10-at-11.49.00-AM.png" alt="Screen Shot 2017-08-10 at 11.49.00 AM" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Screen-Shot-2017-08-10-at-11.49.00-AM.png" alt="Screen Shot 2017-08-10 at 11.49.00 AM" style="" /></div></div></div></div></div>
+			<div class="ppp cdx cds-reveal"><div class="ppp-col" style="--i:0;--c:#f6d3bb;--t:#2b1508"><div class="ppp-arrow"><span>Passive</span></div><p class="ppp-def">Users enter data and then request help with decision-making.</p><div class="ppp-ex"><h4>Google Maps directions</h4><p>Users enter data and ask for help deciding. The interface lists alternative routes with travel time and mode of transport; clicking a route shows its details.</p><div class="ppp-img"><img decoding="async" loading="lazy" src="../../wp-content/uploads/2017/08/cds-ex-map.jpg" alt="Google Maps directions example"></div></div></div><div class="ppp-col" style="--i:1;--c:#f0a465;--t:#2b1508"><div class="ppp-arrow"><span>Active</span></div><p class="ppp-def">Triggered by an event, it delivers supporting information that users didn&rsquo;t request but that is relevant and of interest.</p><div class="ppp-ex"><h4>Spotify recommendations</h4><p>Triggered by an event, it surfaces content that users didn&rsquo;t ask for but that is relevant and likely to interest them.</p><div class="ppp-img"><img decoding="async" loading="lazy" src="../../wp-content/uploads/2017/08/cds-ex-spotify.jpg" alt="Spotify recommendations example"></div></div></div><div class="ppp-col" style="--i:2;--c:#e2672a;--t:#fff"><div class="ppp-arrow"><span>Predictive</span></div><p class="ppp-def">Before users make a final decision, it predicts the possible outcomes and prepares to give immediate help.</p><div class="ppp-ex"><h4>Amazon Go</h4><p>It anticipates outcomes before users decide. The only step is using the app to enter the store, with no need to check the phone afterwards. The interface barely plays a role.</p><div class="ppp-img"><img decoding="async" loading="lazy" src="../../wp-content/uploads/2017/08/cds-ex-amazongo.jpg" alt="Amazon Go example"></div></div></div></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -678,16 +827,16 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_e58drlftb" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_e58drlftb" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_e58drlftb" data-paragraph-id="content_e58drlftb" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">IDEATION</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We took the approach of diverging the concepts, analyzing&nbsp;the pros and cons of each concept, then converging&nbsp;to one concept. By this method, we ideated each perspective of the application and had the opportunity to present alternatives to the user.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_fivt4gkxj" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #151516;" data-content-id="content_e58drlftb" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_e58drlftb" data-paragraph-id="content_e58drlftb" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">IDEATION</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We took the approach of diverging the concepts, analyzing&nbsp;the pros and cons of each concept, then converging&nbsp;to one concept. This let us explore each aspect of the application and present alternatives to users.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_fivt4gkxj" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(240, 240, 240); display: block;" data-content-id="content_fivt4gkxj" data-content-type="multi-column"><div id="masonry-content_fivt4gkxj" class="container" style="background-color: transparent; position: relative; height: 303.328px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span3 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #151516; display: block;" data-content-id="content_fivt4gkxj" data-content-type="multi-column"><div id="masonry-content_fivt4gkxj" class="container" style="background-color: transparent; position: relative; height: 303.328px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span3 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_lzmtllrto" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-8@2x.png" alt="Artboard 8@2x" style="" width="270" height="270" scale="2"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-8@2x.png" alt="Artboard 8@2x" style="" /></div></div><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
+			<div class="column-image no left"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-8@2x.png" alt="Artboard 8@2x" style="" width="270" height="270" scale="2"><span class="stk stk-d cds-reveal" style="background-image:url(../../wp-content/uploads/2017/08/Artboard-8-blank.png)"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-8@2x.png" alt="Artboard 8@2x" style="" /></span></div></div><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_6pwocqh1k" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -701,7 +850,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-9@2x.png" alt="Artboard 9@2x" style="" width="270" height="270" scale="2"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-9@2x.png" alt="Artboard 9@2x" style="" /></div></div><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
+			<div class="column-image no left"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-9@2x.png" alt="Artboard 9@2x" style="" width="270" height="270" scale="2"><span class="stk stk-r cds-reveal" style="background-image:url(../../wp-content/uploads/2017/08/Artboard-9-blank.png)"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-9@2x.png" alt="Artboard 9@2x" style="" /></span></div></div><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_2jd82rjnn" data-single-edit-column-id="#column_6ufihrz31" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -715,7 +864,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no left"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-10@2x.png" alt="Artboard 10@2x" style="" width="270" height="270" scale="2"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-10@2x.png" alt="Artboard 10@2x" style="" /></div></div><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
+			<div class="column-image no left"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-10@2x.png" alt="Artboard 10@2x" style="" width="270" height="270" scale="2"><span class="stk stk-c cds-reveal" style="background-image:url(../../wp-content/uploads/2017/08/Artboard-10-blank.png)"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-10@2x.png" alt="Artboard 10@2x" style="" /></span></div></div><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_fivt4gkxj" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_kammv2dml" data-single-edit-column-id="#column_8urnjj7z1" data-single-edit-content-type="column-content-p">Single Edit</a></li>
@@ -748,9 +897,9 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_qnh7kuwdi" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_qnh7kuwdi" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_qnh7kuwdi" data-paragraph-id="content_qnh7kuwdi" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">SKETCH</span></font></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We ideated the initial concept by sketching out the workflow and the important information along the process. This is a very fast way to document and visualize our thoughts after getting feedback from the user.</span></font></span></p></div></div></div></div></div><div id="content_mr65t7yqw" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #000000;" data-content-id="content_qnh7kuwdi" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_qnh7kuwdi" data-paragraph-id="content_qnh7kuwdi" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">SKETCH</span></font></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We ideated the initial concept by sketching out the workflow and the important information along the process. Sketching is a fast way to document and visualize our thinking after getting user feedback.</span></font></span></p></div></div></div></div></div><div id="content_mr65t7yqw" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_mr65t7yqw" data-content-type="multi-column"><div id="masonry-content_mr65t7yqw" class="container" style="background-color: transparent; position: relative; height: 546.328px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_mr65t7yqw" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000;" data-content-id="content_mr65t7yqw" data-content-type="multi-column"><div id="masonry-content_mr65t7yqw" class="container" style="background-color: transparent; position: relative; height: 546.328px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_mr65t7yqw" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_t9gjbgtub" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
@@ -783,9 +932,9 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_m5ohs42id" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_m5ohs42id" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_m5ohs42id" data-paragraph-id="content_m5ohs42id" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">CONCEPTS</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We designed 3 different concepts to show different information architecture. The different concept has its focus on use cases. By analyzing and testing the different concepts, we converged on one concept.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_lezs988ob" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #151516;" data-content-id="content_m5ohs42id" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_m5ohs42id" data-paragraph-id="content_m5ohs42id" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">CONCEPTS</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We designed 3 different concepts to show different information architecture. Each concept focuses on different use cases. By analyzing and testing the different concepts, we converged on one concept.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_lezs988ob" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_lezs988ob" data-content-type="multi-column"><div id="masonry-content_lezs988ob" class="container" style="background-color: transparent; position: relative; height: 241.125px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_lezs988ob" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #151516;" data-content-id="content_lezs988ob" data-content-type="multi-column"><div id="masonry-content_lezs988ob" class="container" style="background-color: transparent; position: relative; height: 241.125px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span4 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_lezs988ob" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_lzmtllrto" data-single-edit-column-id="#column_o4pow6r8o" data-single-edit-content-type="column-content-img">Single Edit</a></li>
@@ -853,16 +1002,16 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_ocy2rejqx" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(255, 255, 255);" data-content-id="content_ocy2rejqx" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_ocy2rejqx" data-paragraph-id="content_ocy2rejqx" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">WIREFRAMES</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We went through many iterations when designing the software. The current wireframes include Dashboard, Diagnosis, Therapy pages. From the main pages, the user will be able to drill down to the detail pages in the next level. </span></font></span></p></div></div></div></div></div><div id="content_uog17w5lf" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #000000;" data-content-id="content_ocy2rejqx" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_ocy2rejqx" data-paragraph-id="content_ocy2rejqx" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">WIREFRAMES</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We went through many iterations when designing the software. The current wireframes include the Dashboard, Diagnosis, and Therapy pages. From the main pages, the user will be able to drill down to the detail pages in the next level. </span></font></span></p></div></div></div></div></div><div id="content_uog17w5lf" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(255, 255, 255); display: block;" data-content-id="content_uog17w5lf" data-content-type="multi-column"><div id="masonry-content_uog17w5lf" class="container" style="background-color: transparent; position: relative; height: 474.781px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_uog17w5lf" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #000000; display: block;" data-content-id="content_uog17w5lf" data-content-type="multi-column"><div id="masonry-content_uog17w5lf" class="container" style="background-color: transparent; position: relative; height: 474.781px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_uog17w5lf" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_ekp72qvot" data-single-edit-column-id="#column_wwehzgp7f" data-single-edit-content-type="column-content-img">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><a data-rel="lightbox" class="ce-image" href="../../wp-content/uploads/2017/08/2Artboard-1@2x-1.png"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/2Artboard-1@2x-1.png" alt="2Artboard 1@2x" style="" scale="0"></a><a data-rel="lightbox" class="live-image" href="../../wp-content/uploads/2017/08/2Artboard-1@2x-1.png"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/2Artboard-1@2x-1.png" alt="2Artboard 1@2x" style="" /></a></div></div></div></div></div>
+			<div class="column-image no center"><a data-rel="lightbox" class="ce-image" href="../../wp-content/uploads/2017/08/2Artboard-1@2x-1-light.png"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/2Artboard-1@2x-1-light.png" alt="2Artboard 1@2x" style="" scale="0"></a><a data-rel="lightbox" class="live-image" href="../../wp-content/uploads/2017/08/2Artboard-1@2x-1-light.png"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/2Artboard-1@2x-1-light.png" alt="2Artboard 1@2x" style="" /></a></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -888,7 +1037,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_tr562ngzt" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(21, 40, 52);" data-content-id="content_tr562ngzt" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_tr562ngzt" data-paragraph-id="content_tr562ngzt" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="color:#FFFFFF;"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">HIGH FIDELITY PROTOTYPE</span></font></span></p><p data-font-size="22px"><span style="color:#FFFFFF;"><span class="light">By working with the Engineers and Front-end Developers in the Princeton office, we developed the working prototype which runs the real patient data for demonstration and testing purposes. We also developed Axure prototype to showcase the interaction and workflows of the software.</span></span></p></div></div></div></div></div><div id="content_l41p5qh50" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(21, 40, 52);" data-content-id="content_tr562ngzt" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_tr562ngzt" data-paragraph-id="content_tr562ngzt" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="color:#FFFFFF;"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">HIGH FIDELITY PROTOTYPE</span></font></span></p><p data-font-size="22px"><span style="color:#FFFFFF;"><span class="light">Working with engineers and front-end developers in the Princeton office, we built a working prototype that runs on real patient data for demos and testing. We also built an Axure prototype to showcase the interaction and workflows of the software.</span></span></p></div></div></div></div></div><div id="content_l41p5qh50" class="multi-column" style="">
 
 				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(21, 40, 52);" data-content-id="content_l41p5qh50" data-content-type="multi-column"><div id="masonry-content_l41p5qh50" class="container" style="background-color: transparent; position: relative; height: 545.625px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_l41p5qh50" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
@@ -1017,16 +1166,16 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_zm3gtkx0z" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_zm3gtkx0z" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_zm3gtkx0z" data-paragraph-id="content_zm3gtkx0z" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">TESTING</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We have been testing and getting feedback from the user every week by showing the prototypes. The feedbacks show the benefit of the data integration and easy-to-use interface for the clinical decision support process.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_w4dr0mg54" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 80px; background-color: #151516;" data-content-id="content_zm3gtkx0z" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_zm3gtkx0z" data-paragraph-id="content_zm3gtkx0z" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">TESTING</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">We tested the prototypes with users every week. Their feedback highlighted the benefit of the data integration and easy-to-use interface for the clinical decision support process.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_w4dr0mg54" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_w4dr0mg54" data-content-type="multi-column"><div id="masonry-content_w4dr0mg54" class="container" style="background-color: transparent; position: relative; height: 140px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_w4dr0mg54" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #151516;" data-content-id="content_w4dr0mg54" data-content-type="multi-column"><div id="masonry-content_w4dr0mg54" class="container" style="background-color: transparent; position: relative; height: 140px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_w4dr0mg54" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_c5av4xo6b" data-single-edit-column-id="#column_fae7kx2dz" data-single-edit-content-type="column-content-p">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div data-content-id="content_w4dr0mg54" data-paragraph-id="content_w4dr0mg54" data-content-type="multi-column" class="wysiwyg-ce  "><p data-line-height="40px" data-font-size="18px"><span class="regular_italic"><span style="color:#000000;"><span style="letter-spacing:0.25px;">“I do not want the software&nbsp;to tell me, but to present to me.&nbsp;Presenting scientific options is better than just seeing the guidelines since these are not specific to the patient.” </span></span></span></p><p data-font-size="18px" data-line-height="28px" style="text-align: right;"><span style="color:#000000;"><span class="light_italic"><span style="letter-spacing:0.25px;">- Dr. Macura, Radiologist,&nbsp;Johns Hopkins University</span></span></span></p></div></div></div></div></div>
+			<div class="tq cdx cds-reveal"><figure class="tq-card" style="--c:#6aa7ec;--i:0"><svg class="tq-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 19 0l2 5c-7 2-10 7-10 12h9v19zm27 0V22c0-13 7-20 19-22l2 5c-7 2-10 7-10 12h9v19z"/></svg><blockquote>&ldquo;I do not want the software to tell me, but to present to me. Presenting scientific options is better than just seeing the guidelines since these are not specific to the patient.&rdquo;</blockquote><figcaption><span class="tq-av" style="--c:#6aa7ec"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="29" r="12" fill="none" stroke="#6aa7ec" stroke-width="5"/><path d="M20 64v-6a10 10 0 0 1 10-10h20a10 10 0 0 1 10 10v6z" fill="#6aa7ec"/></svg></span><span class="tq-id"><b>Dr. Macura</b><span><i class="tq-role">Radiologist</i>Johns Hopkins University</span></span></figcaption></figure><figure class="tq-card" style="--c:#5fcfb4;--i:1"><svg class="tq-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 19 0l2 5c-7 2-10 7-10 12h9v19zm27 0V22c0-13 7-20 19-22l2 5c-7 2-10 7-10 12h9v19z"/></svg><blockquote>&ldquo;Data integration would help. We will see a whole more complexity in treating prostate cancer. We are going more towards precision medicine and personal care.&rdquo;</blockquote><figcaption><span class="tq-av" style="--c:#5fcfb4"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="29" r="12" fill="none" stroke="#5fcfb4" stroke-width="5"/><path d="M20 64v-6a10 10 0 0 1 10-10h20a10 10 0 0 1 10 10v6z" fill="#5fcfb4"/></svg></span><span class="tq-id"><b>Prof. Burnett</b><span><i class="tq-role">Urologist</i>Johns Hopkins University</span></span></figcaption></figure></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -1052,14 +1201,14 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_ls8ctnfkb" class="multi-column" style="">
 
-				<div class="mc-content-container" style="padding-bottom: 80px; background-color: rgb(240, 240, 240);" data-content-id="content_ls8ctnfkb" data-content-type="multi-column"><div id="masonry-content_ls8ctnfkb" class="container" style="background-color: transparent; position: relative; height: 140px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_ls8ctnfkb" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-bottom: 80px; background-color: #151516;" data-content-id="content_ls8ctnfkb" data-content-type="multi-column"><div id="masonry-content_ls8ctnfkb" class="container" style="background-color: transparent; position: relative; height: 140px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_ls8ctnfkb" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_c5av4xo6b" data-single-edit-column-id="#column_fae7kx2dz" data-single-edit-content-type="column-content-p">Single Edit</a></li>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div data-content-id="content_ls8ctnfkb" data-paragraph-id="content_ls8ctnfkb" data-content-type="multi-column" class="wysiwyg-ce  "><p data-line-height="40px" data-font-size="18px"><span class="regular_italic"><span style="color:#000000;"><span style="letter-spacing:0.25px;">“Data integration would help. We will see a whole more complexity in treating prostate cancer. We are going more towards precision medicine&nbsp;and personal care.” </span></span></span></p><p data-font-size="18px" data-line-height="28px" style="text-align: right;"><span style="color:#000000;"><span class="light_italic"><span style="letter-spacing:0.25px;">- Prof. Burnett, Urologist, Johns Hopkins University</span></span></span></p></div></div></div></div></div>
+			<div data-content-id="content_ls8ctnfkb" data-paragraph-id="content_ls8ctnfkb" data-content-type="multi-column" class="wysiwyg-ce  "><p data-line-height="40px" data-font-size="18px"><span class="regular_italic"><span style="color: #FFFFFF;"><span style="letter-spacing:0.25px;">“Data integration would help. We will see a whole more complexity in treating prostate cancer. We are going more towards precision medicine&nbsp;and personal care.” </span></span></span></p><p data-font-size="18px" data-line-height="28px" style="text-align: right;"><span style="color: #FFFFFF;"><span class="light_italic"><span style="letter-spacing:0.25px;">- Prof. Burnett, Urologist, Johns Hopkins University</span></span></span></p></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -1087,7 +1236,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 
 				<div class="content-container" style="background-color: transparent; display: block;" data-content-id="content_wd4o1dq5u" data-content-type="content-img"><div class="image full"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/2Artboard-2.png" alt="2Artboard 2" style="" scale="0"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/2Artboard-2.png" alt="2Artboard 2" style="" /></div></div></div><div id="content_snb212g2o" class="content-p" style="">
 
-				<div class="content-container" style="padding-top: 80px; padding-bottom: 40px; background-color: rgb(22, 40, 52);" data-content-id="content_snb212g2o" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_snb212g2o" data-paragraph-id="content_snb212g2o" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="color:#FFFFFF;"><span style="letter-spacing:3px;"><span class="semibold">USE CASE</span></span></span></p><p data-font-size="22px"><span style="color:#FFFFFF;"><span class="light">The use case below shows how an end-user would accomplish a specific task using the interface. Different types of users are involved in the use case: Urologist, Radiologist, Nuclear Medicine Physician, Patient, and other specialists. The story shows how the CDS software will help the users to make a decision for Prostate Cancer diagnosis and treatment.&nbsp;</span></span></p></div></div></div></div></div><div id="content_gv4kiz40s" class="multi-column" style="">
+				<div class="content-container" style="padding-top: 80px; padding-bottom: 40px; background-color: rgb(22, 40, 52);" data-content-id="content_snb212g2o" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_snb212g2o" data-paragraph-id="content_snb212g2o" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="color:#FFFFFF;"><span style="letter-spacing:3px;"><span class="semibold">USE CASE</span></span></span></p><p data-font-size="22px"><span style="color:#FFFFFF;"><span class="light">The use case below shows how an end-user would accomplish a specific task using the interface. Different types of users are involved in the use case: Urologist, Radiologist, Nuclear Medicine Physician, Patient, and other specialists. The story shows how the CDS software helps users make decisions about prostate cancer diagnosis and treatment.&nbsp;</span></span></p></div></div></div></div></div><div id="content_gv4kiz40s" class="multi-column" style="">
 
 				<div class="mc-content-container" style="padding-top: 40px; padding-bottom: 40px; background-color: rgb(22, 40, 52); display: block;" data-content-id="content_gv4kiz40s" data-content-type="multi-column"><div id="masonry-content_gv4kiz40s" class="container" style="background-color: transparent; position: relative; height: 575.25px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span12 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_gv4kiz40s" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
@@ -1096,7 +1245,24 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><a data-rel="lightbox" class="ce-image" href="../../wp-content/uploads/2017/08/Artboard-1@2x.png"><img decoding="async" loading="lazy" class="ce-image" src="../../wp-content/uploads/2017/08/Artboard-1@2x.png" alt="Artboard 1@2x" style="" width="1170" height="575" src-orig="../../wp-content/uploads/2017/08/Artboard-1@2x.png" scale="0.5" scale-fail="1"></a><a data-rel="lightbox" class="live-image" href="../../wp-content/uploads/2017/08/Artboard-1@2x.png"><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/Artboard-1@2x.png" alt="Artboard 1@2x" style="" /></a></div></div></div></div></div>
+			<div class="sw cdx cds-reveal"><svg viewBox="110 70 1650 830" role="img" aria-label="Workflow: the urologist orders exams from the dashboard, the radiologist and nuclear medicine physician perform exams and record findings, which feed the diagnosis and therapy plan; everyone communicates with the patient and other specialists.">
+<defs><marker id="swA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9ccd6"/></marker><filter id="swG" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<g class="sw-p " style="--d:0s"><circle cx="212.0" cy="131.2" r="43.7" fill="#111113" stroke="#5fcfb4" stroke-width="3.4"/><image href="../../wp-content/uploads/2017/08/cds-p-urologist.png" x="173.6" y="92.8" width="76.8" height="76.8"/></g><text class="sw-t" x="212" y="196" fill="#5fcfb4" style="--d:.05s">Urologist</text>
+<g class="sw-p " style="--d:.1s"><circle cx="212.0" cy="300.2" r="43.7" fill="#111113" stroke="#6aa7ec" stroke-width="3.4"/><image href="../../wp-content/uploads/2017/08/cds-p-radiologist.png" x="173.6" y="261.8" width="76.8" height="76.8"/></g><text class="sw-t" x="212" y="366" fill="#6aa7ec" style="--d:.15s">Radiologist</text>
+<g class="sw-p " style="--d:.2s"><circle cx="212.0" cy="468.2" r="43.7" fill="#111113" stroke="#b38fe8" stroke-width="3.4"/><image href="../../wp-content/uploads/2017/08/cds-p-lab.png" x="173.6" y="429.8" width="76.8" height="76.8"/></g><text class="sw-t" x="212" y="532" fill="#b38fe8" style="--d:.25s">Nuclear medicine</text><text class="sw-t" x="212" y="556" fill="#b38fe8" style="--d:.25s">physician</text>
+<g class="sw-p " style="--d:.3s"><circle cx="212.0" cy="639.2" r="43.7" fill="#111113" stroke="#f4b740" stroke-width="3.4"/><image href="../../wp-content/uploads/2017/08/cds-p-patient.png" x="173.6" y="600.8" width="76.8" height="76.8"/></g><text class="sw-t" x="212" y="704" fill="#f4b740" style="--d:.35s">Patient</text>
+<g class="sw-p " style="--d:.4s"><circle cx="212.0" cy="805.2" r="43.7" fill="#111113" stroke="#f2a594" stroke-width="3.4"/><image href="../../wp-content/uploads/2017/08/cds-p-radther.png" x="173.6" y="766.8" width="76.8" height="76.8"/></g><text class="sw-t" x="212" y="870" fill="#f2a594" style="--d:.45s">Other specialists</text>
+<path class="sw-dot" d="M443 196V655" pathLength="1" style="--d:3.2s"/><path class="sw-dot" d="M674 505V655" pathLength="1" style="--d:3.3s"/><path class="sw-dot" d="M1389 505V655" pathLength="1" style="--d:3.4s"/><path class="sw-dot" d="M1632 196V820" pathLength="1" style="--d:3.5s"/>
+<path class="sw-l" d="M535 138H582" pathLength="1" style="--d:0.7s" marker-end="url(#swA)"/><path class="sw-l" d="M674 177V479" pathLength="1" style="--d:1.1s"/><path class="sw-l" d="M674 307H820" pathLength="1" style="--d:1.3s" marker-end="url(#swA)"/><path class="sw-l" d="M674 479H820" pathLength="1" style="--d:1.3s" marker-end="url(#swA)"/>
+<path class="sw-l" d="M1011 307H1059" pathLength="1" style="--d:1.8s" marker-end="url(#swA)"/><path class="sw-l" d="M1011 479H1059" pathLength="1" style="--d:1.8s" marker-end="url(#swA)"/><path class="sw-l" d="M1250 307H1389" pathLength="1" style="--d:2.2s"/><path class="sw-l" d="M1250 479H1389V180" pathLength="1" style="--d:2.2s" marker-end="url(#swA)"/><path class="sw-l" d="M1488 138H1535" pathLength="1" style="--d:2.8s" marker-end="url(#swA)"/>
+<g class="sw-b" style="--d:0.4s"><rect x="346" y="100" width="188" height="77" rx="10" fill="#2fa98f"/><text x="440" y="145" text-anchor="middle">Dashboard</text></g><g class="sw-b" style="--d:0.9s"><rect x="585" y="100" width="188" height="77" rx="10" fill="#2fa98f"/><text x="679" y="145" text-anchor="middle">Order exams</text></g><g class="sw-b" style="--d:0.55s"><rect x="346" y="269" width="188" height="77" rx="10" fill="#2fa98f"/><text x="440" y="314" text-anchor="middle">Dashboard</text></g><g class="sw-b" style="--d:0.7s"><rect x="346" y="438" width="188" height="77" rx="10" fill="#2fa98f"/><text x="440" y="483" text-anchor="middle">Dashboard</text></g>
+<g class="sw-b" style="--d:1.5s"><rect x="823" y="269" width="188" height="77" rx="10" fill="#4a8ad8"/><text x="917" y="314" text-anchor="middle">Exam</text></g><g class="sw-b" style="--d:2.0s"><rect x="1062" y="269" width="188" height="77" rx="10" fill="#4a8ad8"/><text x="1156" y="314" text-anchor="middle">Findings</text></g><g class="sw-b" style="--d:1.5s"><rect x="823" y="441" width="188" height="77" rx="10" fill="#8f6bd6"/><text x="917" y="486" text-anchor="middle">Exam</text></g><g class="sw-b" style="--d:2.0s"><rect x="1062" y="441" width="188" height="77" rx="10" fill="#8f6bd6"/><text x="1156" y="486" text-anchor="middle">Findings</text></g>
+<g class="sw-b" style="--d:2.5s"><rect x="1300" y="100" width="188" height="77" rx="10" fill="#2fa98f"/><text x="1394" y="145" text-anchor="middle">Diagnosis</text></g><g class="sw-b" style="--d:3.0s"><rect x="1538" y="100" width="188" height="77" rx="10" fill="#2fa98f"/><text x="1632" y="145" text-anchor="middle">Therapy plan</text></g>
+<path class="sw-c" d="M337 658H1634" pathLength="1" style="--d:3.6s"/><text class="sw-t sw-ct" x="985" y="640" style="--d:3.9s">Communicate with the patient</text>
+<path class="sw-c" d="M337 824H1634" pathLength="1" style="--d:3.8s"/><text class="sw-t sw-ct" x="985" y="806" style="--d:4.1s">Communicate with other specialists</text>
+<g class="sw-tok sw-tok-a"><circle r="11" fill="#6aa7ec" filter="url(#swG)"/><circle r="6" fill="#fff"/></g>
+<g class="sw-tok sw-tok-b"><circle r="11" fill="#b38fe8" filter="url(#swG)"/><circle r="6" fill="#fff"/></g>
+</svg></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -1155,7 +1321,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_4radv1cvn" class="content-p">
 
-				<div class="content-container" style="padding-top: 20px; background-color: rgb(21, 21, 22);" data-content-id="content_4radv1cvn" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_4radv1cvn" data-paragraph-id="content_4radv1cvn" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span style="color:#40d5bb;"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">UROLOGIST</span></font></span></p><p data-line-height="11px" style="text-align: center;"><span style="color:#A9A9A9;"><span style="letter-spacing:2px;"><span class="regular">View the Dashboard</span></span></span></p><p data-font-size="22px"><span style="color:#A9A9A9;"><span class="light">A 60-year-old patient with the process of active surveillance: Gleason score of the last Biopsy = 7; PSA= 15 ng/ml. The Patient gets a referral to the Hospital for staging. The patient checks in, the Urologist&nbsp;opens the CDS and finds a prepared summary of the Patient history, including comorbidities, Medication, Family history, Lab values, Pathology results.</span></span></p></div></div></div></div></div><div id="content_8v2ah3wei" class="multi-column">
+				<div class="content-container" style="padding-top: 20px; background-color: rgb(21, 21, 22);" data-content-id="content_4radv1cvn" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_4radv1cvn" data-paragraph-id="content_4radv1cvn" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span style="color:#40d5bb;"><font face="Open Sans, Arial, sans-serif"><span style="font-weight: 600; letter-spacing: 3px;">UROLOGIST</span></font></span></p><p data-line-height="11px" style="text-align: center;"><span style="color:#A9A9A9;"><span style="letter-spacing:2px;"><span class="regular">View the Dashboard</span></span></span></p><p data-font-size="22px"><span style="color:#A9A9A9;"><span class="light">A 60-year-old patient under active surveillance: Gleason score of the last Biopsy = 7; PSA= 15 ng/ml. The patient is referred to the hospital for staging. The patient checks in, the Urologist&nbsp;opens the CDS and finds a prepared summary of the Patient history, including comorbidities, Medication, Family history, Lab values, Pathology results.</span></span></p></div></div></div></div></div><div id="content_8v2ah3wei" class="multi-column">
 
 				<div class="mc-content-container" style="padding-top: 40px; padding-bottom: 40px; background-color: rgb(21, 21, 22);" data-content-id="content_8v2ah3wei" data-content-type="multi-column"><div id="masonry-content_8v2ah3wei" class="container" style="background-color: transparent; position: relative; height: 545.625px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_8v2ah3wei" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
@@ -1267,7 +1433,16 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/1Artboard-1@2x.png" alt="1Artboard 1@2x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/1Artboard-1@2x.png" alt="1Artboard 1@2x" style="" /></div></div></div></div></div>
+			<div class="rp cdx cds-reveal" style="--c:#6aa7ec"><svg viewBox="40 70 1360 260" role="img" aria-label="The radiologist sends a report from the Radiologist tool to the clinical decision support tool used by the urologist.">
+<defs><marker id="rpAmyp9n2v9n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fcfb4"/></marker></defs>
+<g class="rp-in" style="--d:0s"><g class="sw-p " style=""><circle cx="155.0" cy="167.2" r="56.8" fill="#111113" stroke="#6aa7ec" stroke-width="4.4"/><image href="../../wp-content/uploads/2017/08/cds-p-radiologist.png" x="105.1" y="117.2" width="99.8" height="99.8"/></g><text class="rp-lbl" x="155" y="272" fill="#6aa7ec">Radiologist</text></g>
+<g class="rp-in" style="--d:.25s"><rect x="307" y="123" width="249" height="126" rx="14" fill="#4a8ad8"/><text class="rp-bt" x="431" y="194">Radiologist tool</text></g>
+<path class="rp-line" d="M566 188H912" stroke="#5fcfb4" pathLength="1" marker-end="url(#rpAmyp9n2v9n)"/>
+<text class="rp-in rp-lbl" x="739" y="152" fill="#5fcfb4" style="--d:1s">Report</text>
+<g class="rp-in rp-cds" style="--d:1.1s"><rect x="923" y="123" width="249" height="126" rx="14" fill="#2fa98f"/><text class="rp-bt" x="1047" y="180">Clinical decision</text><text class="rp-bt" x="1047" y="212">support tool</text></g>
+<g class="rp-in" style="--d:1.35s"><g class="sw-p " style=""><circle cx="1277.0" cy="167.2" r="56.8" fill="#111113" stroke="#5fcfb4" stroke-width="4.4"/><image href="../../wp-content/uploads/2017/08/cds-p-urologist.png" x="1227.1" y="117.2" width="99.8" height="99.8"/></g><text class="rp-lbl" x="1277" y="272" fill="#5fcfb4">Urologist</text></g>
+<g class="rp-doc"><rect x="-17" y="-22" width="34" height="44" rx="5" fill="#fff"/><rect x="-10" y="-12" width="20" height="3.5" rx="1.5" fill="#6aa7ec"/><rect x="-10" y="-3" width="20" height="3.5" rx="1.5" fill="#c9ccd6"/><rect x="-10" y="6" width="13" height="3.5" rx="1.5" fill="#c9ccd6"/></g>
+</svg></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -1361,7 +1536,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_2qt7jnecn" class="content-p">
 
-				<div class="content-container" style="padding-top: 40px; background-color: rgb(0, 0, 0);" data-content-id="content_2qt7jnecn" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_2qt7jnecn" data-paragraph-id="content_2qt7jnecn" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span style="color:#A9A9A9;"><span style="letter-spacing:2px;"><span class="regular">Findings are Visualized</span></span></span></p><p data-font-size="22px"><span style="color:#A9A9A9;"><span class="light">By clicking validate button, the report is closed. The exam findings including previous imaging exams and biopsy exams are overlaid and visualized in the cartoon automatically.</span></span></p></div></div></div></div></div><div id="content_3l9hag77h" class="multi-column">
+				<div class="content-container" style="padding-top: 40px; background-color: rgb(0, 0, 0);" data-content-id="content_2qt7jnecn" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_2qt7jnecn" data-paragraph-id="content_2qt7jnecn" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span style="color:#A9A9A9;"><span style="letter-spacing:2px;"><span class="regular">Findings are Visualized</span></span></span></p><p data-font-size="22px"><span style="color:#A9A9A9;"><span class="light">Clicking the Validate button closes the report. The exam findings including previous imaging exams and biopsy exams are overlaid and visualized in the cartoon automatically.</span></span></p></div></div></div></div></div><div id="content_3l9hag77h" class="multi-column">
 
 				<div class="mc-content-container" style="padding-top: 40px; padding-bottom: 80px; background-color: rgb(0, 0, 0);" data-content-id="content_3l9hag77h" data-content-type="multi-column"><div id="masonry-content_3l9hag77h" class="container" style="background-color: transparent; position: relative; height: 545.625px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_3l9hag77h" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
@@ -1438,7 +1613,16 @@ An AI-driven application for cancer treatment <br/>  </h1>
 						<li><a class="edit-column">Column Edit</a></li>
 					</ul>
 				</div>
-			<div class="column-image no center"><img decoding="async" class="ce-image" src="../../wp-content/uploads/2017/08/1Artboard-1-copy-2@2x.png" alt="1Artboard 1 copy 2@2x" style=""><img decoding="async" class="live-image" src="../../wp-content/uploads/2017/08/1Artboard-1-copy-2@2x.png" alt="1Artboard 1 copy 2@2x" style="" /></div></div></div></div></div>
+			<div class="rp cdx cds-reveal" style="--c:#b38fe8"><svg viewBox="40 70 1360 260" role="img" aria-label="The nm physician sends a report from the NM physician tool to the clinical decision support tool used by the urologist.">
+<defs><marker id="rpAp23c1mei3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fcfb4"/></marker></defs>
+<g class="rp-in" style="--d:0s"><g class="sw-p " style=""><circle cx="155.0" cy="167.2" r="56.8" fill="#111113" stroke="#b38fe8" stroke-width="4.4"/><image href="../../wp-content/uploads/2017/08/cds-p-lab.png" x="105.1" y="117.2" width="99.8" height="99.8"/></g><text class="rp-lbl" x="155" y="272" fill="#b38fe8">NM physician</text></g>
+<g class="rp-in" style="--d:.25s"><rect x="307" y="123" width="249" height="126" rx="14" fill="#8f6bd6"/><text class="rp-bt" x="431" y="194">NM physician tool</text></g>
+<path class="rp-line" d="M566 188H912" stroke="#5fcfb4" pathLength="1" marker-end="url(#rpAp23c1mei3)"/>
+<text class="rp-in rp-lbl" x="739" y="152" fill="#5fcfb4" style="--d:1s">Report</text>
+<g class="rp-in rp-cds" style="--d:1.1s"><rect x="923" y="123" width="249" height="126" rx="14" fill="#2fa98f"/><text class="rp-bt" x="1047" y="180">Clinical decision</text><text class="rp-bt" x="1047" y="212">support tool</text></g>
+<g class="rp-in" style="--d:1.35s"><g class="sw-p " style=""><circle cx="1277.0" cy="167.2" r="56.8" fill="#111113" stroke="#5fcfb4" stroke-width="4.4"/><image href="../../wp-content/uploads/2017/08/cds-p-urologist.png" x="1227.1" y="117.2" width="99.8" height="99.8"/></g><text class="rp-lbl" x="1277" y="272" fill="#5fcfb4">Urologist</text></g>
+<g class="rp-doc"><rect x="-17" y="-22" width="34" height="44" rx="5" fill="#fff"/><rect x="-10" y="-12" width="20" height="3.5" rx="1.5" fill="#b38fe8"/><rect x="-10" y="-3" width="20" height="3.5" rx="1.5" fill="#c9ccd6"/><rect x="-10" y="6" width="13" height="3.5" rx="1.5" fill="#c9ccd6"/></g>
+</svg></div></div></div></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -1600,7 +1784,7 @@ An AI-driven application for cancer treatment <br/>  </h1>
 		</script>
 		</div></div><div id="content_vxamva0my" class="content-p">
 
-				<div class="content-container" style="padding-top: 40px; background-color: rgb(0, 0, 0);" data-content-id="content_vxamva0my" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_vxamva0my" data-paragraph-id="content_vxamva0my" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span style="color:#A9A9A9;"><span style="letter-spacing:2px;"><span class="regular">Recommend the Therapy</span></span></span></p><p data-font-size="22px"><span style="color:#A9A9A9;"><span class="light">By clicking the therapy page, the Urologist gets therapy recommendations. The patient value and side effects of each therapy are visualized to help the patient and Urologist make the decision. The urologist recommends a radical prostatectomy to approach cancer curative. The urologist can communicate with a senior Urologist about the therapy recommendation.&nbsp;</span></span></p><p>&nbsp;</p></div></div></div></div></div><div id="content_2sldv0kvg" class="multi-column">
+				<div class="content-container" style="padding-top: 40px; background-color: rgb(0, 0, 0);" data-content-id="content_vxamva0my" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_vxamva0my" data-paragraph-id="content_vxamva0my" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="11px" data-font-size="18px" style="text-align: center;"><span style="color:#A9A9A9;"><span style="letter-spacing:2px;"><span class="regular">Recommend the Therapy</span></span></span></p><p data-font-size="22px"><span style="color:#A9A9A9;"><span class="light">By clicking the therapy page, the Urologist gets therapy recommendations. The patient value and side effects of each therapy are visualized to help the patient and Urologist make the decision. The urologist recommends a radical prostatectomy with curative intent. The urologist can communicate with a senior Urologist about the therapy recommendation.&nbsp;</span></span></p><p>&nbsp;</p></div></div></div></div></div><div id="content_2sldv0kvg" class="multi-column">
 
 				<div class="mc-content-container" style="padding-bottom: 40px; background-color: rgb(0, 0, 0);" data-content-id="content_2sldv0kvg" data-content-type="multi-column"><div id="masonry-content_2sldv0kvg" class="container" style="background-color: transparent; position: relative; height: 545.625px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span1 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span10 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 100px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_2sldv0kvg" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
@@ -1680,87 +1864,12 @@ An AI-driven application for cancer treatment <br/>  </h1>
 				<div id="project-panel-footer" class="fade-content">
 			
 <!-- Project Panel -->
-<section id="project-panel" class="fade">
-	<div class="project-panel">
-		<div class="container">
-			<div class="row">
-				<div class="project-panel-title span11">
-					<h3 class="light ">More selected projects</h3>
-				</div>
-							</div>
-			
-			<div class="row">
-        		<div class="project-panel-thumbs">
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync">
-																							<img alt="Microsoft Azure Sync and Google Sync" src="../../wp-content/uploads/2020/12/small1.png" width="1710" height="1380" />
-																						<h3>Microsoft Azure Sync and Google Sync<br /><span class="regular">ADOBE</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/adobe-global-admin-console/" title="Global Admin Console">
-																							<img alt="Global Admin Console" src="../../wp-content/uploads/2020/11/small2.png" width="1710" height="1380" />
-																						<h3>Global Admin Console<br /><span class="regular">ADOBE</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/decision-support-for-cancer-treatment/" title="AI-driven Cancer Treatment Support">
-																							<img alt="AI-driven Cancer Treatment Support" src="../../wp-content/uploads/2017/08/4-1.png" width="1710" height="1380" />
-																						<h3>AI-driven Cancer Treatment Support<br /><span class="regular">SIEMENS HEALTHCARE</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/helx-touch/" title="Helx Ultrasound System with Touch">
-																							<img alt="Helx Ultrasound System with Touch" src="../../wp-content/uploads/2017/05/5-2.png" width="1710" height="1380" />
-																						<h3>Helx Ultrasound System with Touch<br /><span class="regular">SIEMENS HEALTHCARE</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/sharestory/" title="Share-history">
-																							<img alt="Share-history" src="../../wp-content/uploads/2021/01/3-1.png" width="1710" height="1380" />
-																						<h3>Share-history<br /><span class="regular">MOBILE APP</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/bluemix/" title="IBM Bluemix App">
-																							<img alt="IBM Bluemix App" src="../../wp-content/uploads/2015/04/6-1.png" width="1710" height="1380" />
-																						<h3>IBM Bluemix App<br /><span class="regular">IBM CLOUD</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/message-in-the-bottle/" title="Message in a Bottle">
-																							<img alt="Message in a Bottle" src="../../wp-content/uploads/2017/06/7-1.png" width="1710" height="1380" />
-																						<h3>Message in a Bottle<br /><span class="regular">SCHOOL PROJECT</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/ibm-cloud-manager/" title="IBM Cloud Manager with Openstack">
-																							<img alt="IBM Cloud Manager with Openstack" src="../../wp-content/uploads/2017/07/8-3.png" width="1710" height="1380" />
-																						<h3>IBM Cloud Manager with Openstack<br /><span class="regular">IBM CLOUD</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/photo-turntable/" title="Photo Turntable">
-																							<img alt="Photo Turntable" src="../../wp-content/uploads/2017/05/9-2.png" width="1710" height="1380" />
-																						<h3>Photo Turntable<br /><span class="regular">MASTER'S FINAL PROJECT</span></h3>
-										</a>
-									</div>
-														<div class="project-panel-thumb">
-										<a class="project-panel-link"  href="../../work/work-collection/" title="Other Projects">
-																							<img alt="Other Projects" src="../../wp-content/uploads/2017/06/10-1.png" width="1710" height="1380" />
-																						<h3>Other Projects<br /><span class="regular">ARCHIVE</span></h3>
-										</a>
-									</div>
-					        		</div>
-			</div>
-		</div>
-	</div>
-</section>
+<div id="pn-mount"></div>
 		</div>
 
 			<div class="fade-content footer"><div id="footer-holder"><div id="content_o8yi4z7mw" class="content-p" data-sort="1">
 
-				<div class="content-container" style="padding-top: 80px;padding-bottom: 80px;background-color: #f0f0f0;" data-content-id="content_o8yi4z7mw" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_o8yi4z7mw" data-paragraph-id="content_o8yi4z7mw" data-content-type="content-p" class="wysiwyg-ce no-offset span12"><p style="text-align: center;" data-font-size="16px"><span style="letter-spacing:2px;"><span class="light">Website design and content © 2026 Pu Yang</span></span></p></div></div></div></div></div></div></div>			<!-- content -->
+				<div class="content-container" style="padding-top: 80px;padding-bottom: 80px;background-color: #000000;" data-content-id="content_o8yi4z7mw" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_o8yi4z7mw" data-paragraph-id="content_o8yi4z7mw" data-content-type="content-p" class="wysiwyg-ce no-offset span12"><p style="text-align: center;" data-font-size="16px"><span style="letter-spacing:2px;"><span class="light">Website design and content © 2026 Pu Yang</span></span></p></div></div></div></div></div></div></div>			<!-- content -->
 			</div>
 		<!-- wrapper -->
 		</div>
@@ -1948,5 +2057,8 @@ var semplice = {"gallery_prev":"<svg version=\"1.1\" id=\"Ebene_1\" xmlns=\"http
 			})(jQuery);
 		</script>
 				<script src="../../assets/site-header.js"></script>
+<script src="../../assets/project-nav.js?v=12"></script>
+<script id="cds-anim-js">(function(){var el=document.querySelector('.cds-anim');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var vis=false,t=0;function play(){el.classList.remove('play');void el.offsetWidth;el.classList.add('play')}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!t){play();t=setInterval(function(){if(vis)play()},6000)}else if(!vis&&t){clearInterval(t);t=0}}).observe(el)})();</script>
 </body>
 </html>

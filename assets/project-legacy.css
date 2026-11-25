@@ -1,0 +1,79 @@
+/* Restyle for the older (Semplice) case studies so they match Home, CE and GenAI.
+   Loaded only by work/<legacy>/index.html, scoped to body.pl. body.pl-lt marks pages that were light themed. */
+body.pl{--pl-bg:#09090b;--pl-text:#f4f4f6;--pl-muted:#a3a3ad;--pl-red:#ff3b2f;--pl-line:rgba(255,255,255,.1)}
+html body.pl{background-color:#000!important;-webkit-font-smoothing:antialiased}
+
+/* Typography: Source Sans 3 everywhere */
+body.pl,body.pl #content-holder,body.pl .footer,body.pl .cover-headline,
+body.pl #content-holder p,body.pl #content-holder li,body.pl #content-holder span,body.pl #content-holder font,
+body.pl #content-holder h1,body.pl #content-holder h2,body.pl #content-holder h3,body.pl #content-holder h4,
+body.pl .light,body.pl .light_italic,body.pl .regular,body.pl .regular_italic,body.pl .semibold,body.pl .semibold_italic,
+body.pl .bold,body.pl .bold_italic,body.pl strong,body.pl b{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+body.pl #content-holder .light,body.pl #content-holder .light_italic{font-weight:400}
+
+/* Text colors */
+body.pl #content-holder,body.pl #content-holder p,body.pl #content-holder li,body.pl .footer p{color:var(--pl-muted)}
+body.pl-lt #content-holder .semibold,body.pl-lt #content-holder .bold,body.pl-lt #content-holder b,body.pl-lt #content-holder strong{color:var(--pl-text)}
+body.pl #content-holder a{color:var(--pl-text)}
+
+/* Section labels (letter-spaced caps) become red eyebrows, as on CE / GenAI */
+body.pl #content-holder [style*="letter-spacing:3px"],body.pl #content-holder [style*="letter-spacing: 3px"],
+body.pl #content-holder [style*="letter-spacing:3px"] *,body.pl #content-holder [style*="letter-spacing: 3px"] *{
+  color:var(--pl-red)!important;font-weight:700!important;letter-spacing:.16em!important}
+/* Sub-headlines */
+body.pl #content-holder p[data-font-size="30px"],body.pl #content-holder p[data-font-size="30px"] *{color:var(--pl-text)!important;font-weight:700!important;letter-spacing:-.01em}
+/* Brand-colored bands (HELX teal, IBM navy, coral, purple, mint) keep white labels and text */
+body.pl #content-holder :is([style*="#00baa1"],[style*="0, 186, 161"],[style*="#152834"],[style*="21, 40, 52"],[style*="22, 40, 52"],[style*="#ff806c"],[style*="#ff6d56"],[style*="#631aa8"],[style*="#40d5bb"]) :is([style*="letter-spacing:3px"],[style*="letter-spacing: 3px"]),
+body.pl #content-holder :is([style*="#00baa1"],[style*="0, 186, 161"],[style*="#152834"],[style*="21, 40, 52"],[style*="22, 40, 52"],[style*="#ff806c"],[style*="#ff6d56"],[style*="#631aa8"],[style*="#40d5bb"]) :is([style*="letter-spacing:3px"],[style*="letter-spacing: 3px"]) *{color:#fff!important}
+body.pl #content-holder :is([style*="#00baa1"],[style*="0, 186, 161"],[style*="#152834"],[style*="21, 40, 52"],[style*="22, 40, 52"],[style*="#ff806c"],[style*="#ff6d56"],[style*="#631aa8"],[style*="#40d5bb"]) p{color:rgba(255,255,255,.88)}
+
+/* Media */
+body.pl #content-holder .column-image img,body.pl #content-holder .content-img img:not(.full){border-radius:12px}
+
+/* ---------- Cover ---------- */
+body.pl .fullscreen-cover::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%),linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%)}
+body.pl .fullscreen-cover .cover-headline,body.pl .fullscreen-cover .see-more{z-index:2}
+body.pl .pl-hero{max-width:820px}
+body.pl .pl-hero .pl-eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pl-red);margin:0 0 18px;font-family:"Source Sans 3",system-ui,sans-serif}
+body.pl .cover-headline h1.pl-hero-h{font-family:"Source Sans 3",system-ui,sans-serif!important;font-size:clamp(40px,5.6vw,84px)!important;line-height:1.02!important;
+  font-weight:800!important;letter-spacing:-.02em!important;color:var(--pl-text)!important;margin:0 0 24px!important;text-transform:none!important}
+body.pl .pl-hero .pl-lead{font-family:"Source Sans 3",system-ui,sans-serif;font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:#d4d4da;max-width:620px;margin:0}
+
+/* ---------- Project status card (mirrors CE .v2-role) ---------- */
+body.pl .pl-role-sec{background:#000;padding:80px 0 40px}
+body.pl .pl-role{--gov:#6d7bff;--vis:#2ec4b6;--com:#ee4f9a;position:relative;display:grid;grid-template-columns:1fr 1.15fr 1.35fr;margin:0;padding:0;overflow:hidden;
+  border-radius:20px;border:1px solid var(--pl-line);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.015));font-family:"Source Sans 3",system-ui,sans-serif}
+body.pl .pl-role::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(140,151,255,.7),rgba(238,79,154,.6),transparent)}
+body.pl .pl-role>div{padding:36px 36px 38px;position:relative}
+body.pl .pl-role>div+div::before{content:"";position:absolute;left:0;top:32px;bottom:32px;width:1px;background:linear-gradient(transparent,var(--pl-line) 20%,var(--pl-line) 80%,transparent)}
+body.pl .pl-role dt{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pl-muted);margin:0 0 22px}
+body.pl .pl-role dt i{--c:var(--gov);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+body.pl .pl-role .rl-1 dt i{--c:var(--vis)}
+body.pl .pl-role .rl-2 dt i{--c:var(--com)}
+body.pl .pl-role dt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.pl .pl-role dd{margin:0;font-size:17px;font-weight:400;line-height:1.7;color:var(--pl-muted)}
+body.pl .pl-role dd b{display:block;color:#fff;font-weight:600}
+body.pl .pl-role .rl-0 b{font-size:22px;line-height:1.4;margin-bottom:4px}
+body.pl .pl-role dd span{display:block}
+body.pl .pl-role ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+body.pl .pl-role li{font-size:14px;font-weight:600;color:#e4e4ea;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--pl-line);line-height:1.4}
+@media (max-width:980px){
+  body.pl .pl-role{grid-template-columns:1fr 1fr}
+  body.pl .pl-role>div:last-child{grid-column:1/-1;border-top:1px solid var(--pl-line)}
+  body.pl .pl-role>div:last-child::before{display:none}
+}
+@media (max-width:640px){
+  body.pl .pl-role-sec{padding:48px 0 24px}
+  body.pl .pl-role{grid-template-columns:1fr}
+  body.pl .pl-role>div{padding:24px 22px}
+  body.pl .pl-role>div+div{border-top:1px solid var(--pl-line)}
+  body.pl .pl-role>div+div::before{display:none}
+  body.pl .pl-role dt{margin-bottom:14px}
+  body.pl .pl-role dd{font-size:16px}
+}
+
+/* Headline highlight — matches CE/GenAI hero gradient */
+body.pl{--pl-g1:#6d7bff;--pl-g2:#2ec4b6;--pl-g3:#ee4f9a}
+body.pl .cover-headline h1.pl-hero-h em.pl-grad{font-style:normal;background:linear-gradient(90deg,var(--pl-g1),var(--pl-g2) 50%,var(--pl-g3));-webkit-background-clip:text;background-clip:text;color:transparent}
