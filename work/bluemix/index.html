@@ -138,9 +138,48 @@ body.pl #content_tnslg98vk .masonry-item{position:static!important;float:none!im
 @media (prefers-reduced-motion:reduce){.bmx-hex .hx,.bmx-hex .hx-lb{opacity:1!important;transform:none!important;transition:none!important}.bmx-hex .hx-ic{stroke-dashoffset:0!important}.bmx-hex polygon{animation:none!important}}
 
 body.pl .responsive-video{border-radius:16px;overflow:hidden;transform:translateZ(0)}
+
+body.pl #content_cgpg07zxi .responsive-video{border-radius:0}
+.bmx-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.bg-card{background:#1f1f22;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px 28px 30px;opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d),transform .7s cubic-bezier(.2,.8,.2,1) var(--d),border-color .25s}
+.bmx-goals.in .bg-card{opacity:1;transform:none}
+.bg-card:hover{border-color:rgba(46,196,182,.35)}
+.bg-vis{background:#151516;border-radius:12px;padding:18px 14px 8px;margin-bottom:22px}
+.bg-vis svg{display:block;width:100%;height:auto;overflow:visible}
+.bg-k{display:block;font:700 12px/1 "Source Sans 3",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2ec4b6;margin-bottom:10px}
+.bmx-goals .bg-h{font:700 24px/1.25 "Source Sans 3",sans-serif;color:#fff;margin:0 0 10px;letter-spacing:0;text-transform:none}
+.bmx-goals .bg-p{font:400 18px/1.6 "Source Sans 3",sans-serif;color:#a3a3ad;margin:0;text-align:left}
+.bmx-goals .bg-p b{color:#fff;font-weight:600}
+.gl-box{fill:#1f1f22;stroke:#6d7bff;stroke-width:2}
+.gl-front{fill:#2a2a30}
+.gl-st{fill:none;stroke:#c9ccd6;stroke-width:2;stroke-linecap:round}
+.gl-fill{fill:#6b6b75}
+.gl-bar{fill:#2ec4b6;transform-box:fill-box;transform-origin:left;transform:scaleX(.1)}
+.gl-t{fill:#c9ccd6;font:600 13px "Source Sans 3",sans-serif;text-anchor:middle}
+.gl-c{fill:#e6e6ea;font:600 13px "Source Sans 3",sans-serif;text-anchor:middle}
+.gl-chip{fill:#1f1f22;stroke:#2ec4b6;stroke-width:1.5}
+.gl-off{fill:none;stroke:#55555d;stroke-width:1.5;stroke-dasharray:4 4}
+.gl-offt{fill:#6b6b75}
+.gl-x{stroke:#ff3b2f;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.gl-ln{fill:none;stroke:#2ec4b6;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;opacity:.8}
+.gl-dot{fill:#7ef2c3;opacity:0}
+.gl-live{fill:#2ec4b6}
+.gl-ping{fill:none;stroke:#2ec4b6;stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0}
+.gl-a{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bmx-goals.in .gl-a{opacity:1;transform:none;transition-delay:calc(var(--d) + .2s)}
+.bmx-goals.in .gl-ln{transition:stroke-dashoffset .6s ease calc(var(--d) + .2s);stroke-dashoffset:0}
+.bmx-goals.in .gl-dot{opacity:1;transition:opacity .3s 1.8s}
+.bmx-goals.in .gl-bar{animation:glBar 2.6s ease-in-out 1s infinite}
+.bmx-goals.in .gl-ping{animation:glPing 2s ease-out 1.6s infinite}
+.bmx-goals.in .gl-x{transition:stroke-dashoffset .5s ease 1.9s;stroke-dashoffset:0}
+.bmx-goals.in .gl-no{opacity:.75}
+@keyframes glBar{0%{transform:scaleX(.1)}70%,100%{transform:scaleX(1)}}
+@keyframes glPing{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media (max-width:760px){.bmx-goals{grid-template-columns:1fr}.bg-card{padding:22px}}
+@media (prefers-reduced-motion:reduce){.bmx-goals *{transition:none!important;animation:none!important}.bmx-goals .bg-card,.bmx-goals .gl-a{opacity:1!important;transform:none!important}.bmx-goals :is(.gl-ln,.gl-x){stroke-dashoffset:0!important}.gl-dot{display:none}}
 </style>
 <script id="bmx-extras-js">document.addEventListener('DOMContentLoaded',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;function count(el,d){var to=+el.dataset.to,t0=null;if(rm){el.textContent=to;return}el.textContent='0';setTimeout(function(){requestAnimationFrame(function s(t){t0=t0||t;var p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})},d)}
-var els=document.querySelectorAll('.bmx-stats,.bmx-icon,.bmx-chart,.bmx-proc,.bmx-hex');function go(e){e.classList.add('in');if(e.classList.contains('bmx-stats'))e.querySelectorAll('.bmx-num').forEach(function(n,i){count(n,i*350)})}
+var els=document.querySelectorAll('.bmx-stats,.bmx-icon,.bmx-chart,.bmx-proc,.bmx-hex,.bmx-goals');function go(e){e.classList.add('in');if(e.classList.contains('bmx-stats'))e.querySelectorAll('.bmx-num').forEach(function(n,i){count(n,i*350)})}
 if(!('IntersectionObserver' in window)){els.forEach(go);return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);o.unobserve(x.target)}})},{threshold:.35});els.forEach(function(e){o.observe(e)})});</script>
 </head>
 	<body class="pl pl-lt work-template-default single single-work postid-6 no-transitions is-work mejs-semplice-ui">
@@ -352,9 +391,9 @@ if(!('IntersectionObserver' in window)){els.forEach(go);return}var o=new Interse
 		</script>
 		</div></div><div id="content_lv4gouigf" class="content-p" data-sort="1">
 
-				<div class="content-container" style="padding-top: 80px;padding-bottom: 40px;background-color: transparent;" data-content-id="content_lv4gouigf" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_lv4gouigf" data-paragraph-id="content_lv4gouigf" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">UNDERSTAND THE USER</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">In order to understand how the developers deploy and manage their apps, we conducted 6 user interviews and 4 first-time walkthroughs of deploying an app on Bluemix. We talked with 9 IBM Bluemix team members to understand their current workflows and scenarios.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_a76qssjeb" class="multi-column" data-sort="1">
+				<div class="content-container" style="padding-top: 80px;padding-bottom: 40px;background-color: #151516;" data-content-id="content_lv4gouigf" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_lv4gouigf" data-paragraph-id="content_lv4gouigf" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">UNDERSTAND THE USER</span></span></p><p data-font-size="22px"><span class="light"><font face="Open Sans, Arial, sans-serif"><span style="letter-spacing: 0.25px;">In order to understand how the developers deploy and manage their apps, we conducted 6 user interviews and 4 first-time walkthroughs of deploying an app on Bluemix. We talked with 9 IBM Bluemix team members to understand their current workflows and scenarios.&nbsp;</span></font></span></p></div></div></div></div></div><div id="content_a76qssjeb" class="multi-column" data-sort="1">
 
-				<div class="mc-content-container" style="padding-top: 40px; padding-bottom: 80px; background-color: transparent; display: block;" data-content-id="content_a76qssjeb" data-content-type="multi-column"><div id="masonry-content_a76qssjeb" class="container" style="background-color: transparent; position: relative; height: 121.078px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_a76qssjeb" data-content-type="multi-column">
+				<div class="mc-content-container" style="padding-top: 40px; padding-bottom: 80px; background-color: #151516; display: block;" data-content-id="content_a76qssjeb" data-content-type="multi-column"><div id="masonry-content_a76qssjeb" class="container" style="background-color: transparent; position: relative; height: 121.078px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span2 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span8 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 200px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_a76qssjeb" data-content-type="multi-column">
 				<div class="single-edit" style="display: none;">
 					<ul>
 						<li><a class="edit-single" data-single-edit-content-id="column_content_644wznvkl" data-single-edit-column-id="#column_infbcc04p" data-single-edit-content-type="column-content-img">Single Edit</a></li>
@@ -474,7 +513,23 @@ if(!('IntersectionObserver' in window)){els.forEach(go);return}var o=new Interse
 		</script>
 		</div></div><div id="content_vv1dnatrp" class="content-p" data-sort="1" style="">
 
-				<div class="content-container" style="padding-top: 80px;padding-bottom: 80px;background-color: #151516;" data-content-id="content_vv1dnatrp" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_vv1dnatrp" data-paragraph-id="content_vv1dnatrp" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">DESIGN GOALS</span></span></p><ul><li data-font-size="22px"><span class="light">When a developer is a new Bluemix user, they want to deploy an existing GitHub project <span class="light">within the same session</span>, from <span class="semibold">any device</span>, and <span class="semibold">view it live</span>.</span><br>&nbsp;</li><li data-font-size="22px"><span class="light">A dev team can have a <span class="semibold">productive development experience</span>&nbsp;from anywhere using the tools they know and use, <span class="semibold">without </span>having to access bluemix.net.</span></li></ul></div></div></div></div></div><div id="content_8ix9bksz3" class="content-p" data-sort="1">
+				<div class="content-container" style="padding-top: 80px;padding-bottom: 80px;background-color: #151516;" data-content-id="content_vv1dnatrp" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_vv1dnatrp" data-paragraph-id="content_vv1dnatrp" data-content-type="content-p" class="wysiwyg-ce offset1 span10"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">DESIGN GOALS</span></span></p><div class="bmx-goals">
+<div class="bg-card" style="--d:0s"><div class="bg-vis"><svg viewBox="0 0 320 140" aria-hidden="true">
+<g class="gl-a" style="--d:.2s"><rect x="8" y="42" width="64" height="56" rx="12" class="gl-box"/><circle cx="30" cy="60" r="5" class="gl-st"/><circle cx="30" cy="82" r="5" class="gl-st"/><circle cx="52" cy="68" r="5" class="gl-st"/><path d="M30 65v12M30 72q0-4 17-4" class="gl-st"/><text x="40" y="118" class="gl-t">GitHub</text></g>
+<path d="M80 70H124" class="gl-ln" pathLength="1" style="--d:.5s"/><circle r="3.5" class="gl-dot"><animateMotion dur="2.2s" repeatCount="indefinite" path="M80 70H124"/></circle>
+<g class="gl-a" style="--d:.7s"><rect x="132" y="38" width="30" height="52" rx="6" class="gl-box"/><rect x="167" y="46" width="40" height="44" rx="5" class="gl-box"/><rect x="138" y="80" width="18" height="3" rx="1.5" class="gl-bar"/><text x="170" y="118" class="gl-t">Any device</text></g>
+<path d="M214 70H246" class="gl-ln" pathLength="1" style="--d:1s"/><circle r="3.5" class="gl-dot"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M214 70H246"/></circle>
+<g class="gl-a" style="--d:1.2s"><rect x="252" y="40" width="62" height="50" rx="8" class="gl-box"/><path d="M252 54H314" class="gl-st"/><circle cx="260" cy="47" r="2" class="gl-fill"/><circle cx="267" cy="47" r="2" class="gl-fill"/><circle cx="283" cy="72" r="5" class="gl-live"/><circle cx="283" cy="72" r="5" class="gl-ping"/><text x="283" y="118" class="gl-t">Live</text></g>
+</svg></div><span class="bg-k">Goal 01</span><h4 class="bg-h">Deploy from any device</h4><p class="bg-p">When a developer is a new Bluemix user, they want to deploy an existing GitHub project within the same session, from <b>any device</b>, and <b>view it live</b>.</p></div>
+<div class="bg-card" style="--d:.2s"><div class="bg-vis"><svg viewBox="0 0 320 140" aria-hidden="true">
+<g class="gl-a" style="--d:.2s"><circle cx="148" cy="64" r="11" class="gl-box"/><circle cx="172" cy="64" r="11" class="gl-box"/><circle cx="160" cy="56" r="12" class="gl-box gl-front"/><text x="160" y="96" class="gl-t">Dev team</text></g>
+<path d="M136 62C110 62 104 34 80 34" class="gl-ln" pathLength="1" style="--d:.5s"/><path d="M136 70C110 70 104 98 80 98" class="gl-ln" pathLength="1" style="--d:.6s"/><path d="M184 62C210 62 216 34 240 34" class="gl-ln" pathLength="1" style="--d:.7s"/>
+<g class="gl-a" style="--d:.8s"><rect x="22" y="20" width="58" height="28" rx="14" class="gl-chip"/><text x="51" y="38" class="gl-c">CLI</text></g>
+<g class="gl-a" style="--d:.9s"><rect x="22" y="84" width="58" height="28" rx="14" class="gl-chip"/><text x="51" y="102" class="gl-c">GitHub</text></g>
+<g class="gl-a" style="--d:1s"><rect x="240" y="20" width="58" height="28" rx="14" class="gl-chip"/><text x="269" y="38" class="gl-c">IDE</text></g>
+<g class="gl-a gl-no" style="--d:1.3s"><rect x="226" y="84" width="86" height="28" rx="14" class="gl-off"/><text x="269" y="102" class="gl-c gl-offt">bluemix.net</text><path d="M234 98H304" class="gl-x" pathLength="1"/></g>
+</svg></div><span class="bg-k">Goal 02</span><h4 class="bg-h">Productive from anywhere</h4><p class="bg-p">A dev team can have a <b>productive development experience</b> from anywhere using the tools they know and use, <b>without</b> having to access bluemix.net.</p></div>
+</div></div></div></div></div></div><div id="content_8ix9bksz3" class="content-p" data-sort="1">
 
 				<div class="content-container" style="padding-top: 80px;padding-bottom: 80px;background-color: #000000;" data-content-id="content_8ix9bksz3" data-content-type="content-p"><div class="container"><div class="row"><div data-content-id="content_8ix9bksz3" data-paragraph-id="content_8ix9bksz3" data-content-type="content-p" class="wysiwyg-ce offset2 span8"><p data-line-height="16px" data-font-size="18px" style="text-align: center;"><span style="letter-spacing:3px;"><span class="semibold">COMPETITIVE ANALYSIS</span></span></p><p data-font-size="22px"><span class="light">In our market research, we found that Bluemix is powerful, but so is AWS. Heroku is less powerful, but it makes deploying apps very easy. We believe that by integrating GitHub into Bluemix we can make it easier even than Heroku and build more trust with people because GitHub is something that they already know and use.&nbsp;</span></p></div></div></div></div></div><div id="content_cw4ziyqo8" class="multi-column" data-sort="1">
 
