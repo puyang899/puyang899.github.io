@@ -1,0 +1,14 @@
+/* Project card motion: calm rise on scroll, no hover lift or zoom (cards have their own micro animations). The container owns the rounded corners. */
+.thumb{overflow:visible!important}
+.thumb a{display:block}
+/* The legacy square hover overlay would cover the rounded corners */
+.thumb .thumb-hover{display:none!important}
+.thumb .thumb-inner{border-radius:20px;overflow:hidden;opacity:0;transform:translateY(28px);
+  transition:opacity 2.2s cubic-bezier(.22,.8,.3,1),transform 2.4s cubic-bezier(.22,.8,.3,1),box-shadow .5s ease}
+.thumb.in .thumb-inner{opacity:1;transform:none}
+/* Hover: the card grows outward with a ring and soft glow; content stays still */
+.thumb.in:hover .thumb-inner{box-shadow:0 0 0 3px rgba(255,255,255,.035),0 14px 40px -14px rgba(150,70,255,.18);transition-duration:2.2s,2.4s,.45s}
+
+@media (prefers-reduced-motion:reduce){
+  .thumb .thumb-inner,.thumb img{transition:none!important;transform:none!important;opacity:1!important}
+}

@@ -62,49 +62,291 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 
 		<!-- Option B style hero banner -->
 		<style>
-			.hero-b{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:140px 64px 100px;box-sizing:border-box;
+			.hero-b{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;padding:140px max(40px,calc((100vw - 1170px)/2)) 110px;box-sizing:border-box;
 			    background:#0a0b0d;background-image:radial-gradient(circle at 15% 0%, rgba(126,242,195,.08), transparent 40%),
 			                       radial-gradient(circle at 85% 20%, rgba(139,123,255,.10), transparent 45%);}
 			.hero-b video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(20%) brightness(.85);}
+			.hero-b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 55%,#000 100%);}
 			.hero-b-inner{position:relative;z-index:2;max-width:1100px;font-family:"Helvetica Neue",Arial,sans-serif;}
 			.hero-b-tag{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#7ef2c3;
 			    border:1px solid #7ef2c3;padding:8px 16px;border-radius:100px;margin-bottom:30px;}
 			.hero-b-headline{font-size:clamp(34px,5.2vw,64px);line-height:1.15;font-weight:700;color:#eef0f2;margin:0 0 28px;letter-spacing:-1px;}
 			.hero-b-headline .grad{background:linear-gradient(90deg,#7ef2c3,#8b7bff);-webkit-background-clip:text;background-clip:text;color:transparent;}
-			.hero-b-sub{font-size:18px;line-height:1.7;color:#9aa0a6;max-width:640px;margin:0 0 36px;font-family:"Helvetica Neue",Arial,sans-serif;}
+			.hero-b-sub{font-size:18px;line-height:1.7;color:#e3e6ea;max-width:640px;margin:0 0 36px;font-family:"Helvetica Neue",Arial,sans-serif;}
 			.hero-b-btn{display:inline-flex;align-items:center;gap:8px;background:#7ef2c3;color:#06110c;padding:16px 32px;
-			    border-radius:8px;font-size:14px;font-weight:700;font-family:"Helvetica Neue",Arial,sans-serif;transition:.25s;text-decoration:none;}
+			    border-radius:999px;font-size:14px;font-weight:700;font-family:"Helvetica Neue",Arial,sans-serif;transition:.25s;text-decoration:none;}
 			.hero-b-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(126,242,195,.5);}
 		</style>
-	</head>
+
+		<!-- Source Sans 3 (homepage font) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;800&display=swap">
+		<style>
+			body,.light,.light_italic,.regular,.regular_italic,.semibold,.semibold_italic,.bold,.bold_italic,strong,b,
+			nav.standard ul li a,div.logo,div.logo a,div.logo h1,#thumbnails h3,#thumbnails h3 span,.hero-b-sub,.hero-b-btn,.footer,.footer *,.fade-content p,.fade-content span,
+			.hero-b-headline,.hero-b-headline *,.hero-b-tag{font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif !important}
+			.hero-b-inner{max-width:1320px}
+			.hero-b-headline{font-size:clamp(44px,5.6vw,84px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+			.hero-b-tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+			.hero-b-sub{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:620px;color:#e8ebef!important;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+			.hero-b-btn{font-size:16px;font-weight:700}
+			.br-m{display:none}
+			.feature-tiles{background:#000;padding:40px 0 0}
+			.feature-tiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:1170px;max-width:100%;margin:0 auto}
+			.feature-tile{text-decoration:none;border-radius:20px;display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;box-sizing:border-box;color:#fff;
+			    font-size:clamp(22px,2.2vw,30px);font-weight:700;text-align:center;transition:transform .3s ease}
+			#thumbnails .thumb-inner{position:relative;container-type:inline-size}
+			.ft-ce{display:block;overflow:hidden;container-type:inline-size}
+			.ft-ce>img{display:block;width:100%;height:auto}
+			.ce-l{position:absolute;display:block;background-image:url(wp-content/uploads/2026/ce-tile.jpg?v=2);background-size:100cqw auto;background-repeat:no-repeat}
+			.ce-typing{position:absolute;display:flex;gap:.45cqw;opacity:0;pointer-events:none}
+			.ce-typing b{display:block;width:.7cqw;height:.7cqw;border-radius:50%;background:#7a5cf0}
+			.ce-ring{position:absolute;display:block;border-radius:22%;box-shadow:0 0 0 0 rgba(122,92,240,.6);pointer-events:none}
+			.feature-tile-1:hover .ce-b{animation:ceBub .55s cubic-bezier(.2,.8,.2,1) both}
+			.feature-tile-1:hover .ce-t{animation:ceWipe .5s cubic-bezier(.4,0,.2,1) both}
+			.feature-tile-1:hover .ce-c{animation:ceCard .55s cubic-bezier(.2,.8,.2,1) both}
+			.feature-tile-1:hover .ce-typing{animation:ceType .8s ease .45s both}
+			.feature-tile-1:hover .ce-typing b{animation:ceDot .6s ease-in-out .45s 2 alternate}
+			.feature-tile-1:hover .ce-typing b:nth-child(2){animation-delay:.6s}.feature-tile-1:hover .ce-typing b:nth-child(3){animation-delay:.75s}
+			.feature-tile-1:hover .ce-ring{animation:ceRing 1s ease-out .05s both}
+			@keyframes ceBub{from{opacity:0;transform:translate(12%,25%) scale(.96)}to{opacity:1;transform:none}}
+			@keyframes ceWipe{from{opacity:.2;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+			@keyframes ceCard{from{opacity:0;transform:translateY(12%) scale(.97)}to{opacity:1;transform:none}}
+			@keyframes ceType{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0}}
+			@keyframes ceDot{to{transform:translateY(-60%);opacity:.5}}
+			@keyframes ceRing{0%{box-shadow:0 0 0 0 rgba(122,92,240,.6)}100%{box-shadow:0 0 0 1.2cqw rgba(122,92,240,0)}}
+			.ce-g{position:absolute;left:5.2326cqw;top:4.0698cqw;width:64.3169cqw;height:60.49cqw;background:url(wp-content/uploads/2026/ce-graph.jpg?v=1) 0 0/100% auto no-repeat #f5f5f5;border-radius:1.16cqw;box-shadow:0 .3cqw 1.6cqw rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.05);opacity:0;pointer-events:none}
+			.feature-tile-1:hover .ce-g{animation:ceGraph .85s cubic-bezier(.2,.8,.2,1) 2s both}
+			@keyframes ceGraph{from{opacity:0;transform:translateX(6%) scale(.985)}to{opacity:1;transform:none}}
+			.ft-ga{display:block;overflow:hidden;container-type:inline-size}
+			.ft-ga>img{display:block;width:100%;height:auto}
+			.ft-ga .ly{position:absolute;display:block;background-image:url(wp-content/uploads/2026/genai-tile.jpg?v=3);background-size:100cqw auto;background-repeat:no-repeat}
+			.ga-tr{position:absolute;display:block;border-radius:.25cqw}
+			.ga-typing{position:absolute;display:flex;gap:.4cqw;opacity:0;pointer-events:none}
+			.ga-typing b{display:block;width:.6cqw;height:.6cqw;border-radius:50%;background:#bbb}
+			.feature-tile-2:hover .ga-b{animation:ceBub .45s cubic-bezier(.2,.8,.2,1) both}
+			.feature-tile-2:hover .ga-typing{animation:ceType .55s ease .3s both}
+			.feature-tile-2:hover .ga-typing b{animation:ceDot .25s ease-in-out .3s 2 alternate}
+			.feature-tile-2:hover .ga-typing b:nth-child(2){animation-delay:.38s}.feature-tile-2:hover .ga-typing b:nth-child(3){animation-delay:.46s}
+			.feature-tile-2:hover .ga-t{animation:ceWipe .35s cubic-bezier(.4,0,.2,1) both}
+			.feature-tile-2:hover .ga-cd{animation:gaCard .5s cubic-bezier(.2,.8,.2,1) both}
+			.feature-tile-2:hover .ga-f{animation:gaFill .75s cubic-bezier(.3,.7,.2,1) both}
+			.ga-f::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%) 150% 0/220% 100% no-repeat;opacity:0}
+			.feature-tile-2:hover .ga-f::after{animation:gaShine 1.4s ease-out both;animation-delay:inherit}
+			.ga-f{overflow:hidden}
+			.feature-tile-2:hover .ga-bd{animation:gaPop .45s cubic-bezier(.3,1.6,.5,1) both}
+			@keyframes gaCard{from{opacity:0;transform:translateY(1.6cqw) scale(.985)}to{opacity:1;transform:none}}
+			@keyframes gaFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+			@keyframes gaShine{0%,50%{opacity:0;background-position:150% 0}55%{opacity:1}100%{opacity:1;background-position:-50% 0}}
+			@keyframes gaPop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+			@media (prefers-reduced-motion:reduce){.feature-tile-2 .ly,.feature-tile-2 .ly::after,.feature-tile-2 .ga-typing,.feature-tile-2 .ga-typing b{animation:none!important}}
+			@media (prefers-reduced-motion:reduce){.feature-tile-1 .ce-g,.feature-tile-1 .ce-l,.feature-tile-1 .ce-typing,.feature-tile-1 .ce-ring,.feature-tile-1 .ce-typing b{animation:none!important}}
+			.mb{position:absolute;left:calc(300 / 1110 * 100%);top:calc(200 / 1110 * 100cqw);width:calc(510 / 1110 * 100%);height:auto;pointer-events:none;z-index:2;overflow:visible}
+			.mb *{transform-box:fill-box}
+			.mb-btl{transform-origin:50% 100%;transition:transform .9s cubic-bezier(.34,1.4,.5,1)}
+			.mb-cork{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+			.mb-fill{opacity:0;transition:opacity .9s ease .15s}
+			.mb-halo{opacity:0;fill:#ff5fa2;transition:opacity 1.1s ease .15s}
+			.mb-dots circle,.mb-waves path{opacity:0}
+			.mb-waves path{stroke:#ff9cc6;transform-origin:50% 100%}
+			.thumb:hover .mb-btl{transform:rotate(-2deg)}
+			.thumb:hover .mb-cork{transform:translate(78px,-120px) rotate(24deg)}
+			.thumb:hover .mb-fill{opacity:.85}
+			.thumb:hover .mb-halo{opacity:.45}
+			.thumb:hover .mb-c{animation:mbC1 6s ease-in-out .3s infinite}
+			.thumb:hover .mb-c2{animation:mbC2 6s ease-in-out .3s infinite}
+			.thumb:hover .mb-halo{animation:mbH 6s ease-in-out .3s infinite}
+			.thumb:hover .mb-waves path{stroke:currentColor;color:#ffb3d4;animation:mbWave 2.4s ease-out .5s infinite,mbWc 6s ease-in-out .3s infinite}
+			.thumb:hover .mb-waves path:nth-child(2){animation-delay:1.3s,.3s}.thumb:hover .mb-waves path:nth-child(3){animation-delay:2.1s,.3s}
+			.thumb:hover .mb-dots circle{animation:mbRise 3.2s ease-in .4s infinite}
+			.thumb:hover .mb-dots circle:nth-child(2){animation-delay:1.1s}.thumb:hover .mb-dots circle:nth-child(3){animation-delay:1.9s}.thumb:hover .mb-dots circle:nth-child(4){animation-delay:.8s}.thumb:hover .mb-dots circle:nth-child(5){animation-delay:2.5s}
+			@keyframes mbC1{0%,100%{stop-color:#ffd1e6}33%{stop-color:#e6d4ff}66%{stop-color:#cfeaff}}
+			@keyframes mbC2{0%,100%{stop-color:#ff5fa2}33%{stop-color:#a45cff}66%{stop-color:#4fb8ff}}
+			@keyframes mbH{0%,100%{fill:#ff5fa2}33%{fill:#a45cff}66%{fill:#4fb8ff}}
+			@keyframes mbWc{0%,100%{color:#ffb3d4}33%{color:#d2b3ff}66%{color:#a8dcff}}
+			@keyframes mbWave{0%{opacity:0;transform:translateY(10px) scale(.8)}25%{opacity:.9}100%{opacity:0;transform:translateY(-90px) scale(1.15)}}
+			@keyframes mbRise{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-420px)}}
+			@media (prefers-reduced-motion:reduce){.mb *{transition:none!important;animation:none!important}}
+
+			.ttd{--u:calc(100cqw / 2310);position:absolute;left:calc(850 * var(--u));top:calc(744 * var(--u));width:calc(990 * var(--u));aspect-ratio:990/440;pointer-events:none;z-index:2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+			.ttd i,.ttd b{position:absolute;inset:0;display:block}
+			.ttd .tp{background:url(wp-content/uploads/2017/05/tt-photo.png?v=4) 0 0/100% 100% no-repeat}
+			.ttd .tw{background:url(wp-content/uploads/2017/05/tt-white.png?v=4) 0 0/100% 100% no-repeat;transform-origin:69.7% 54.5%;transition:transform .9s cubic-bezier(.2,.8,.2,1) .05s,filter .9s ease}
+			.ttd .tw::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%) 160% 0/250% 100% no-repeat;-webkit-mask:url(wp-content/uploads/2017/05/tt-white.png?v=4) 0 0/100% 100%;mask:url(wp-content/uploads/2017/05/tt-white.png?v=4) 0 0/100% 100%;opacity:0}
+			.thumb:hover .ttd{transform:translateY(calc(-42 * var(--u)))}
+			.thumb:hover .ttd i{animation:ttFloat 3.4s ease-in-out .8s infinite}
+			.thumb:hover .ttd .tw{transform:translateY(calc(-18 * var(--u))) rotate(-3deg);filter:drop-shadow(0 calc(12 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.35))}
+			.thumb:hover .ttd .tw::after{animation:ttSheen 1.4s ease-out .3s 1 both}
+			@keyframes ttFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-12 * var(--u)))}}
+			@keyframes ttSheen{0%{opacity:1;background-position:160% 0}100%{opacity:1;background-position:-60% 0}}
+			@media (prefers-reduced-motion:reduce){.ttd,.ttd i,.ttd b,.ttd b::after{transition:none!important;animation:none!important}}
+			.dots{--u:calc(100cqw / 1710);position:absolute;left:50%;top:calc(520 * var(--u));transform:translateX(-50%);display:flex;gap:calc(83 * var(--u));pointer-events:none;z-index:2}
+			.dots i{display:block;width:calc(84 * var(--u));height:calc(84 * var(--u));border-radius:50%}
+			.dots i:nth-child(1){background:linear-gradient(90deg,#e01a4f,#cc1766)}.dots i:nth-child(2){background:linear-gradient(90deg,#ae108a,#990ba0)}.dots i:nth-child(3){background:linear-gradient(90deg,#7c05c4,#6600db)}
+			.thumb:hover .dots i{animation:dotWave 1.6s cubic-bezier(.45,0,.25,1) infinite}
+			.thumb:hover .dots i:nth-child(2){animation-delay:.16s}.thumb:hover .dots i:nth-child(3){animation-delay:.32s}
+			@keyframes dotWave{0%,60%,100%{transform:none}25%{transform:translateY(calc(-22 * var(--u))) scale(1.06)}}
+			@media (prefers-reduced-motion:reduce){.thumb:hover .dots i{animation:none}}
+			/* Masonry card micro animations: cut-out layers over a base image with those regions painted out */
+			.ov{--u:calc(100cqw / var(--W));position:absolute;inset:0;pointer-events:none}
+			.ov>i{position:absolute;display:block;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));background:var(--im) no-repeat calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1)/100cqw auto}
+			.ov .sb{transform-origin:50% 100%}
+			.thumb:hover .ov .sb{animation:ovBar .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+			.thumb:hover .ov .sl{animation:ovUp .4s ease var(--d) both}
+			.thumb:hover .ov .ab{animation:ovDropSoft .6s cubic-bezier(.2,.8,.2,1) .1s both}
+			.ov .rp,.ov .pu{background:none}
+			.ov .rp{border-radius:50%;border:calc(4 * var(--u)) solid rgba(130,200,255,1);box-shadow:0 0 calc(22 * var(--u)) rgba(80,165,255,.95),inset 0 0 calc(12 * var(--u)) rgba(80,165,255,.7);opacity:0}
+			.ov .hg{background:radial-gradient(circle closest-side,rgba(110,185,255,0) 33%,rgba(110,185,255,.9) 38%,rgba(80,160,255,.4) 60%,rgba(80,160,255,0) 100%);border-radius:50%;opacity:0}
+			.thumb:hover .ov .hg{animation:ovGlow 1.8s ease-in-out infinite}
+			@keyframes ovGlow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+			.thumb:hover .ov .rp{animation:ovRip 1.8s ease-out var(--d,0s) infinite}
+			.thumb:hover .ov .pu{animation:ovPulse 1.6s ease-out var(--d,.2s) infinite}
+			.thumb:hover .ov .gr{animation:ovSlide .5s cubic-bezier(.2,.8,.2,1) var(--d) both}
+			.thumb:hover .ov .ck{animation:ovDraw .7s cubic-bezier(.6,0,.3,1) .2s both}
+			.thumb:hover .ov .sn{animation:ovSlide .45s ease var(--d) both}
+			.thumb:hover .ov .lf{animation:ovScroll 1.2s cubic-bezier(.45,0,.2,1) both}
+			.ov .lp{background:none;filter:drop-shadow(0 calc(4 * var(--u)) calc(6 * var(--u)) rgba(0,0,0,.28))}
+			.ov .lp b{position:absolute;inset:0;display:block;background:var(--im) no-repeat calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1)/100cqw auto;-webkit-mask:radial-gradient(circle at 49% 50.5%,#000 calc(43.5 * var(--u)),transparent calc(45 * var(--u)));mask:radial-gradient(circle at 49% 50.5%,#000 calc(43.5 * var(--u)),transparent calc(45 * var(--u)));transform-origin:49% 50.5%}
+			.thumb:hover .ov .lp b{animation:ovPop .7s cubic-bezier(.3,1.5,.5,1) 1s both}
+			.thumb:hover .ov .tl{animation:ovDraw 1s cubic-bezier(.4,0,.2,1) .05s both}
+			.ov .ts{background:linear-gradient(90deg,rgba(255,140,60,0) 0,rgba(255,130,50,.55) 50%,rgba(255,140,60,0) 100%) no-repeat -60% 0/30% 100%;-webkit-mask:url(wp-content/uploads/2017/08/ai-tlmask.png?v=1) 0 0/100% 100%;mask:url(wp-content/uploads/2017/08/ai-tlmask.png?v=1) 0 0/100% 100%;opacity:0}
+			.thumb:hover .ov .ts{animation:ovSweep 2.2s ease-in-out 1s infinite}
+			@keyframes ovSweep{0%{opacity:1;background-position:-60% 0}70%,100%{opacity:1;background-position:160% 0}}
+			.thumb:hover .ov .wp{animation:ovDraw .7s linear var(--d) both}
+			.ov .dt{border-radius:50%}
+			.thumb:hover .ov .dt{animation:ovDot .5s cubic-bezier(.3,1.7,.5,1) var(--d) both}
+			.thumb:hover .ov .rk{animation:ovDraw .25s ease-out var(--d) both,ovRk .35s ease var(--d) both}
+			@keyframes ovDot{from{transform:scale(0)}}
+			@keyframes ovRk{50%{transform:scaleY(1.5)}}
+			.thumb:hover .ov .pg{animation:ovUp .4s cubic-bezier(.2,.8,.2,1) var(--d) both}
+			.thumb:hover .ov .pr{animation:ovUp .35s cubic-bezier(.2,.8,.2,1) var(--d) both}
+			.ov .py{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));overflow:visible}
+			.ov .py{transition:transform .7s cubic-bezier(.45,0,.2,1)}.thumb:hover .ov .py{transform:translateY(calc(-30 * var(--u)));transition-duration:1.2s}
+						.thumb:hover .ov .dm{animation:ovFade .35s ease var(--d) both}
+			.ov .md{box-shadow:0 calc(10 * var(--u)) calc(40 * var(--u)) rgba(0,0,0,.25)}
+			.ov .dm,.ov .md{opacity:0}
+			.thumb:hover .ov .md{animation:ovModal .45s cubic-bezier(.2,.8,.2,1) var(--d) both}
+			@keyframes ovFade{to{opacity:1}}
+			@keyframes ovModal{from{opacity:0;transform:translateY(calc(14 * var(--u))) scale(.96)}to{opacity:1}}
+			@keyframes ovDropSoft{from{opacity:0;transform:translateY(calc(-6 * var(--u)))}}
+			@keyframes ovBar{from{transform:scaleY(0)}}
+			@keyframes ovUp{from{opacity:0;transform:translateY(calc(6 * var(--u)))}}
+			@keyframes ovDrop{from{opacity:0;transform:translateY(calc(-18 * var(--u)))}}
+			@keyframes ovSlide{from{opacity:0;transform:translateX(calc(-12 * var(--u)))}}
+			@keyframes ovRip{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+			@keyframes ovPulse{0%{box-shadow:0 0 0 0 rgba(0,190,165,.55)}100%{box-shadow:0 0 calc(4 * var(--u)) calc(18 * var(--u)) rgba(0,190,165,0)}}
+			@keyframes ovDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+			@keyframes ovScroll{to{background-position:calc(var(--x) * var(--u) * -1) calc((var(--y) + 30) * var(--u) * -1)}}
+			@keyframes ovPop{0%{transform:scale(1)}40%{transform:scale(1.16)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+			@media (prefers-reduced-motion:reduce){.ov *{animation:none!important}}
+
+			#thumbnails .grid-item.snap,#thumbnails .grid-item.snap>a,#thumbnails .grid-item.snap .thumb-inner{height:100%;display:block}#thumbnails .grid-item.snap .thumb-inner{overflow:hidden}#thumbnails .grid-item.snap .thumb-inner>img{height:100%;width:100%;object-fit:cover}
+			.ct{--u:calc(100cqw / var(--w));position:absolute;left:calc(var(--cx) / var(--w) * 100%);top:calc((var(--b) - 49.9) * var(--u));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;pointer-events:none;color:#fff;font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+			.ct>span{display:block;line-height:1!important;letter-spacing:0}
+			.ct-t{font-size:calc(61.5 * var(--u))!important;font-weight:700}
+			.ct-s{font-size:calc(77.5 * var(--u))!important;font-weight:300;margin-top:calc(53.5 * var(--u))}
+			.ct-x{font-size:calc(60.4 * var(--u))!important;font-weight:300;margin-top:calc(47.4 * var(--u))}
+			.ai-tag{position:absolute;top:18px;right:18px;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(18,16,24,.55);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(140,80,255,.45);pointer-events:none;line-height:1}
+			.ai-tag svg{width:11px;height:11px;fill:#c99bff}
+			.ai-tag b{font-size:11px;font-weight:700;letter-spacing:.08em;background:linear-gradient(90deg,#ff9ad5,#c7a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+			.ai-tag{transition:border-color .4s ease,box-shadow .4s ease}.ai-tag svg{transform-origin:50% 50%}.ai-tag b{background-image:linear-gradient(100deg,#ff9ad5 0%,#c7a8ff 40%,#fff 50%,#c7a8ff 60%,#ff9ad5 100%);background-size:250% 100%;background-position:100% 0}
+			:hover>.ai-tag{border-color:rgba(214,170,255,.32);box-shadow:0 4px 16px -6px rgba(160,100,255,.6)}
+			:hover>.ai-tag svg{animation:aiTw .7s cubic-bezier(.3,.7,.3,1)}
+			:hover>.ai-tag b{animation:aiSh 1s ease .1s both}
+			@keyframes aiTw{0%{transform:rotate(0) scale(1)}45%{transform:rotate(45deg) scale(1.22)}100%{transform:rotate(90deg) scale(1)}}
+			@keyframes aiSh{from{background-position:100% 0}to{background-position:0 0}}
+			@media (prefers-reduced-motion:reduce){:hover>.ai-tag svg,:hover>.ai-tag b{animation:none}}
+			@media (max-width:767px){.ai-tag{top:12px;right:12px;padding:4px 8px 4px 7px}}
+			@media (max-width:767px){.ft-title{font-size:13px!important}.ft-sub{font-size:16px!important;margin-top:7px}.ft-title{margin-top:26px}}
+			
+			.feature-tile:hover,.feature-tile:focus,.feature-tile:visited,.feature-tile:active{color:#fff!important}
+			.feature-tile-1:hover{box-shadow:0 0 0 3px rgba(226,26,75,.12),0 14px 40px -14px rgba(185,18,125,.25)}
+			.feature-tile-2:hover{box-shadow:0 0 0 3px rgba(118,4,200,.14),0 14px 40px -14px rgba(100,0,221,.25)}
+			.feature-tile-1{aspect-ratio:570/460;background:linear-gradient(90deg,#e21a4b 0%,#b9127d 50%,#8f09ab 100%)}
+			.feature-tile-1,.feature-tile-2{flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;padding:0;container-type:inline-size}
+			.ft-title{font-size:calc(61.5cqw / 17.1);font-weight:700;line-height:1;margin-top:calc(142.1cqw / 17.1)}
+			.ft-sub{font-size:calc(77.5cqw / 17.1);font-weight:300;line-height:1;margin-top:calc(53.5cqw / 17.1)}
+			.ft-shot{position:absolute;left:9%;width:82%;top:37%;bottom:0;height:63%;object-fit:cover;object-position:top center;border-radius:clamp(5px,.6vw,9px) clamp(5px,.6vw,9px) 0 0;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+			.feature-tile-2{background:linear-gradient(90deg,#8a08b0 0%,#7604c8 50%,#6400dd 100%)}
+			@media (max-width:1199px){.feature-tiles-grid{width:940px}}
+			@media (max-width:979px){.feature-tiles-grid{width:724px}}
+			@media (min-width:768px){
+				.feature-tiles-grid{width:min(1170px,calc(100% - 80px))}
+				section#thumbnails .container{width:min(1170px,calc(100% - 80px))!important;margin:0 auto}
+				section#thumbnails .grid-sizer{width:calc((100% + 30px)/12 - 30px)!important}
+				section#thumbnails .gutter-sizer{width:30px!important}
+				section#thumbnails .span4{width:calc((100% + 30px)/3 - 30px)!important}
+				section#thumbnails .span6{width:calc((100% + 30px)/2 - 30px)!important}
+				section#thumbnails .span8{width:calc((100% + 30px)*2/3 - 30px)!important}
+				section#thumbnails .span12{width:100%!important}
+			}
+			@media (max-width:767px){
+				.feature-tiles-grid{grid-template-columns:1fr;gap:20px;width:calc(100% - 40px)}
+				.feature-tile-1,.feature-tile-2{aspect-ratio:351/210;padding:0}
+				section#thumbnails .container{width:calc(100% - 40px)!important;margin:0 auto}
+				section#thumbnails .masonry-thumbs{margin-left:0!important;margin-right:0!important}
+				section#thumbnails .grid-item{width:100%!important}
+			}
+			@media (max-width:767px){
+				.hero-b{padding-left:20px;padding-right:20px}
+				.hero-b-headline{font-size:clamp(24px,7.6vw,40px)}
+				.br-d{display:none}
+				.br-m{display:inline}
+			}
+
+			/* Rounded content panel slides over a sticky hero that dims as you scroll */
+			.hero-b{position:relative;z-index:0;transform:translate3d(0,var(--ty,0px),0);will-change:transform}
+			.hero-b .hero-dim{position:absolute;inset:0;z-index:3;background:#000;opacity:var(--dim,0);pointer-events:none}
+			.hero-b-inner{transform:translateY(calc(var(--dim,0)*-24px));opacity:calc(1 - var(--dim,0)*.3)}
+			.fade-content:not(.footer){position:relative;z-index:2;overflow-x:clip;margin-top:-48px;padding-top:24px;border-radius:36px;
+			    background:#141416;border:1px solid rgba(255,255,255,.06)}
+			html{background:#050507}body{background:transparent!important}
+			body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+			    background:radial-gradient(40vw 40vw at 12% 28%,rgba(126,242,195,.34),transparent 70%),radial-gradient(45vw 45vw at 88% 55%,rgba(139,123,255,.38),transparent 70%),radial-gradient(40vw 30vw at 50% 100%,rgba(193,63,159,.30),transparent 70%),#050507}
+			.fade-content:not(.footer) .content-container,.fade-content:not(.footer) .feature-tiles{background:transparent!important}
+			.feature-tile{opacity:.28;transform:translateY(28px);transition:opacity 2.2s cubic-bezier(.22,.8,.3,1),transform 2.4s cubic-bezier(.22,.8,.3,1),box-shadow .45s ease;position:relative}
+			.feature-tile-2{transition-delay:.12s}
+						.feature-tile.rv-in{opacity:1;transform:none;filter:none}
+			
+			@media (prefers-reduced-motion:reduce){.feature-tile{opacity:1;transform:none;transition:none}}
+			/* Flat layout (default; archived panel version at ?layout=panel): no panel, hero video fades into the page and everything scrolls together */
+			html.flat{background:#141416}
+			html.flat body::before{opacity:var(--glow,0);transition:opacity .6s ease;
+			    background:radial-gradient(42vw 42vw at 10% 35%,rgba(126,242,195,.13),transparent 70%),radial-gradient(48vw 48vw at 92% 60%,rgba(139,123,255,.16),transparent 70%),radial-gradient(45vw 32vw at 50% 105%,rgba(193,63,159,.12),transparent 70%)}
+			html.flat body::before{-webkit-mask:linear-gradient(#000 calc(100% - var(--gm,-400px) - 220px),transparent calc(100% - var(--gm,-400px)));mask:linear-gradient(#000 calc(100% - var(--gm,-400px) - 220px),transparent calc(100% - var(--gm,-400px)))}
+			html.flat.glow-1 body::before{background:radial-gradient(42vw 42vw at 10% 35%,rgba(126,242,195,.06),transparent 70%),radial-gradient(48vw 48vw at 92% 60%,rgba(139,123,255,.08),transparent 70%),radial-gradient(45vw 32vw at 50% 105%,rgba(193,63,159,.06),transparent 70%)}
+			html.flat.glow-2 body::before{background:radial-gradient(44vw 40vw at 8% 30%,rgba(185,18,125,.09),transparent 70%),radial-gradient(50vw 46vw at 94% 62%,rgba(118,4,200,.10),transparent 70%),radial-gradient(46vw 30vw at 45% 106%,rgba(143,9,171,.08),transparent 70%)}
+			html.flat .hero-b{transform:none;background:transparent;min-height:80vh;padding-bottom:clamp(80px,11vw,170px)}
+			html.flat .hero-b .hero-dim{display:none}
+			html.flat .hero-b-inner{transform:none;opacity:1}
+			html.flat .hero-b-tag{margin-top:clamp(24px,4vw,56px)}
+			html.flat .hero-b::after{display:none}
+			html.flat .hero-b video{-webkit-mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.45) 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.45) 72%,transparent 100%)}
+			html.flat .fade-content:not(.footer){margin-top:0;padding-top:0;border:0;border-radius:0;background:transparent}
+			.fade-content.footer{position:relative;z-index:2;background:#000}
+			html.flat .fade-content.footer,html.flat .fade-content.footer #footer-holder,html.flat .fade-content.footer .content-p,html.flat .fade-content.footer .content-container,html.flat .fade-content.footer .row,html.flat .fade-content.footer .column{background:transparent!important}
+			html.flat .fade-content.footer{background:#000!important;padding-top:8px}
+			html.flat .fade-content.footer::before,html.flat .fade-content.footer::after{content:"";position:absolute;top:calc(-1 * var(--cr));width:var(--cr);height:var(--cr);background:#000;pointer-events:none}
+			html.flat .fade-content.footer::before{left:0;-webkit-mask:radial-gradient(circle at 100% 0,transparent calc(var(--cr) - .5px),#000 var(--cr));mask:radial-gradient(circle at 100% 0,transparent calc(var(--cr) - .5px),#000 var(--cr))}
+			html.flat .fade-content.footer::after{right:0;-webkit-mask:radial-gradient(circle at 0 0,transparent calc(var(--cr) - .5px),#000 var(--cr));mask:radial-gradient(circle at 0 0,transparent calc(var(--cr) - .5px),#000 var(--cr))}
+			html.flat{--cr:40px}
+			html.flat .fade-content.footer #footer-holder{clip-path:inset(0);height:var(--fh,auto)}
+			html.flat.fh-on .fade-content.footer #footer-holder>*{position:fixed;left:0;right:0;bottom:0}
+			@media (max-width:767px){html.flat{--cr:24px}}
+			@media (max-width:767px){.fade-content:not(.footer){margin-top:-38px;padding-top:16px;border-radius:24px}}
+			@media (max-width:767px){html.flat .fade-content:not(.footer){margin-top:0;padding-top:0;border-radius:0}}
+			@media (max-width:767px){.ft-shot{top:47%;height:53%;left:12%;width:76%}}
+		</style>
+		<link rel="stylesheet" href="assets/site-header.css?v=17">
+		<link rel="stylesheet" href="assets/card-motion.css?v=23">
+	<script>(function(){var q=location.search,c=document.documentElement.classList;if(!/[?&]layout=panel\b/.test(q))c.add("flat");var m=q.match(/[?&]glow=([012])/),gl=m?m[1]:"2";if(gl!="0")c.add("glow-"+gl)})();</script>
+</head>
 	<body class="home page-template-default page page-id-62 no-transitions mejs-semplice-ui">
-						<header >
-			<div id="navbar-bg" class="transparent" data-transparent-bar="true" data-navbar-opacity="1" data-dropdown-transparent="disabled"><!-- header bar background --></div>
-			<div id="navbar">
-			<div class="container"><div class="row"><div class="span12 navbar-inner"><div class="logo twenty"><h1 class="semibold"><nobr><a id="logo" href="index.html">Pu Yang</a></nobr></h1></div><div class="nav-wrapper"><nav class="standard regular"><div class="menu"><ul>
-<li class="page_item page-item-62 current_page_item"><a href="index.html" aria-current="page">Work</a></li>
-<li class="page_item page-item-284"><a href="about/">About</a></li>
-</ul></div>
-</nav><div class="controls">
-					<a class="open-nav menu-responsive">
-						<span class="nav-icon"></span>
-					</a>
-				</div></div></div></div></div>			</div>
-		</header>
-		<div id="fullscreen-menu" class="standard-height">
-			<div class="menu-inner">
-				<nav class="fs-26px light">
-					<div class="menu"><ul>
-<li class="page_item page-item-62 current_page_item"><a href="index.html" aria-current="page">Work</a></li>
-<li class="page_item page-item-284"><a href="about/">About</a></li>
-</ul></div>
-				</nav>
-				<div class="follow-links">
-					<ul>
-											</ul>
-				</div>
-			</div>
-		</div>
+						<header class="site-header site-header--c"><div class="sh-inner">
+			<a class="sh-brand" href="index.html" aria-label="Pu Yang, home">pu yang<span class="sh-dot">.</span></a>
+			<div class="sh-right"><nav class="sh-nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Work</a></li><li><a href="about/">About</a></li></ul></nav><a class="sh-cta" href="mailto:depp899@gmail.com">Get in touch</a></div>
+		</div></header>
 		<div id="wrapper">
 			<div id="content">
 
@@ -113,98 +355,69 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 				<source src="wp-content/uploads/2021/08/Homepage_new_loop.mp4" type="video/mp4">
 			</video>
 			<div class="hero-b-inner">
-				<span class="hero-b-tag">// designing for AI-driven products</span>
-				<h1 class="hero-b-headline">Designing software people trust —<br>especially the <span class="grad">AI-powered</span> kind.</h1>
-				<p class="hero-b-sub">I'm Pu Yang, a Sr. UX Designer at Adobe with 7+ years designing enterprise and AI-powered software — from clinical decision support to cloud admin tools.</p>
+				<span class="hero-b-tag">// enterprise &amp; AI product design</span>
+				<h1 class="hero-b-headline">Designing <span class="grad">AI-powered</span><br> software people trust.</h1>
+				<p class="hero-b-sub">I'm Pu Yang, Product Design Manager at Adobe. For 13+ years I've designed complex enterprise software, from cloud admin tools to clinical AI, making powerful systems clear and usable.</p>
 				<a class="hero-b-btn" href="about/">More about me →</a>
 			</div>
 				</div>
 			<!-- content fade -->
 			<div class="fade-content">
-				<div id="content-holder" class=""><div id="content_2e7n1bdjj" class="multi-column" data-sort="1">
+				<div class="feature-tiles"><div class="feature-tiles-grid">
+					<a class="feature-tile feature-tile-1" href="work/connected-enterprise/"><span class="ai-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 3.3 7 8 8-4.7 1-7.5 3.8-8 8-.5-4.2-3.3-7-8-8 4.7-1 7.5-3.8 8-8z"/></svg><b>AI</b></span><span class="ft-title">Adobe</span><span class="ft-sub">AI-assisted Connected Enterprise</span><span class="ft-shot ft-ce"><img src="wp-content/uploads/2026/ce-tile-base.jpg?v=1" alt="Adobe Admin Console home with the AI Assistant previewing Connected Enterprise" loading="lazy" decoding="async"><i class="ce-g"></i><i class="ce-l ce-b" style="left:81.3953cqw;top:18.7500cqw;width:17.8779cqw;height:5.2326cqw;background-position:-81.3953cqw -18.7500cqw;animation-delay:0.00s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:24.7820cqw;width:26.4535cqw;height:1.5988cqw;background-position:-71.6570cqw -24.7820cqw;animation-delay:1.25s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:26.3081cqw;width:8.2849cqw;height:1.3808cqw;background-position:-71.6570cqw -26.3081cqw;animation-delay:1.50s"></i><i class="ce-l ce-c" style="left:72.3837cqw;top:28.1977cqw;width:26.1628cqw;height:6.6860cqw;background-position:-72.3837cqw -28.1977cqw;animation-delay:1.80s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:35.3924cqw;width:27.3256cqw;height:1.5988cqw;background-position:-71.6570cqw -35.3924cqw;animation-delay:2.20s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:36.9186cqw;width:27.3256cqw;height:1.3808cqw;background-position:-71.6570cqw -36.9186cqw;animation-delay:2.42s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:38.5901cqw;width:27.3256cqw;height:1.5988cqw;background-position:-71.6570cqw -38.5901cqw;animation-delay:2.64s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:40.2616cqw;width:27.3256cqw;height:1.5988cqw;background-position:-71.6570cqw -40.2616cqw;animation-delay:2.86s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:41.9331cqw;width:27.3256cqw;height:1.5988cqw;background-position:-71.6570cqw -41.9331cqw;animation-delay:3.08s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:44.4767cqw;width:26.4535cqw;height:1.5988cqw;background-position:-71.6570cqw -44.4767cqw;animation-delay:3.50s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:47.4564cqw;width:26.4535cqw;height:1.5988cqw;background-position:-71.6570cqw -47.4564cqw;animation-delay:3.75s"></i><i class="ce-l ce-t" style="left:71.6570cqw;top:48.9826cqw;width:26.4535cqw;height:1.5988cqw;background-position:-71.6570cqw -48.9826cqw;animation-delay:4.00s"></i><i class="ce-typing" style="left:72.3110cqw;top:25.5814cqw"><b></b><b></b><b></b></i><i class="ce-ring" style="left:93.7500cqw;top:0.7267cqw;width:2.7616cqw;height:2.7616cqw"></i></span></a>
+					<a class="feature-tile feature-tile-2" href="work/genai-journey/"><span class="ai-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 3.3 7 8 8-4.7 1-7.5 3.8-8 8-.5-4.2-3.3-7-8-8 4.7-1 7.5-3.8 8-8z"/></svg><b>AI</b></span><span class="ft-title">Adobe</span><span class="ft-sub">GenAI Adoption &amp; Governance</span><span class="ft-shot ft-ga"><img src="wp-content/uploads/2026/genai-tile-base.jpg?v=2" alt="Admin Console AI Assistant showing Sign and Stock usage" loading="lazy" decoding="async"><i class="ly ga-b" style="left:56.6158cqw;top:6.5522cqw;width:23.0280cqw;height:3.3079cqw;background-position:-56.6158cqw -6.5522cqw"></i><i class="ga-typing" style="left:32.6972cqw;top:10.8142cqw"><b></b><b></b><b></b></i><i class="ly ga-t" style="left:32.4427cqw;top:10.3690cqw;width:10.8142cqw;height:1.5267cqw;background-position:-32.4427cqw -10.3690cqw;animation-delay:.8s"></i><i class="ly ga-t" style="left:32.4427cqw;top:12.4046cqw;width:13.6768cqw;height:1.5267cqw;background-position:-32.4427cqw -12.4046cqw;animation-delay:.95s"></i><i class="ly ga-cd" style="left:32.5700cqw;top:14.5038cqw;width:46.8830cqw;height:16.0305cqw;background-position:-32.5700cqw -14.5038cqw;animation-delay:1.05s"><i class="ga-tr" style="left:1.5267cqw;top:8.1425cqw;width:30.7252cqw;height:2.2901cqw;background:rgb(68,68,68)"></i><i class="ly ga-f" style="left:1.5267cqw;top:8.1425cqw;width:30.7252cqw;height:2.2901cqw;background-position:-34.0967cqw -22.6463cqw;animation-delay:1.45s"></i><i class="ly ga-bd" style="left:6.7430cqw;top:4.2621cqw;width:6.2977cqw;height:1.6539cqw;background-position:-39.3130cqw -18.7659cqw;animation-delay:2.15s"></i></i><i class="ly ga-cd" style="left:32.5700cqw;top:31.0433cqw;width:46.8830cqw;height:16.1578cqw;background-position:-32.5700cqw -31.0433cqw;animation-delay:1.2s"><i class="ga-tr" style="left:1.5267cqw;top:8.2061cqw;width:38.0407cqw;height:2.2901cqw;background:rgb(76,76,76)"></i><i class="ly ga-f" style="left:1.5267cqw;top:8.2061cqw;width:38.0407cqw;height:2.2901cqw;background-position:-34.0967cqw -39.2494cqw;animation-delay:1.6s"></i><i class="ly ga-bd" style="left:6.6794cqw;top:4.3257cqw;width:5.5344cqw;height:1.5903cqw;background-position:-39.2494cqw -35.3690cqw;animation-delay:2.3s"></i></i></span></a>
+				</div></div>
+				<div id="content-holder" class=""><div id="content_ene4fbmjj" class="content-thumbnails" data-sort="1">
 
-				<div class="mc-content-container" style="padding-top: 100px;background-color: #000000;" data-content-id="content_2e7n1bdjj" data-content-type="multi-column"><div id="masonry-content_2e7n1bdjj" class="container" style="background-color: transparent; position: relative; height: 60px;"><div class="row"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div class="span3 masonry-item remove-gutter- masonry-offset" style="background-color: transparent; position: absolute; left: 0px; top: 0px;"><!-- Masonry offset --></div><div class="span6 masonry-item remove-gutter-" style="background-color: transparent; position: absolute; left: 300px; top: 0px;"><div class="mc-sub-content-container" style="background-color: transparent;" data-content-id="content_2e7n1bdjj" data-content-type="multi-column" data-modules-array="button">
-				<div class="single-edit" style="display: none;">
-					<ul>
-						<li><a class="edit-single" data-single-edit-content-id="column_content_mad2proki" data-single-edit-column-id="#column_g009p4cso" data-single-edit-content-type="custom-module">Single Edit</a></li>
-						<li><a class="edit-column">Column Edit</a></li>
-					</ul>
-				</div>
-			<div class="is-shortcode"><div class="executed"><script type="text/javascript">(function($){$(document).ready(function(){$("head").append('<style type="text/css">#content_2e7n1bdjj #button_column_content_mad2proki:hover {background-color:#d84c36 !important;color:#ffffff !important;border-color:#d84c36 !important;letter-spacing:4px !important;}</style>');});})(jQuery);</script><div class="button-wrapper" style="width: 100%; text-align: center;"><a id="button_column_content_mad2proki" href="about/" target="_self" data-font-size="15px" class="ce-button  bold" style="width: auto !important;color:#ffffff;letter-spacing:4px;background-color:transparent;padding:15px 50px 15px 50px !important;border-width:2px !important;border-color:#ffffff;border-radius:100px !important;-moz-border-radius:100px !important;-webkit-border-radius:100px !important;">MORE ABOUT ME</a></div></div><div class="unexecuted">[unex_ce_button id="content_2e7n1bdjj,column_content_mad2proki" button_text_color="#ffffff" button_font="bold" button_font_size="15px" button_width="auto" button_alignment="center" button_text_spacing="4px" button_bg_color="transparent" button_padding="15px 50px 15px 50px" button_border_width="2px" button_border_color="#ffffff" button_border_radius="100px" button_text_hover_color="#ffffff" button_text_spacing_hover="4px" button_bg_hover_color="#d84c36" button_border_hover_color="#d84c36" button_link="./about/" button_link_type="url" button_link_target="_self" has_container="" in_column="1"]MORE ABOUT ME[/ce_button]</div></div></div></div></div></div>
-		<script type="text/javascript">
-			(function ($) {
-				$(document).ready(function () {
-					/* init masonry */
-					var $grid = $("#masonry-content_2e7n1bdjj");
-
-					$grid.masonry({
-						itemSelector: ".masonry-item",
-						columnWidth: ".grid-sizer",
-						gutter: ".gutter-sizer",
-						transitionDuration: 0,
-						isResizable: true,
-
-					});
-
-                	/* layout Masonry after each image loads */
-                	$grid.imagesLoaded().progress(function() {
-	                  	$grid.masonry("layout");
-                	});
-
-				});
-			})(jQuery);
-		</script>
-		</div></div><div id="content_ene4fbmjj" class="content-thumbnails" data-sort="1">
-
-				<div class="content-container" style="padding-top: 100px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span8" data-thumb-src="./wp-content/uploads/2020/12/big1-1.png"><a href="work/microsoft-azure-and-google-sync/" title="Microsoft Azure Sync and Google Sync"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2.png"><a href="work/adobe-global-admin-console/" title="Global Admin Console"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+				<div class="content-container" style="padding-top: 30px;padding-bottom: 100px;background-color: #000000;" data-content-id="content_ene4fbmjj" data-content-type="content-thumbnails"><div class="thumbs-content"><section id="thumbnails"><div id="masonry-content_ene4fbmjj" class="container"><div class="grid-sizer"></div><div class="gutter-sizer"></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-0 span6" data-thumb-src="./wp-content/uploads/2020/12/big1-1-gray-s-base.png?v=3"><a href="work/microsoft-azure-and-google-sync/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view1.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Microsoft Azure Sync and Google Sync<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Microsoft Azure Sync and Google Sync" src="wp-content/uploads/2020/12/big1-1-gray-s-base.png?v=3" /><span class="ov" style="--W:1710;--im:url(wp-content/uploads/2020/12/big1-1-gray-s.png?v=4)" aria-hidden="true"><i class="ab" style="--x:392;--y:623;--w:677;--h:88"></i><i class="dm" style="--x:352;--y:513;--w:1007;--h:670;--d:.45s;--im:url(wp-content/uploads/2020/12/big1-dim.png?v=1)"></i><i class="md" style="--x:481;--y:581;--w:750;--h:491;--d:.6s;--im:url(wp-content/uploads/2020/12/big1-modal.png?v=1)"></i></span><span class="ct" style="--w:1710;--cx:851;--b:192"><span class="ct-t">Adobe</span><span class="ct-s">Automated User Sync from Microsoft and Google</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-2 span6" data-thumb-src="./wp-content/uploads/2017/08/ai-base.png?v=3"><a href="work/decision-support-for-cancer-treatment/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #ffffff !important;">Global Admin Console<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Global Admin Console" src="wp-content/uploads/2020/11/big2.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-2 span6" data-thumb-src="./wp-content/uploads/2017/08/ai.png"><a href="work/decision-support-for-cancer-treatment/" title="AI-driven Cancer Treatment Support"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">AI-assisted Cancer Treatment Support<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="AI-assisted Cancer Treatment Support" src="wp-content/uploads/2017/08/ai-base.png?v=3" /><span class="ai-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 3.3 7 8 8-4.7 1-7.5 3.8-8 8-.5-4.2-3.3-7-8-8 4.7-1 7.5-3.8 8-8z"/></svg><b>AI</b></span><span class="ov" style="--W:1710;--im:url(wp-content/uploads/2017/08/ai.png?v=lt2)" aria-hidden="true"><i class="tl" style="--x:380;--y:522;--w:870;--h:60"></i><i class="ts" style="--x:380;--y:522;--w:870;--h:60"></i><i class="sb" style="--x:646;--y:701;--w:16;--h:38"></i><i class="sb" style="--x:745;--y:661;--w:17;--h:78;--d:.12s"></i><i class="sb" style="--x:804;--y:643;--w:18;--h:96;--d:.24s"></i><i class="sl" style="--x:646;--y:689;--w:16;--h:12;--d:.55s"></i><i class="sl" style="--x:745;--y:649;--w:17;--h:12;--d:.67s"></i><i class="sl" style="--x:804;--y:631;--w:18;--h:12;--d:.79s"></i><i class="wp" style="--x:872;--y:626;--w:203;--h:99;--d:.3s;--im:url(wp-content/uploads/2017/08/ai-nodots.png?v=1)"></i><i class="dt" style="--x:875;--y:711.5;--w:12;--h:12;--d:0.33s"></i><i class="dt" style="--x:910.5;--y:664.5;--w:12;--h:12;--d:0.45s"></i><i class="dt" style="--x:992.5;--y:652.5;--w:12;--h:12;--d:0.74s"></i><i class="dt" style="--x:1026.5;--y:682.5;--w:12;--h:12;--d:0.85s"></i><i class="dt" style="--x:1058;--y:637;--w:12;--h:12;--d:0.96s"></i><i class="rk" style="--x:656;--y:883;--w:29;--h:12;--d:0.55s"></i><i class="rk" style="--x:684;--y:883;--w:29;--h:12;--d:0.73s"></i></span><span class="ct" style="--w:1710;--cx:854;--b:192"><span class="ct-t">Siemens Healthcare</span><span class="ct-s">AI-assisted Cancer Treatment Support</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-3 span8" data-thumb-src="./wp-content/uploads/2017/05/5-1-wide.png?v=2"><a href="work/helx-touch/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">AI-driven Cancer Treatment Support<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="AI-driven Cancer Treatment Support" src="wp-content/uploads/2017/08/ai.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-3 span6" data-thumb-src="./wp-content/uploads/2017/05/5-1.png"><a href="work/helx-touch/" title="Helx Ultrasound System with Touch"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">Helx Ultrasound System with Touch<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="Helx Ultrasound System with Touch" src="wp-content/uploads/2017/05/5-1-wide.png?v=2" /><span class="ov" style="--W:2310" aria-hidden="true"><i class="hg" style="--x:1219;--y:589;--w:140;--h:140"></i><i class="rp" style="--x:1263;--y:633;--w:52;--h:52"></i><i class="rp" style="--x:1263;--y:633;--w:52;--h:52;--d:.9s"></i></span><span class="ct" style="--w:2310;--cx:1155;--b:1056"><span class="ct-t">Siemens Healthcare</span><span class="ct-s">HELX Ultrasound System with Touch</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-1 span4" data-thumb-src="./wp-content/uploads/2020/11/big2-gray-base.png?v=2"><a href="work/adobe-global-admin-console/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view2.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Helx Ultrasound System with Touch<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SIEMENS HEALTHCARE</span></h3></div><img decoding="async" alt="Helx Ultrasound System with Touch" src="wp-content/uploads/2017/05/5-1.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-4 span6" data-thumb-src="./wp-content/uploads/2021/01/3.png"><a href="work/sharestory/" title="Share-history"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Share-history<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">MOBILE APP</span></h3></div><img decoding="async" alt="Share-history" src="wp-content/uploads/2021/01/3.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-5 span6" data-thumb-src="./wp-content/uploads/2015/04/Group-172786.png"><a href="work/bluemix/" title="IBM Bluemix App"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #ffffff !important;">Global Admin Console<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">ADOBE</span></h3></div><img decoding="async" alt="Global Admin Console" src="wp-content/uploads/2020/11/big2-gray-base.png?v=2" /><span class="ov" style="--W:1110;--im:url(wp-content/uploads/2020/11/big2-gray.png?v=lt2)" aria-hidden="true"><i class="gr" style="--x:440;--y:662.0;--w:162;--h:28.67;--d:0.00s"></i><i class="gr" style="--x:440;--y:690.67;--w:162;--h:28.67;--d:0.06s"></i><i class="gr" style="--x:440;--y:719.34;--w:162;--h:28.67;--d:0.12s"></i><i class="gr" style="--x:440;--y:748.01;--w:162;--h:28.67;--d:0.18s"></i><i class="gr" style="--x:440;--y:776.68;--w:162;--h:28.67;--d:0.24s"></i><i class="gr" style="--x:440;--y:805.35;--w:162;--h:28.67;--d:0.30s"></i><i class="gr" style="--x:440;--y:834.02;--w:162;--h:28.67;--d:0.36s"></i><i class="gr" style="--x:440;--y:862.69;--w:162;--h:28.67;--d:0.42s"></i><i class="gr" style="--x:440;--y:891.36;--w:162;--h:28.67;--d:0.48s"></i><i class="gr" style="--x:440;--y:920.03;--w:162;--h:28.67;--d:0.54s"></i><i class="gr" style="--x:440;--y:948.7;--w:162;--h:28.67;--d:0.60s"></i><i class="gr" style="--x:440;--y:977.37;--w:162;--h:28.67;--d:0.66s"></i><i class="pr" style="--x:662;--y:752;--w:448;--h:48;--d:0.10s"></i><i class="pr" style="--x:662;--y:808;--w:448;--h:48;--d:0.17s"></i><i class="pr" style="--x:662;--y:864;--w:448;--h:48;--d:0.24s"></i><i class="pr" style="--x:662;--y:920;--w:448;--h:48;--d:0.31s"></i><i class="pr" style="--x:662;--y:976;--w:448;--h:48;--d:0.38s"></i></span><span class="ct" style="--w:1110;--cx:553;--b:192"><span class="ct-t">Adobe</span><span class="ct-s">Global Admin Console</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-5 span4" data-thumb-src="./wp-content/uploads/2015/04/Group-172786-s-base.png?v=1"><a href="work/bluemix/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">IBM Bluemix App<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Bluemix App" src="wp-content/uploads/2015/04/Group-172786.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-6 span4" data-thumb-src="./wp-content/uploads/2017/06/Group-172788.png"><a href="work/message-in-the-bottle/" title="Message in a Bottle"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">IBM Bluemix App<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Bluemix App" src="wp-content/uploads/2015/04/Group-172786-s-base.png?v=1" /><span class="ov" style="--W:1110;--im:url(wp-content/uploads/2015/04/Group-172786-s.png?v=1)" aria-hidden="true"><i class="ck" style="--x:526;--y:310;--w:55;--h:43"></i><i class="sn" style="--x:416;--y:583;--w:226;--h:32;--d:0.50s"></i><i class="sn" style="--x:416;--y:615;--w:226;--h:31;--d:0.68s"></i><i class="sn" style="--x:416;--y:646;--w:226;--h:31;--d:0.86s"></i><i class="sn" style="--x:416;--y:677;--w:226;--h:24;--d:1.04s"></i></span><span class="ct" style="--w:1110;--cx:555;--b:1056"><span class="ct-t">IBM Cloud</span><span class="ct-s">IBM Bluemix Mobile App</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-7 span8" data-thumb-src="./wp-content/uploads/2017/07/8-2-dark-base.png?v=1"><a href="work/ibm-cloud-manager/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Message in a Bottle<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SCHOOL PROJECT</span></h3></div><img decoding="async" alt="Message in a Bottle" src="wp-content/uploads/2017/06/Group-172788.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-7 span8" data-thumb-src="./wp-content/uploads/2017/07/8-2.png"><a href="work/ibm-cloud-manager/" title="IBM Cloud Manager with Openstack"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">IBM Cloud Manager with Openstack<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Cloud Manager with Openstack" src="wp-content/uploads/2017/07/8-2-dark-base.png?v=1" /><span class="ov" style="--W:2310;--im:url(wp-content/uploads/2017/07/8-2-dark.png?v=lt2)" aria-hidden="true"><i class="pg" style="--x:1515;--y:395;--w:135;--h:45;--d:0.05s"></i><i class="pg" style="--x:1515;--y:450;--w:795;--h:34;--d:0.13s"></i><i class="pg" style="--x:1515;--y:502;--w:215;--h:24;--d:0.21s"></i><i class="pg" style="--x:1515;--y:530;--w:455;--h:42;--d:0.29s"></i><i class="pg" style="--x:1515;--y:596;--w:795;--h:50;--d:0.37s"></i><i class="pg" style="--x:1515;--y:676;--w:795;--h:30;--d:0.45s"></i><i class="pg" style="--x:1515;--y:708;--w:147;--h:32;--d:0.53s"></i><i class="pg" style="--x:1515;--y:748;--w:795;--h:98;--d:0.61s"></i><i class="pu" style="--x:1876;--y:532;--w:89;--h:37;--d:.75s"></i></span><span class="ct" style="--w:2310;--cx:600;--b:562"><span class="ct-t">IBM Cloud</span><span class="ct-s">IBM Cloud Manager</span><span class="ct-x">with Openstack</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-8 span8" data-thumb-src="./wp-content/uploads/2017/05/master-project-dark-nod.png?v=1"><a href="work/photo-turntable/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">IBM Cloud Manager with Openstack<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">IBM CLOUD</span></h3></div><img decoding="async" alt="IBM Cloud Manager with Openstack" src="wp-content/uploads/2017/07/8-2.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-8 span8" data-thumb-src="./wp-content/uploads/2017/05/master-project.png"><a href="work/photo-turntable/" title="Photo Turntable"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/11/view_1@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">Photo Turntable<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">MASTER'S FINAL PROJECT</span></h3></div><img decoding="async" alt="Photo Turntable" src="wp-content/uploads/2017/05/master-project-dark-nod.png?v=1" /><span class="ttd" aria-hidden="true"><i><b class="tp"></b><b class="tw"></b></i></span><span class="ct" style="--w:2310;--cx:497;--b:648"><span class="ct-t">Early Work</span><span class="ct-s">Photo-turntable</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-6 span4" data-thumb-src="./wp-content/uploads/2017/06/Group-172788-nob.png?v=1"><a href="work/message-in-the-bottle/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Photo Turntable<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">MASTER'S FINAL PROJECT</span></h3></div><img decoding="async" alt="Photo Turntable" src="wp-content/uploads/2017/05/master-project.png" /></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-9 span4" data-thumb-src="./wp-content/uploads/2017/06/10.png"><a href="work/work-collection/" title="Other Projects"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
+						display: none;color: #000000 !important;">Message in a Bottle<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">SCHOOL PROJECT</span></h3></div><img decoding="async" alt="Message in a Bottle" src="wp-content/uploads/2017/06/Group-172788-nob.png?v=1" /><svg class="mb" viewBox="300 200 510 720" aria-hidden="true"><defs><clipPath id="mbClip"><path d="M480 360L630 360L630 420C630 465 735 480 735 545L735 845Q735 895 685 895L425 895Q375 895 375 845L375 545C375 480 480 465 480 420Z"/></clipPath><linearGradient id="mbGlass" x1="0" x2="1"><stop offset="0" stop-color="#dfe7f2" stop-opacity=".26"/><stop offset=".5" stop-color="#dfe7f2" stop-opacity=".1"/><stop offset="1" stop-color="#dfe7f2" stop-opacity=".22"/></linearGradient><radialGradient id="mbLight" cx=".5" cy=".62" r=".6"><stop class="mb-c" offset="0" stop-color="#ffd1e6"/><stop class="mb-c2" offset=".55" stop-color="#ff5fa2"/><stop class="mb-c2" offset="1" stop-color="#ff5fa2" stop-opacity=".35"/></radialGradient><filter id="mbBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter></defs><g class="mb-btl"><ellipse class="mb-halo" cx="555" cy="640" rx="230" ry="290" filter="url(#mbBlur)"/><g clip-path="url(#mbClip)"><rect class="mb-fill" x="360" y="340" width="400" height="570" fill="url(#mbLight)"/><g class="mb-dots" fill="#fff"><circle cx="450" cy="860" r="7"/><circle cx="520" cy="880" r="5"/><circle cx="600" cy="870" r="8"/><circle cx="665" cy="885" r="5"/><circle cx="560" cy="900" r="6"/></g></g><path d="M480 360L630 360L630 420C630 465 735 480 735 545L735 845Q735 895 685 895L425 895Q375 895 375 845L375 545C375 480 480 465 480 420Z" fill="url(#mbGlass)" stroke="#e8eef6" stroke-opacity=".7" stroke-width="6" stroke-linejoin="round"/><path d="M410 580L410 820" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/><path d="M410 845L410 852" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/><rect x="466" y="346" width="178" height="26" rx="11" fill="#dfe7f2" fill-opacity=".35" stroke="#e8eef6" stroke-opacity=".7" stroke-width="5"/><g class="mb-waves" fill="none" stroke-width="7" stroke-linecap="round"><path d="M515 315Q555 290 595 315"/><path d="M495 315Q555 275 615 315"/><path d="M475 315Q555 260 635 315"/></g><g class="mb-cork"><path d="M486 266L624 266Q632 266 631 274L620 352Q619 358 612 358L498 358Q491 358 490 352L479 274Q478 266 486 266Z" fill="#e7b46c"/><path d="M500 292L612 292M503 318L609 318" stroke="#c98f45" stroke-width="5" stroke-linecap="round" opacity=".55"/></g></g></svg><span class="ct" style="--w:1110;--cx:556;--b:1056"><span class="ct-t">Early Work</span><span class="ct-s">Message in a Bottle</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-4 span6" data-thumb-src="./wp-content/uploads/2021/01/3-base.png?v=2"><a href="work/sharestory/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2021/01/view_3@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: left; top: 0;display: none;color: #ffffff !important;">Share-history<br /><span class="regular fs-14px lh-14px" style="color: #999999 !important;">MOBILE APP</span></h3></div><img decoding="async" alt="Share-history" src="wp-content/uploads/2021/01/3-base.png?v=2" /><span class="ov" style="--W:1710;--im:url(wp-content/uploads/2021/01/3-base.png?v=2)" aria-hidden="true"><i class="lf" style="--x:625;--y:664;--w:457;--h:716"></i><i class="lp" style="--x:966;--y:1283;--w:100;--h:97;--im:url(wp-content/uploads/2021/01/3.png?v=eq1)"><b></b></i><svg class="py" style="--x:800;--y:712;--w:106;--h:96" viewBox="800 712 106 96"><polygon/><polygon/><polygon/><polygon/></svg></span><span class="ct" style="--w:1710;--cx:856;--b:192"><span class="ct-t">Early Work</span><span class="ct-s">History Learning App for Kids</span></span></div></a></div><div style="line-height: 0 !important; font-size: 0 !important;" class="thumb grid-item masonry-thumbs-item masonry-content_ene4fbmjj-item masonry-content_ene4fbmjj-item-9 span6" data-thumb-src="./wp-content/uploads/2017/06/10-wide.png?v=2"><a href="work/work-collection/"><div class="thumb-inner"><div class="thumb-hover" style="background-color: rgb(0, 0, 0) !important; background-color: rgba(0, 0, 0, 0.80) !important;background-image: url(wp-content/uploads/2020/12/view_2@2x.png); background-repeat: no-repeat; background-position: center center; !important;background-size: cover !important;"><h3 class="light fs-22px lh-22px" style="text-align: center; 
 							top: 50%; 
 							-webkit-transform: translateY(-50%);
 							-moz-transform: translateY(-50%);
 							-ms-transform: translateY(-50%);
 							transform: translateY(-50%);
-						display: none;color: #000000 !important;">Other Projects<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">ARCHIVE</span></h3></div><img decoding="async" alt="Other Projects" src="wp-content/uploads/2017/06/10.png" /></div></a></div></div>
+						display: none;color: #000000 !important;">Other Projects<br /><span class="semibold fs-14px lh-14px" style="color: #000000 !important;">ARCHIVE</span></h3></div><img decoding="async" alt="Other Projects" src="wp-content/uploads/2017/06/10-wide.png?v=2" /><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ct" style="--w:1710;--cx:853;--b:1056"><span class="ct-t">Archive</span><span class="ct-s">Other projects</span></span></div></a></div></div>
 		<script type="text/javascript">
 			(function ($) {
 				$(document).ready(function () {
@@ -221,11 +434,22 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 					});
 
                 	var index = 0;
+                	/* round item heights so subpixel differences don't change masonry's left/right placement */
+                	function snap(){
+                		var it=$grid.children(".grid-item").get(), cw=$grid[0].getBoundingClientRect().width, hs=[];
+                		it.forEach(function(e){ e.style.height=""; e.classList.remove("snap"); });
+                		var multi=it.some(function(e){ return e.getBoundingClientRect().width < cw*0.9; });
+                		it.forEach(function(e){ hs.push(e.getBoundingClientRect().height); });
+                		var h=Math.round(Math.min.apply(Math,hs));
+                		it.forEach(function(e,k){ if(multi){ e.style.height=h+"px"; e.classList.add("snap"); } else { e.style.height=Math.round(hs[k])+"px"; } });
+                	}
+                	$(window).on("resize", function(){ snap(); $grid.masonry("layout"); });
 
                 	/* layout Masonry after each image loads */
                 	$grid.imagesLoaded().progress(function() {
                 		
 	                  	$(".masonry-content_ene4fbmjj-item-" + index).css("opacity", 1);
+	                  	snap();
 	                  	$grid.masonry("layout");
 	                  	index++;
                 	});
@@ -423,5 +647,43 @@ var semplice = {"gallery_prev":"<svg version=\"1.1\" id=\"Ebene_1\" xmlns=\"http
 				});
 			})(jQuery);
 		</script>
-			</body>
+				<script src="assets/site-header.js"></script>
+<script src="assets/card-motion.js?v=18"></script>
+<script>
+(function(){var h=document.querySelector(".hero-b");if(!h)return;var d=document.createElement("div");d.className="hero-dim";h.appendChild(d);
+var ft=document.querySelectorAll(".feature-tile");if(ft.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("rv-in")}else if(e.boundingClientRect.top>(e.rootBounds?e.rootBounds.height*.5:0)){e.target.classList.remove("rv-in")}})},{threshold:.3,rootMargin:"0px 0px -12% 0px"});ft.forEach(function(t){io.observe(t)})}
+var raf=0;function u(){raf=0;if(document.documentElement.classList.contains("flat")){var g=Math.min(1,Math.max(0,(scrollY-h.offsetHeight*.45)/(h.offsetHeight*.5)));var e=document.documentElement.scrollHeight-innerHeight-scrollY,t=1-Math.min(1,Math.max(0,e/500)),f=document.querySelector(".fade-content.footer #footer-holder"),fb=(f?f.offsetHeight:0)+60;document.documentElement.style.setProperty("--gm",(-400+t*(fb+400)).toFixed(0)+"px");document.documentElement.style.setProperty("--glow",g.toFixed(3));return}var p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight*1.2)));h.style.setProperty("--dim",(p*.85).toFixed(3));h.style.setProperty("--ty",(Math.min(scrollY,h.offsetHeight*1.2)*.6).toFixed(1)+"px")}
+addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(u)},{passive:true});u();function fh(){var d=document.documentElement,x=document.querySelector(".fade-content.footer #footer-holder");if(!x||!d.classList.contains("flat"))return;d.classList.remove("fh-on");d.style.removeProperty("--fh");d.style.setProperty("--fh",x.offsetHeight+"px");d.classList.add("fh-on")}fh();addEventListener("resize",fh);addEventListener("load",fh)})();
+</script>
+<script>
+(function(){
+  var svg=document.querySelector('.ov .py');if(!svg)return;
+  var P=svg.querySelectorAll('polygon'),card=svg.closest('.thumb');
+  var cx=853,cy=773,rx=42,ry=26,ax=853,ay=723,phi=0,v=0,hov=false,raf=0,last=0,tgt=null,acc=0,DEC=90;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function c(a){a*=Math.PI/180;return [cx+rx*Math.sin(a),cy+ry*Math.cos(a)]}
+  function draw(){
+    for(var i=0;i<4;i++){
+      var a0=phi+90*i-90,a1=a0+90,m=(a0+45)*Math.PI/180,p=P[i];
+      var A=c(a0),B=c(a1),s=Math.sin(m);
+      if((A[0]-ax)*(B[1]-ay)-(A[1]-ay)*(B[0]-ax)>=0){p.setAttribute('points','');continue}
+      p.setAttribute('points',ax+','+ay+' '+A[0].toFixed(2)+','+A[1].toFixed(2)+' '+B[0].toFixed(2)+','+B[1].toFixed(2));
+      p.setAttribute('fill','rgb(255,'+Math.round(166-18.4*s)+','+Math.round(41.5-5*s)+')');
+      p.setAttribute('stroke',p.getAttribute('fill'));p.setAttribute('stroke-width','.6');p.setAttribute('stroke-linejoin','round');
+    }
+  }
+  function tick(t){
+    var dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    if(hov){v+=(120-v)*Math.min(1,dt*3);phi+=v*dt}
+    else{if(tgt==null){var v0=Math.max(v,45);tgt=Math.ceil((phi+v0*v0/(2*DEC)+1e-6)/90)*90;acc=v0*v0/(2*Math.max(1e-3,tgt-phi))}
+      var d=tgt-phi;v=Math.sqrt(Math.max(0,2*acc*d));phi+=Math.min(d,Math.max(v,4)*dt);if(tgt-phi<.02){phi=tgt%360;v=0;tgt=null;draw();raf=0;return}}
+    draw();raf=requestAnimationFrame(tick);
+  }
+  function go(){if(!raf&&!still){last=0;raf=requestAnimationFrame(tick)}}
+  card.addEventListener('mouseenter',function(){hov=true;tgt=null;go()});
+  card.addEventListener('mouseleave',function(){hov=false;go()});
+  draw();
+})();
+</script>
+</body>
 </html>
