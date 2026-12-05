@@ -64,7 +64,7 @@ window.DATA = {
       story: "In plain language, she asks about license, GenAI, and Sign & Stock usage, such as “Which teams used the most credits last month?”, and gets exact, sourced answers in the Admin Console and Global Admin Console.",
       value: "From reports to answers in seconds.",
       moment: "Trust: every answer shows where its numbers came from.",
-      depends: "Usage reports GA (step 4)", feeds: [], imgs: ["assets/s5b-c.jpg", "assets/s5a-c.jpg", "assets/s5c-c.jpg"], names: ["Ask AI assistant", "Usage insights & trends", "Dynamic dashboard"], demo: { label: "Try the demo", url: "https://reporting-aia-for-ac.awesome-sites.corp.adobe.com/iframe.html?id=concept-modalities-cab-conversation-spectrum-charts-assistant-shell--beat-9-spreadsheet&viewMode=story" } },
+      depends: "Usage reports GA (step 4)", feeds: [], imgs: ["assets/s5b-c.jpg", "assets/s5a-c.jpg", "assets/s5c-c.jpg"], names: ["Ask AI assistant", "Usage insights & trends", "Dynamic dashboard"] },
     { n: 6, title: "Assign accountability", short: "Accountability", pillar: "vis", cap: "User-level & cost center reporting",
       when: "H1 \u2192 H2 FY27", status: "h2", tbd: true, who: ["marcus", "dana"],
       line: "Usage, traced to the person and the department.",
