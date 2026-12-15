@@ -379,3 +379,26 @@
 
 (()=>{const upd=()=>{const t=document.querySelector('.to-the-top');if(t)t.classList.toggle('on',scrollY>400)};addEventListener('scroll',upd,{passive:true});addEventListener('load',upd);
 document.addEventListener('click',e=>{const a=e.target.closest('.top-button');if(!a)return;e.preventDefault();history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'smooth'})});})();
+/* In-page links: the story section above grows while it is scrolled past (images load, scenes pin),
+   so a plain smooth jump stops short. Scroll, wait until it settles, and correct until the target is in place. */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains('top-button') || e.defaultPrevented) return;
+  const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+  if (!t) return;
+  e.preventDefault();
+  history.replaceState(null, '', '#' + id);
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tries = 0, last = -1, still = 0;
+  const off = () => parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+  const go = b => scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY - off()), behavior: b });
+  go(smooth ? 'smooth' : 'instant');
+  const tick = () => {
+    if (Math.abs(scrollY - last) < 1) still++; else { still = 0; last = scrollY; }
+    if (still < 6) return requestAnimationFrame(tick);
+    const miss = () => Math.abs(t.getBoundingClientRect().top - off()) > 4;
+    if (miss() && ++tries < 5) { still = 0; go('instant'); }
+    if (tries < 5 && miss()) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});

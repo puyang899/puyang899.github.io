@@ -300,3 +300,5 @@ video.v2-vid{display:block;width:100%;height:auto}
 .wh-facts{margin:0;gap:24px 56px;flex-wrap:wrap}
 @media(max-width:600px){.wh-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.wh-facts span{display:block;line-height:1.35}}
 
+#problem{scroll-margin-top:60px}
+@media(max-width:767px){#problem{scroll-margin-top:110px}}

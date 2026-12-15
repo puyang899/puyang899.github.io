@@ -232,7 +232,7 @@
       <div class="eyebrow" style="margin-bottom:18px">GenAI Adoption &amp; Governance Journey</div>
       <h1>Say yes to GenAI.<br><em>Stay in control.</em></h1>
       <p class="lead">One end-to-end story for how an enterprise governs, sees and proves its GenAI use across Adobe products, told through Dana, the IT admin rolling it out to creative teams.</p>
-      <div class="cta"><a class="btn solid" href="#acme">Follow the journey</a><a class="btn ghost" href="#impact">Hear from customers</a></div>
+      <div class="cta"><a class="btn solid" href="#acme">Follow the journey</a><a class="btn ghost" href="#impact">See the impact</a></div>
     </div>
     <div class="hero-viz">${heroSvg()}</div>
   </section>
@@ -263,9 +263,9 @@
   };
   const qCap = v => `<figcaption><img src="assets/${v.img}.jpg" alt="" loading="lazy"><b>${v.co}</b></figcaption>`;
   const KPIS = [
-    { k: "Customer validation", big: "4+", unit: "companies", label: "enterprise customers validated the experience, with more onboarding", st: "Result", t: "Global enterprise customers" },
+    { k: "Customer validation", big: "10+", unit: "", label: "enterprise customers validated the experience, with more onboarding", st: "Result", t: "Global enterprise customers" },
     { k: "Access requests", big: "<1", unit: "day", label: "from model request to admin decision", st: "Goal", t: "Once access requests ship" },
-    { k: "Quota self-serve", big: "100%", unit: "", label: "of quotas set self-serve, no Adobe ticket", st: "Goal", t: "Once quota management ships" },
+    { k: "Quota self-serve", big: "0", unit: "tickets", label: "to set or change a quota: admins do it themselves", st: "Goal", t: "Once quota management ships" },
     { k: "Provenance", big: "100%", unit: "", label: "of generated assets traceable to prompt and model", st: "Goal", t: "Audit-ready for Legal" }
   ];
   const impact = () => `<section class="sec wrap" id="impact">
@@ -273,7 +273,7 @@
         <p class="lead">Early validation with enterprise customers, plus the outcomes we track as each capability ships.</p></div>
       <div class="gv-sc" role="list" aria-label="Success metrics">${KPIS.map((k, i) => `<article class="rv" role="listitem" style="--i:${i};transition-delay:${i * .07}s">
         <small class="sc-k">${k.k}</small><b>${k.big.replace("<", `<small class="sc-pre">&lt;</small>`)}${k.unit ? `<small>${k.unit}</small>` : ""}</b><span>${k.label}</span><p class="sc-t"><i>${k.st}</i>${k.t}</p></article>`).join("")}</div>
-      <div class="gv-q-head rv"><h3>What customers say</h3>
+      <div class="gv-q-head rv" id="voices"><h3>What customers say</h3>
         <p>We walked enterprise admins at global companies through the quota and usage concepts. Here is how they reacted.</p></div>
       <figure class="gv-lead glass rv"><small class="gv-t">${VOICES.lead.ctx}</small><blockquote>\u201c${VOICES.lead.q}\u201d</blockquote>${qCap(VOICES.lead)}</figure>
       <div class="gv-grid">${VOICES.more.map((v, i) => `<figure class="gv-q c-${v.p} rv" style="transition-delay:${i * .07}s"><small class="gv-t">${v.ctx}</small><blockquote>\u201c${v.q}\u201d</blockquote>${qCap(v)}</figure>`).join("")}</div>
@@ -324,7 +324,7 @@
     <div class="eyebrow" style="color:#fff;opacity:.85">Governance, Visibility &amp; Compliance</div>
     <h2 style="margin-top:14px">GenAI adoption IT can say yes to.</h2>
     <p>Fine-grain control, clear visibility and provable provenance, in one admin story.</p>
-    <div class="cta"><a class="btn solid" href="#overview">Replay the journey</a><a class="btn ghost" href="#impact" style="border-color:#fff">What customers say</a></div></div>
+    <div class="cta"><a class="btn solid" href="#overview">Replay the journey</a><a class="btn ghost" href="#voices" style="border-color:#fff">What customers say</a></div></div>
     <footer class="footer site-copy"><p>Website design and content © 2026 Pu Yang</p></footer><div class="to-the-top"><a class="top-button" href="#overview" aria-label="Back to top"><svg width="53" height="20" viewBox="0 0 53 20" aria-hidden="true"><polygon points="43.886,16.221 42.697,17.687 26.5,4.731 10.303,17.688 9.114,16.221 26.5,2.312"/></svg></a></div></section>`;
 
   /* ---------- mount ---------- */
@@ -413,3 +413,26 @@
 })();
 (()=>{const upd=()=>{const t=document.querySelector('.to-the-top');if(t)t.classList.toggle('on',scrollY>400)};addEventListener('scroll',upd,{passive:true});addEventListener('load',upd);
 document.addEventListener('click',e=>{const a=e.target.closest('.top-button');if(!a)return;e.preventDefault();history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'smooth'})});})();
+/* In-page links: the story section above grows while it is scrolled past (images load, scenes pin),
+   so a plain smooth jump stops short. Scroll, wait until it settles, and correct until the target is in place. */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains('top-button') || e.defaultPrevented) return;
+  const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+  if (!t) return;
+  e.preventDefault();
+  history.replaceState(null, '', '#' + id);
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tries = 0, last = -1, still = 0;
+  const off = () => parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+  const go = b => scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY - off()), behavior: b });
+  go(smooth ? 'smooth' : 'instant');
+  const tick = () => {
+    if (Math.abs(scrollY - last) < 1) still++; else { still = 0; last = scrollY; }
+    if (still < 6) return requestAnimationFrame(tick);
+    const miss = () => Math.abs(t.getBoundingClientRect().top - off()) > 4;
+    if (miss() && ++tries < 5) { still = 0; go('instant'); }
+    if (tries < 5 && miss()) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
