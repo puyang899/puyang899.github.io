@@ -10,7 +10,7 @@
     ["adobe-global-admin-console", "Adobe", "Global Admin Console"],
     ["bluemix", "IBM Cloud", "IBM Bluemix Mobile App"],
     ["ibm-cloud-manager", "IBM Cloud", "IBM Cloud Manager with OpenStack"],
-    ["photo-turntable", "Early Work", "Photo-turntable"],
+    ["photo-turntable", "Early Work", "Photo Turntable"],
     ["message-in-the-bottle", "Early Work", "Message in a Bottle"],
     ["sharestory", "Early Work", "History Learning App for Kids"],
     ["work-collection", "Archive", "Other projects"]
