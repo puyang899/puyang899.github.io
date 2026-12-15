@@ -6,11 +6,10 @@
   D.headline = ["Connecting orgs into", "one AI-ready platform."];
   D.lead = "Large enterprises often manage their Adobe products across separate organizations, for good reasons. But their people pay the price: a separate profile in every org. I led design for Connected Enterprise across three phases, from an expert-led pilot to AI-assisted self-serve to one unified admin platform.";
 
-  /* Placeholders marked "XX" / "#" are to be filled in by Pu */
   D.roleStrip = [
-    ["Project info", ["20XX - Present", "Adobe Design", "Location TBD"]],
-    ["Teammates", ["# Product Managers", "# Engineers", "UX Research partner", "Dozens of product teams"]],
-    ["My role", "Staff designer and design lead across all three phases. I owned the admin and end-user experience and the AI interaction model, working closely with product, engineering and research."]
+    ["Project info", ["2026", "Adobe Design"]],
+    ["Teammates", ["1 Product Designer", "1 UX Researcher", "5+ Product Managers", "20+ Engineers", "10+ Product teams", "Legal and security team"]],
+    ["My role", "Staff Product Designer and design lead across all three phases. I led the end-to-end experience for admins and end users, including the AI interaction model. I partnered with a designer on the end-user side and worked closely with product, engineering and research."]
   ];
 
   D.problem = {
@@ -27,11 +26,8 @@
   D.whyOrder = null;
   D.researchV2 = {
     lead: "Before Phase 1 shipped, UX research and I tested the rules, rollout states and Figma prototypes with enterprise admins. They wanted a simpler setup, but not at the cost of control or a way back.",
-    meta: [["8", "enterprises"], ["16", "sessions total"], ["2", "advisory board workshops"]],
-    customers: [
-      ["workday", "Workday", 1.45], ["coca-cola", "The Coca-Cola Company", 1.1], ["thermofisher", "Thermo Fisher Scientific", 1.1], ["@MIG", "Multi Image Group"],
-      ["volkswagen", "Volkswagen Group", 1.0], ["eon", "E.ON", .95], ["@WPP", "WPP"], ["@NSW Education", "NSW Department of Education"]
-    ],
+    who: "Enterprise admins at global companies",
+    facts: [["8", "global enterprises"], ["16", "concept test sessions"], ["2", "customer advisory workshops"]],
     loved: [
       { q: "It is just going to be so significant for our users. I cannot wait!", d: "Straight into a pilot with early enterprise customers.", who: ["amy","Amy","System admin"] },
       { q: "Each console keeps its own contracts, projects and products.", d: "Only the profile is unified. Admin control stays the same.", alt: true },
@@ -77,17 +73,12 @@
     lead: "Early enterprise customers are already running on it. Here is what the pilot rollout shows so far.",
     stats: [
       [2000, "+", "users now work with one profile"],
-      [10, "", "enterprise customers in the pilot"],
+      [10, "+", "enterprise customers in the pilot"],
       [1400, "+", "users at one global enterprise, across 21 groups"],
       [800, "+", "users unified in a single two-day rollout"]
     ],
-    logos: [
-      ["volkswagen", "Volkswagen Group", 1.0], ["kpmg-mono", "KPMG", 1.05], ["thermofisher", "Thermo Fisher Scientific", 1.15], ["costco-mono", "Costco", .95],
-      ["redhat", "Red Hat", 1.0], ["medtronic", "Medtronic", .85], ["sandisk", "SanDisk", .75], ["eon", "E.ON", .85],
-      ["@Stagwell", "Stagwell", 1], ["@Cetera", "Cetera", 1]
-    ],
     kpis: [
-      { k: "Pilot customers onboarded", target: "All target pilot customers", now: "10 enterprises live, more in discovery", st: "Met", big: "10", label: "enterprises live, with more in discovery" },
+      { k: "Pilot customers onboarded", target: "All target pilot customers", now: "10+ enterprises live, more onboarding", st: "Met", big: "10+", label: "enterprises live, with more in discovery" },
       { k: "Time to unify a profile", target: "Under 2 minutes at p95", now: "800+ users unified in a two-day rollout", st: "Met", big: "<2", unit: "mins", label: "to unify a profile, with 800+ users unified in a two-day rollout" },
       { k: "Consolidation errors", target: "As close to zero as possible", now: "Largest rollout, 21 groups, finished smoothly", st: "Met", big: "21", unit: "groups", label: "in the largest rollout, which finished smoothly" },
       { k: "Customer satisfaction", target: "Positive pilot feedback", now: "Pilots are asking to expand. No repeat sign-in.", st: "Met", big: "1", unit: "sign-in", label: "for every user, and pilot customers are asking to expand" }

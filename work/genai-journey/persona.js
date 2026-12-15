@@ -10,7 +10,7 @@
   GJ.beats = pid => PS[pid].beats.map(b => {
     const s = D.steps[b.n - 1];
     const own = pid === "dana";
-    return Object.assign({ pid, step: s, pillar: s.pillar, cap: s.cap, when: s.when, status: s.status, tbd: s.tbd },
+    return Object.assign({ pid, step: s, pillar: s.pillar, cap: s.cap },
       own ? { title: s.title, line: s.line, text: s.story, value: s.value, imgs: s.imgs, names: s.names, whos: s.whos, loops: s.loops, small: s.small, demo: s.demo } : {},
       b, { links: b.links || [] });
   });

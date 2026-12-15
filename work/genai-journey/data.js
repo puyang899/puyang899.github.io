@@ -27,64 +27,54 @@ window.DATA = {
     { id: "theo", name: "Theo", role: "Legal counsel", kind: "Stakeholder", img: "assets/theo.png",
       desc: "Needs evidence of where AI-generated content came from." }
   ],
-
-  // status: now | beta | h1 | h2 ; tbd = experience not yet defined (internal only)
   steps: [
     { n: 1, title: "Set the guardrails", short: "Guardrails", pillar: "gov", cap: "Fine-grain controls",
-      when: "Delivered", status: "now", who: ["dana"],
+      who: ["dana"],
       line: "Before anyone starts, Dana decides who can use which AI.",
       story: "She controls Firefly access by user, user group or organization, chooses exactly which third-party models each user can reach, builds custom roles, and marks sensitive models as restricted.",
       value: "Say yes to GenAI with control built in.",
-      moment: "One screen of users and groups with a clear on/off per model.",
       feeds: [3, 2], imgs: ["assets/s1b.jpg", "assets/s1a.jpg"], names: ["Fine-grain controls", "Create a custom role"] },
     { n: 2, title: "Set the quota", short: "Quota", pillar: "gov", cap: "Quota management (console)",
-      when: "H1 FY27", status: "h1", who: ["dana"],
+      who: ["dana"],
       line: "Dana wants adoption to grow, without surprise overages.",
       story: "In the Admin Console, she allocates, caps and monitors credits per user and user group, across operations, API and shared credits, and custom models.",
       value: "Predictable spend, no surprise overages.",
-      moment: "A limit control with a visible \u201cusage versus limit\u201d bar.",
-      depends: "Usage reports (step 4)", feeds: [6, 7], imgs: ["assets/s2-new1.png", "assets/s2-new2.png"], names: ["Assign quota", "Quota management"] },
+      feeds: [6, 7], imgs: ["assets/s2-new1.png", "assets/s2-new2.png"], names: ["Assign quota", "Quota management"] },
     { n: 3, title: "A user hits a wall", short: "Access request", pillar: "gov", cap: "Third-party model access requests",
-      when: "H1 FY27", status: "h1", who: ["maya", "dana"],
+      who: ["maya", "dana"],
       line: "Maya reaches for a model she isn’t approved to use.",
       story: "Instead of a dead end, she selects Request access right inside her workflow, from an always-current model catalog. The request is routed by role to Dana, who approves or rejects it in the Admin Console. Either way, Maya hears back.",
       value: "Creatives keep moving; IT stays in control.",
-      moment: "The user never leaves the workflow. Both sides get a clear, timely notification.",
       feeds: [1, 2], imgs: ["assets/s3-new1.png", "assets/s3-new2.png"], names: ["Request access", "Approve access"], whos: ["maya", "dana"] },
     { n: 4, title: "See what is happening", short: "Usage reports", pillar: "vis", cap: "Org-level usage reports",
-      when: "Beta now \u00b7 GA H1 FY27", status: "beta", who: ["dana", "maya"],
+      who: ["dana", "maya"],
       line: "CIO Marcus asks the obvious question: who is using what?",
       story: "Dana downloads usage reports covering credits, operations and custom models. The same data flows into Acme’s own tools through Adobe I/O Events, and the Global Admin Console brings every child org into a single report.",
       value: "One trusted source of GenAI usage, in the tools Acme already uses.",
-      moment: "Download and automated feed side by side; multi-org view for large hierarchies.",
       hub: true, feeds: [2, 5, 6], imgs: ["assets/s4-a1.png", "assets/s4-b1.png"], loops: [["assets/s4-a1.png", "assets/s4-a2.png?v=2"], ["assets/s4-b1.png", "assets/s4-b2.png?v=2"]], names: ["Usage report in Admin Console", "Usage report in Global Admin Console"], whos: ["dana", "dana"] },
     { n: 5, title: "Just ask", short: "Ask in plain language", pillar: "vis", cap: "Usage Insights & Trends",
-      when: "H2 FY27", status: "h2", tbd: true, who: ["dana"],
+      who: ["dana"],
       line: "Dana stops downloading and reconciling reports. She just asks.",
       story: "In plain language, she asks about license, GenAI, and Sign & Stock usage, such as “Which teams used the most credits last month?”, and gets exact, sourced answers in the Admin Console and Global Admin Console.",
       value: "From reports to answers in seconds.",
-      moment: "Trust: every answer shows where its numbers came from.",
-      depends: "Usage reports GA (step 4)", feeds: [], imgs: ["assets/s5b-c.jpg", "assets/s5a-c.jpg", "assets/s5c-c.jpg"], names: ["Ask AI assistant", "Usage insights & trends", "Dynamic dashboard"] },
+      feeds: [], imgs: ["assets/s5b-c.jpg", "assets/s5a-c.jpg", "assets/s5c-c.jpg"], names: ["Ask AI assistant", "Usage insights & trends", "Dynamic dashboard"] },
     { n: 6, title: "Assign accountability", short: "Accountability", pillar: "vis", cap: "User-level & cost center reporting",
-      when: "H1 \u2192 H2 FY27", status: "h2", tbd: true, who: ["marcus", "dana"],
+      who: ["marcus", "dana"],
       line: "Usage, traced to the person and the department.",
       story: "Dana accepts the terms for user-level data, bringing every report down to individual usage. Later, Marcus sees usage and cost by cost center or department, so he can allocate costs and plan budgets.",
       value: "Costs the CIO can allocate and plan around.",
-      moment: "Terms acceptance is a privacy checkpoint, not a click-through.",
-      depends: "Usage reports GA; quota (step 2)", feeds: [], imgs: ["assets/s6b-c.jpg"] },
+      feeds: [], imgs: ["assets/s6b-c.jpg"] },
     { n: 7, title: "Scale it", short: "Scale", pillar: "gov", cap: "Quota management (APIs)",
-      when: "H2 FY27", status: "h2", tbd: true, who: ["dana"],
+      who: ["dana"],
       line: "Governance has to keep pace with thousands of users.",
       story: "Acme’s IT and FinOps tools set, adjust and monitor quotas in bulk and in real time, and quota policy plugs straight into existing service management and provisioning.",
       value: "Governance that scales with adoption.",
-      moment: "Largely behind the scenes: a connected-systems story, not a new screen.",
-      depends: "Console quotas (step 2)", feeds: [], imgs: ["d:flow", "d:live"], names: ["Plug quotas into your own tools", "Live usage back to your systems"] },
+      feeds: [], imgs: ["d:flow", "d:live"], names: ["Plug quotas into your own tools", "Live usage back to your systems"] },
     { n: 8, title: "Prove where content came from", short: "Traceability", pillar: "com", cap: "Metadata, traceability, observability",
-      when: "Delivered \u2192 H2 FY27", status: "now", tbd: true, who: ["theo", "dana"],
+      who: ["theo", "dana"],
       line: "Theo needs evidence, not assurances.",
       story: "Dana opens Content Logs to see the prompt and model behind every generation, then follows an asset’s full lineage from prompt to final file. Coverage keeps widening across Creative Cloud and Document Cloud.",
       value: "Audit-ready provenance for every generated asset.",
-      moment: "A lineage timeline for one asset, from prompt to final file.",
       feeds: [], imgs: ["d:report", "d:trace"], names: ["Create a content log report", "Trace an asset from prompt to final file"], whos: ["dana", ["dana", "theo"]] }
   ],
 
@@ -178,51 +168,5 @@ window.DATA = {
           links: [{ to: "maya", n: 8, text: "It's Maya's campaign asset." }, { to: "dana", n: 8, text: "Dana runs the content log." }] }
       ]
     }
-  },
-
-  // col: 0 Delivered, 1 FY26 Q4, 2 FY27 H1, 3 FY27 H2. rel: ga | beta. done = delivered.
-  roadmap: [
-    { pillar: "gov", name: "Fine-grain controls", sub: "Firefly & 3rd-party models", col: 0, step: 1, rel: "ga", done: 1 },
-    { pillar: "gov", name: "Quota management", sub: "Self-serve via Admin Console", col: 2, step: 2, rel: "ga" },
-    { pillar: "gov", name: "3rd-party model access requests", sub: "", col: 2, step: 3, rel: "ga" },
-    { pillar: "gov", name: "Quota management", sub: "Self-serve via Admin APIs", col: 3, step: 7, rel: "ga" },
-    { pillar: "vis", name: "Usage reporting (org level)", sub: "Self-serve download", col: 0, step: 4, rel: "beta", done: 1 },
-    { pillar: "vis", name: "Usage reporting (org level)", sub: "API and Global Admin Console access", col: 1, step: 4, rel: "beta", done: 1 },
-    { pillar: "vis", name: "Usage reporting (org & user level)", sub: "Self-serve download, API and Global Admin Console", col: 2, step: 4, rel: "ga" },
-    { pillar: "vis", name: "Usage reporting (org level)", sub: "3rd-party models and Workflow Builder", col: 2, step: 4, rel: "ga" },
-    { pillar: "vis", name: "Usage insights & trends", sub: "AI Assistant in Admin Console and Global Admin Console", col: 3, step: 5, rel: "ga" },
-    { pillar: "vis", name: "Cost center reporting", sub: "", col: 3, step: 6, rel: "ga" },
-    { pillar: "com", name: "Metadata visibility", sub: "Firefly, Express and Firefly in Photoshop", col: 1, step: 8, rel: "ga", done: 1 },
-    { pillar: "com", name: "Prompt-asset observability", sub: "Content-generating AI activities", col: 2, step: 8, rel: "ga" },
-    { pillar: "com", name: "End-to-end traceability", sub: "Prompt to final output", col: 2, step: 8, rel: "ga" },
-    { pillar: "com", name: "Prompt-asset observability", sub: "Non-content-generating AI activities", col: 3, step: 8, rel: "ga" }
-  ],
-  rmCols: [
-    { name: "Delivered" }, { name: "FY26 Q4" }, { name: "FY27 H1" }, { name: "FY27 H2" }
-  ],
-  cols: [
-    { name: "Delivered", sub: "" },
-    { name: "H1 FY27", sub: "General release" },
-    { name: "H2 FY27", sub: "Future commitment, subject to change" }
-  ],
-
-  connect: [
-    ["Fine-grain controls", "Approved access requests", "What users can reach in every app"],
-    ["Quota management", "Usage reports", "Cost center reporting, quota APIs"],
-    ["Access requests", "Model catalog, role-based routing", "Fine-grain controls, possibly a quota"],
-    ["Usage reports (GA)", "Nothing: this is the hub", "Quota, Insights & Trends, user-level reports"],
-    ["Usage Insights & Trends", "Usage reports GA", "Plain-language answers for admins"],
-    ["User-level reports", "Usage reports GA; terms acceptance", "Cost center reporting"],
-    ["Metadata, traceability, observability", "Each extends the one before", "Admin Console and Adobe I/O Events"]
-  ],
-
-  open: [
-    "Usage Insights & Trends, quota APIs, cost center reporting and non-content observability have no defined experience yet.",
-    "The 3rd-party model and Workflow Builder portion of usage reports has none either.",
-    "Traceability and prompt-asset observability log samples are not yet available.",
-    "Does the end user see their own quota or warnings? The roadmap does not say."
-  ],
-
-  feedbackEmail: "", // add the address here, e.g. "name@adobe.com"
-  disclaimer: "This roadmap reflects current projections and is subject to change. Adobe reserves the right to modify features, capabilities, and timing at its discretion."
+  }
 };

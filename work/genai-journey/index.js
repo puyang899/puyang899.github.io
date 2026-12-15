@@ -138,7 +138,7 @@
     if (p === "marcus") beats.forEach(b => { if (b.n === 4) { b.imgs = ["d:usage"]; b.names = ["Detailed usage report"]; } });
     if (p === "marcus") {
       const x = beats.find(b => b.n === 4), y = beats.find(b => b.n === 5);
-      if (x && y) ["title", "line", "text", "value", "imgs", "names", "links", "loops", "demo", "pillar", "cap", "when", "status"].forEach(k => { const t = x[k]; x[k] = y[k]; y[k] = t; });
+      if (x && y) ["title", "line", "text", "value", "imgs", "names", "links", "loops", "demo", "pillar", "cap"].forEach(k => { const t = x[k]; x[k] = y[k]; y[k] = t; });
     }
     const ps = PS[p], pe = PE[p];
     $$("#story .a-card").forEach(t => { const on = t.dataset.p === p; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); });

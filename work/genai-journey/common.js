@@ -22,10 +22,6 @@
       const r = el.getBoundingClientRect();
       return clamp(-r.top / (r.height - innerHeight));
     },
-    pill(s) {
-      const c = { now: "now", beta: "beta", h1: "h1", h2: "h2" }[s.status] || "";
-      return `<span class="pill ${c}">${s.when}</span>` + (s.tbd ? `<span class="pill tbd int-only">Experience TBD</span>` : "");
-    },
     avatars(s) {
       return `<div class="avs">${s.who.map(w => `<span><img src="${PE[w].img}" alt="">${PE[w].name} · ${PE[w].role}</span>`).join("")}</div>`;
     },
@@ -33,11 +29,10 @@
       return `<div class="sx c-${s.pillar}">
         <div class="sx-eyebrow"><span class="sx-num">${s.n}</span>${P[s.pillar].name}</div>
         <h3>${s.title}</h3>
-        <div class="sx-meta"><span class="pill cap" style="--c:var(--${s.pillar})">${s.cap}</span>${s.tbd ? `<span class="pill tbd int-only">Experience TBD</span>` : ""}</div>
+        <div class="sx-meta"><span class="pill cap" style="--c:var(--${s.pillar})">${s.cap}</span></div>
         <p class="line">${s.line}</p>
         <p class="story">${s.story}</p>
         <div class="value"><small>Value</small>${s.value}</div>
-        <div class="intl int-only"><b>Design moment:</b> ${s.moment}${s.depends ? `<br><b>Depends on:</b> ${s.depends}` : ""}</div>
       </div>`;
     },
     device(s, id) {
@@ -226,9 +221,9 @@
     '<svg viewBox="0 0 20 20"><path d="M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg>'
   ];
   const ROLE_STRIP = [
-    ["Project info", ["20XX - Present", "Adobe Design", "Location TBD"]],
-    ["Teammates", ["# Product Managers", "# Engineers", "UX Research partner", "Legal and security partners"]],
-    ["My role", "Design lead for the GenAI adoption and governance journey. I owned the admin and end-user experience across governance, visibility and compliance, working closely with product, engineering and research."]
+    ["Project info", ["2026", "Adobe Design"]],
+    ["Teammates", ["4 Product Designers (my team)", "5+ Product Managers", "20+ Engineers", "1 UX Researcher", "Legal and security team"]],
+    ["My role", "Product Design Manager for GenAI adoption and governance. I lead a team of 4 designers across the program and lead design hands-on for two of its projects. I shaped the end-to-end experience for admins and end users, partnering with product, engineering, research and legal."]
   ];
   /* ---------- section builders ---------- */
   const hero = () => `
@@ -268,7 +263,7 @@
   };
   const qCap = v => `<figcaption><img src="assets/${v.img}.jpg" alt="" loading="lazy"><b>${v.co}</b></figcaption>`;
   const KPIS = [
-    { k: "Customer validation", big: "4", unit: "companies", label: "global enterprises validated the concepts", st: "Result", t: "3 agency groups, 1 consumer brand" },
+    { k: "Customer validation", big: "4+", unit: "companies", label: "enterprise customers validated the experience, with more onboarding", st: "Result", t: "Global enterprise customers" },
     { k: "Access requests", big: "<1", unit: "day", label: "from model request to admin decision", st: "Goal", t: "Once access requests ship" },
     { k: "Quota self-serve", big: "100%", unit: "", label: "of quotas set self-serve, no Adobe ticket", st: "Goal", t: "Once quota management ships" },
     { k: "Provenance", big: "100%", unit: "", label: "of generated assets traceable to prompt and model", st: "Goal", t: "Audit-ready for Legal" }
@@ -279,7 +274,7 @@
       <div class="gv-sc" role="list" aria-label="Success metrics">${KPIS.map((k, i) => `<article class="rv" role="listitem" style="--i:${i};transition-delay:${i * .07}s">
         <small class="sc-k">${k.k}</small><b>${k.big.replace("<", `<small class="sc-pre">&lt;</small>`)}${k.unit ? `<small>${k.unit}</small>` : ""}</b><span>${k.label}</span><p class="sc-t"><i>${k.st}</i>${k.t}</p></article>`).join("")}</div>
       <div class="gv-q-head rv"><h3>What customers say</h3>
-        <p>We walked enterprise admins at four global agency groups and consumer brands through the quota and usage concepts. Here is how they reacted.</p></div>
+        <p>We walked enterprise admins at global companies through the quota and usage concepts. Here is how they reacted.</p></div>
       <figure class="gv-lead glass rv"><small class="gv-t">${VOICES.lead.ctx}</small><blockquote>\u201c${VOICES.lead.q}\u201d</blockquote>${qCap(VOICES.lead)}</figure>
       <div class="gv-grid">${VOICES.more.map((v, i) => `<figure class="gv-q c-${v.p} rv" style="transition-delay:${i * .07}s"><small class="gv-t">${v.ctx}</small><blockquote>\u201c${v.q}\u201d</blockquote>${qCap(v)}</figure>`).join("")}</div>
       <p class="gv-note rv">Customer names withheld. Photos are illustrative.</p>
@@ -302,23 +297,6 @@
   </section>`;
 
   const EDGES = [[3, 1, "approved requests update access"], [4, 2, "quota needs usage data"], [4, 5, "Insights read usage reports"], [4, 6, "user-level builds on usage reports"], [2, 6, "cost center builds on quota"], [2, 7, "APIs automate quotas"], [3, 2, "an approval may need a quota"]];
-  const POS = { 1: [0, "gov"], 4: [0, "vis"], 8: [0, "com"], 2: [1, "gov"], 3: [1, "gov"], 5: [2, "vis"], 6: [1, "vis"], 7: [2, "gov"] };
-
-  const connect = () => `
-  <section class="sec wrap" id="connect">
-    <div class="sec-head rv"><div class="eyebrow">How the features connect</div><h2>One story, built on shared foundations.</h2>
-      <p class="lead">Usage reporting is the hub. Select any step to see what it feeds and what it relies on.</p></div>
-    <div class="cn-wrap rv"><svg class="cn-svg" id="cnsvg"></svg>
-      <div class="cn">
-        <div></div>${D.cols.map(c => `<div class="rm-h"><b>${c.name}</b></div>`).join("")}
-        ${D.pillars.map(p => `<div class="rm-lane c-${p.id}">${p.name}</div>` + [0, 1, 2].map(c => `<div class="cn-cell">${D.steps.filter(s => POS[s.n][0] === c && POS[s.n][1] === p.id).map(s => `
-          <button class="cn-node c-${p.id} ${s.hub ? "hub" : ""}" data-n="${s.n}"><em>${s.n}</em><div><b>${s.cap}</b></div></button>`).join("")}</div>`).join("")).join("")}
-      </div></div>
-    <div class="cn-info glass rv" id="cninfo">Select a step to trace its connections.</div>
-    <table class="cn-table int-only"><thead><tr><th>Capability</th><th>Depends on</th><th>Feeds</th></tr></thead>
-      <tbody>${D.connect.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>
-  </section>`;
-
   const cycle = () => {
     const pts = [[200, 70, "Set controls", 1], [330, 200, "Set budgets", 2], [200, 330, "Approve requests", 3], [70, 200, "See usage & content", 4]];
     return `<section class="sec wrap" id="cycle">
@@ -347,8 +325,6 @@
     <h2 style="margin-top:14px">GenAI adoption IT can say yes to.</h2>
     <p>Fine-grain control, clear visibility and provable provenance, in one admin story.</p>
     <div class="cta"><a class="btn solid" href="#overview">Replay the journey</a><a class="btn ghost" href="#impact" style="border-color:#fff">What customers say</a></div></div>
-    <div class="int-only wrap" style="padding:0 0 40px"><div class="eyebrow" style="margin-bottom:12px">Open questions (internal)</div>
-      <ul style="color:var(--muted);display:grid;gap:8px;padding-left:20px">${D.open.map(o => `<li>${o}</li>`).join("")}</ul></div>
     <footer class="footer site-copy"><p>Website design and content © 2026 Pu Yang</p></footer><div class="to-the-top"><a class="top-button" href="#overview" aria-label="Back to top"><svg width="53" height="20" viewBox="0 0 53 20" aria-hidden="true"><polygon points="43.886,16.221 42.697,17.687 26.5,4.731 10.303,17.688 9.114,16.221 26.5,2.312"/></svg></a></div></section>`;
 
   /* ---------- mount ---------- */
@@ -364,7 +340,6 @@
       GJ.navInd = () => {};
     }
     if (opts.story) opts.story($("#story"));
-    $$(".int-only").forEach(e => e.remove());
 
     GJ.heroInit();
 

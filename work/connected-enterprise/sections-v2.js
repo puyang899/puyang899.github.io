@@ -41,10 +41,6 @@
     ${pmap()}
   </section>`;
 
-  const logo = l => l[0][0] === "@"
-    ? `<li class="lg-word" title="${l[1]}">${l[0].slice(1)}</li>`
-    : `<li style="--s:${l[2]}"><img src="assets/logos/${l[0]}.svg" alt="${l[1]}" loading="lazy"></li>`;
-
   const PR_ICO = {
     user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
     shield: '<svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>',
@@ -61,13 +57,16 @@
   const col = (k, title, sub) => `<div class="rq-col rq-${k}">
       <div class="rq-h rv"><i>${RI[k]}</i><div><b>${title}</b><small>${sub}</small></div></div>
       ${R[k].map((f, i) => quote(f, i, k)).join("")}</div>`;
+  const who = () => `
+    <div class="v2-cust glass rv">
+      <div class="wh-meta"><small class="wh-h">Who we talked to</small><p class="wh-sum">${R.who}</p></div>
+      <div class="acme-facts wh-facts">${R.facts.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+    </div>`;
+
   const research = () => `
   <section class="sec wrap" id="research">
     <div class="sec-head rv"><div class="eyebrow" style="color:var(--red)">Research</div><h2>Admins wanted the outcome, not the risk.</h2><p class="lead">${R.lead}</p></div>
-    <div class="v2-cust glass rv">
-      <div class="wh-meta"><small class="wh-h">Who we talked to</small><dl>${R.meta.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join("")}</dl></div>
-      <ul class="wh-logos">${R.customers.map(logo).join("")}</ul>
-    </div>
+    ${who()}
     <div class="v2-rq">${col("loved", "What they loved", "Relief for end users, control for admins")}${col("feared", "What worried them", "Losing a way back, and losing access")}</div>
     <p class="v2-qnote rv">Quotes are from enterprise admins in concept testing; italic ones are paraphrased from the research summary. Photos are illustrative personas.</p>
   </section>`;
@@ -95,7 +94,6 @@
     <div class="im-sc-head rv"><h3 class="v2-sub">How we measure success</h3><span class="im-key">All ${I.kpis.length} pilot targets met.</span></div>
     <div class="im-sc" role="list" aria-label="Success metrics">${I.kpis.map((k, i) => `<article class="rv${k.st === "Met" ? "" : " sc-wip"}" role="listitem" style="--i:${i};transition-delay:${i * .07}s">
       <small class="sc-k">${k.k}</small><b>${k.big.replace("<", `<small class="sc-pre">&lt;</small>`)}${k.unit ? `<small>${k.unit}</small>` : ""}</b><span>${k.label}</span><p class="sc-t"><i>Target</i>${k.target}</p></article>`).join("")}</div>
-    <div class="v2-logos im-logos rv"><small>Enterprise customers in the pilot</small><ul>${I.logos.map(logo).join("")}</ul></div>
     <div class="im-next rv"><span class="im-k">What's next</span>${I.next.map(n => `<div><i>\u2192</i><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div>
   </section>`; };
 

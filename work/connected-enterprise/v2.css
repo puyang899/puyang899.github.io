@@ -156,7 +156,6 @@ video.v2-vid{display:block;width:100%;height:auto}
 .im-next b{font-size:17px}
 .im-next span{font-size:15px;color:var(--muted)}
 .v2-logos{margin-bottom:72px}
-.im-logos{margin:48px 0 0}
 #impact .sec-head h2.im-h2{max-width:none}
 @media(min-width:641px){#impact .sec-head h2.im-h2{white-space:nowrap}}
 .v2-logos small,.kp-h span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
@@ -229,7 +228,7 @@ video.v2-vid{display:block;width:100%;height:auto}
   .v2-role{grid-template-columns:1fr 1fr}.v2-role>div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.v2-role>div:last-child::before{display:none}
   .v2-pmap{grid-template-columns:1fr;gap:6px;padding:28px 20px 24px}.pm-mid{justify-self:center;width:80px;margin:14px 0 4px;transform:rotate(90deg)}
   .v2-pains{grid-template-columns:1fr 1fr}.im-top{grid-template-columns:1fr}.im-sc{grid-template-columns:1fr 1fr}
-  .v2-cust{grid-template-columns:1fr}.wh-meta{padding:0 0 22px;border:0;border-bottom:1px solid var(--line)}
+  .v2-cust{grid-template-columns:1fr}.wh-meta{padding:0;border:0}
   .v2-ph-meta{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -279,7 +278,7 @@ video.v2-vid{display:block;width:100%;height:auto}
 .v2-pains article.glass{overflow:visible;padding:26px 0 0;border-top:1px solid var(--line)}
 .v2-pains article::after{display:none}
 .v2-pains article::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:2px;background:#ff5a4e}
-.v2-cust.glass{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.v2-cust.glass{padding:30px 0}
 .rq:not(.rq-big){border:0;border-left:2px solid color-mix(in srgb,var(--k) 55%,transparent);border-radius:0;background:none;padding:4px 0 4px 20px}
 .v2-pr{gap:0}
 .v2-pr article.glass{overflow:visible;padding:6px 28px 10px;border-left:1px solid var(--line)}
@@ -296,3 +295,8 @@ video.v2-vid{display:block;width:100%;height:auto}
 .to-the-top a svg{display:block;fill:#b2b2b2}
 .to-the-top a:hover{transform:scale(1.15)}
 @media(max-width:767px){.to-the-top{bottom:16px;right:16px}}
+
+.wh-sum{margin-top:14px;font-size:17px;line-height:1.45;color:#fff;font-weight:600}
+.wh-facts{margin:0;gap:24px 56px;flex-wrap:wrap}
+@media(max-width:600px){.wh-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.wh-facts span{display:block;line-height:1.35}}
+
