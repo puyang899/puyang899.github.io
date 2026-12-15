@@ -332,6 +332,11 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			html.flat .hero-b .hero-dim{display:none}
 			html.flat .hero-b-inner{transform:none;opacity:1}
 			html.flat .hero-b-tag{margin-top:clamp(24px,4vw,56px)}
+			/* Hero tag matches the About page tag: dark glass pill, faint outline, glowing mint dot */
+			.hero-b-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#dfe3e8;line-height:1.6}
+			.hero-b-tag i{width:7px;height:7px;border-radius:50%;background:#7ef2c3;flex:none;animation:heroTagPing 2.4s ease-out infinite}
+			@keyframes heroTagPing{0%{box-shadow:0 0 0 0 rgba(126,242,195,.55)}100%{box-shadow:0 0 0 10px rgba(126,242,195,0)}}
+			@media (prefers-reduced-motion:reduce){.hero-b-tag i{animation:none}}
 			html.flat .hero-b::after{display:none}
 			html.flat .hero-b video{-webkit-mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.45) 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,.45) 72%,transparent 100%)}
 			html.flat .fade-content:not(.footer){margin-top:0;padding-top:0;border:0;border-radius:0;background:transparent}
@@ -366,7 +371,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 				<source src="wp-content/uploads/2021/08/Homepage_new_loop.mp4" type="video/mp4">
 			</video>
 			<div class="hero-b-inner">
-				<span class="hero-b-tag">// enterprise &amp; AI product design</span>
+				<span class="hero-b-tag"><i aria-hidden="true"></i>Enterprise &amp; AI product design</span>
 				<h1 class="hero-b-headline">Designing <span class="grad">AI-powered</span><br> software people trust.</h1>
 				<p class="hero-b-sub">I'm Pu Yang, Product Design Manager at Adobe. For 13+ years I've designed complex enterprise software, from cloud admin tools to clinical AI, making powerful systems clear and usable.</p>
 				<a class="hero-b-btn" href="about/">More about me →</a>
